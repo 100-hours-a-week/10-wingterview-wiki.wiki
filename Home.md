@@ -122,10 +122,12 @@
 
 ---
 
-## 📑 API 명세서
-
-- [🔗 Google Sheet에서 확인하기](https://your-api-doc-link)
-
+## 📑 프로젝트 문서
+- 📑 API 명세서 [🔗 Google Sheet에서 확인하기](https://docs.google.com/spreadsheets/d/1cQgINuFgEoW7Ju_hoMXgzbytNsSWqDOVn73atjcUsF4/edit?usp=sharing)
+- 📑 TC/TS [🔗 Google Sheet에서 확인하기](https://docs.google.com/spreadsheets/d/1vFj0PJ9KWRXB25MnREVhvc6X3FsCAdPcNlFJEOJPjD4/edit?usp=sharing)
+- 📑 ERD [🔗 ERD Cloud에서 확인하기](https://www.erdcloud.com/d/MWinCxLXcaDyjfp7X)
+- 📑 Figma [🔗 Figma 에서 확인하기](https://www.figma.com/design/vqjyKpTXTVBKxg6FxrqH8l/KTB---2%EA%B8%B0-%ED%8C%90%EA%B5%90--10%EC%A1%B0--%EB%AA%A8%EC%9D%98%EB%A9%B4%EC%A0%91-%EB%A7%A4%EC%B9%AD-%EB%B0%8F-%ED%80%B4%EC%A6%88-%EC%84%9C%EB%B9%84%EC%8A%A4-AI-Service-Figma?node-id=11456-17014&t=17bHOZA2XWXdreu4-1)
+- 📑 Figzam [🔗 Figzam에서 확인하기](https://www.figma.com/board/aNwvYodEwvaMKbb1ZwCKLJ/KTB---2%EA%B8%B0-%ED%8C%90%EA%B5%90--10%EC%A1%B0--%EB%AA%A8%EC%9D%98%EB%A9%B4%EC%A0%91-%EB%A7%A4%EC%B9%AD-%EB%B0%8F-%ED%80%B4%EC%A6%88-%EC%84%9C%EB%B9%84%EC%8A%A4-AI-Service-Figzam?node-id=0-1&t=uGKfhWHHa7fCta2V-1)
 ---
 
 ## 📂 하위 위키 보기
