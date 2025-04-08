@@ -1,7 +1,5 @@
 ---
-name: 2025년 4월 7일 Daily Scrum
-about: 데일리 스크럼
-labels: Daily-Scrum
+# 2025년 4월 7일 Daily Scrum
 ---
 
 ## 1. 아젠다/결과/피드백
@@ -35,9 +33,7 @@ labels: Daily-Scrum
 | UI 디자인 피드백 반영 여부 | PM의 피드백(Alex) 반영 여부 | 디자인 | eunice<br/> joy<br/> leo |  enuice<br/>jihoo<br/>ken<br/>david<br/>tommy<br/>leo<br/>joy  |
 
 ---
-name: 2025년 4월 8일 Daily Scrum
-about: 데일리 스크럼
-labels: Daily-Scrum
+# 2025년 4월 8일 Daily Scrum
 ---
 
 ## 1. 아젠다/결과/피드백
