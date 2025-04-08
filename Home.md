@@ -13,6 +13,7 @@
 - [개발 일정](#개발-일정)
 - [스프린트 플래닝](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/8)
 - [스프린트 백로그](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/7)
+- [데일리 스크럼](#데일리 스크럼)
 - [아키텍처 구조](#아키텍처-구조)
 - [API 명세서](#api-명세서)
 - [하위 위키 보기](#하위-위키-보기)
@@ -71,6 +72,12 @@
 | 04/14 ~ 04/25 | UI/UX 디자인 및 기능 정의 |
 | 04/27 ~ 05/02 | 핵심 기능 개발 및 통합 테스트 |
 | 05/07 ~ 05/13 | 최종 테스팅 및 배포 준비 |
+
+---
+
+## ✅ 데일리 스크럼
+2025.04.07(https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/7)
+2025.04.08(https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/6)
 
 ---
 
