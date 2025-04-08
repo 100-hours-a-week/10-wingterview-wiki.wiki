@@ -12,7 +12,7 @@
 - [기술 스택](#기술-스택)
 - [개발 일정](#개발-일정)
 - [Vision](#Vis-ion)
-- [로드맵](##로드맵)
+- [로드맵](#로드맵)
 - [Sprint Planning](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/8)
 - [Sprint Backlog](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/7)
 - [Daily Scrum](#Daily-Scrum)
