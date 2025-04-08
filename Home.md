@@ -48,9 +48,9 @@
 
 | 분류 | 기술 |
 |------|------|
-| Frontend | Ex) React, TypeScript |
-| Backend | Ex) Spring Boot |
-| DevOps | Ex) GitHub Actions, Docker, Nginx, AWS |
+| Frontend | |
+| Backend | |
+| DevOps | |
 
 <br>
 
@@ -58,10 +58,10 @@
 
 | 기간 | 주요 작업 |
 |------|-----------|
-| MM/DD ~ MM/DD | 기획 |
-| MM/DD ~ MM/DD | 디자인 |
-| MM/DD ~ MM/DD | 개발 |
-| MM/DD ~ MM/DD | 테스팅 및 배포 |
+| 03/31 ~ 04/10 | 기획 |
+| 04/14 ~ 04/25 | 디자인 |
+| 04/27 ~ 05/02 | 개발 |
+| 05/07 ~ 05/13 | 테스팅 및 배포 |
 
 <br>
 
