@@ -13,7 +13,7 @@
 - [개발 일정](#개발-일정)
 - [스프린트 플래닝](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/8)
 - [스프린트 백로그](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/7)
-- [데일리 스크럼](#데일리 스크럼)
+- [데일리 스크럼](#데일리-스크럼)
 - [아키텍처 구조](#아키텍처-구조)
 - [API 명세서](#api-명세서)
 - [하위 위키 보기](#하위-위키-보기)
