@@ -1,1 +1,0 @@
-https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/1
