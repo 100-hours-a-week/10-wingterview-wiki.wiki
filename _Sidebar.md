@@ -1,21 +1,22 @@
-# WingTerView(임시)
+# WingTerView (임시)
+_⚠️ 현재 위키 구성은 임시이며 지속적으로 업데이트되고 있습니다._
 
 ---
 
 ## 📌 프로젝트 개요
-- [비전](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/Vision) 
-- [로드맵](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/Roadmap) 
-- [프로덕트 백로그](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/Product%E2%80%90Backlog) 
-- [릴리즈 플래닝](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/Release%E2%80%90Planning) 
+- [비전](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/Vision)
+- [로드맵](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/Roadmap)
+- [프로덕트 백로그](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/Product%E2%80%90Backlog)
+- [릴리즈 플래닝](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/Release%E2%80%90Planning)
 
 ---
 
 ## 🧭 팀 Wiki
-- [🏠 Home Wiki](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki) – 프로젝트 중심 문서
-- [🧠 AI Wiki](https://github.com/100-hours-a-week/10-team-matching-quiz-ai/wiki) – AI 관련 자료 및 모델 설계
-- [🧑‍💻 BE Wiki](https://github.com/100-hours-a-week/10-team-matching-quiz-be/wiki) – 백엔드 API 및 아키텍처
-- [☁️ Cloud Wiki](https://github.com/100-hours-a-week/10-team-matching-quiz-cloud/wiki) – 배포 및 클라우드 인프라 관련 내용
-- [👩‍💻 FE Wiki](https://github.com/100-hours-a-week/10-team-matching-quiz-fe/wiki) – 프론트엔드 개발 문서
+- [🏠 Home Wiki](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki)
+- [🧠 AI Wiki](https://github.com/100-hours-a-week/10-team-matching-quiz-ai/wiki)
+- [🧑‍💻 BE Wiki](https://github.com/100-hours-a-week/10-team-matching-quiz-be/wiki)
+- [☁️ Cloud Wiki](https://github.com/100-hours-a-week/10-team-matching-quiz-cloud/wiki)
+- [👩‍💻 FE Wiki](https://github.com/100-hours-a-week/10-team-matching-quiz-fe/wiki)
 
 ---
 
@@ -34,8 +35,28 @@
 
 ## 📆 스프린트
 
-- [🗓️ Sprint Planning 1](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/8) 
-- [🗓️ Sprint Backlog 1](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/7) 
+<details open>
+<summary>🟢 현재: Sprint 1 (2025-04-07 ~ 2025-04-14)</summary>
+
+- [Sprint Planning 1](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/8)
+- [Sprint Backlog 1](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/7)
+
+</details>
+
+<details>
+<summary>🗓️ Sprint 2 (예정)</summary>
+
+- [Sprint Planning 2](링크 예정)
+- [Sprint Backlog 2](링크 예정)
+
+</details>
+
+---
+
+### 📝 해당 주차의 피드백, 리뷰, 회고 내용은 아래 공통 페이지에서 확인하세요:
+- [📊 피드백](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/FeedBack)
+- [🧪 리뷰](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/Review)
+- [🪞 회고](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/Retrospective)
 
 ---
 
@@ -43,15 +64,7 @@
 
 - [TC/TS](https://docs.google.com/spreadsheets/d/1vFj0PJ9KWRXB25MnREVhvc6X3FsCAdPcNlFJEOJPjD4/edit?usp=sharing) – 테스트 케이스 및 시나리오
 - [ERD 설계도](https://www.erdcloud.com/d/MWinCxLXcaDyjfp7X) – 데이터베이스 설계도
-- [Figma](https://www.figma.com/design/vqjyKpTXTVBKxg6FxrqH8l/KTB---2%EA%B8%B0-%ED%8C%90%EA%B5%90--10%EC%A1%B0--%EB%AA%A8%EC%9D%98%EB%A9%B4%EC%A0%91-%EB%A7%A4%EC%B9%AD-%EB%B0%8F-%ED%80%B4%EC%A6%88-%EC%84%9C%EB%B9%84%EC%8A%A4-AI-Service-Figma?node-id=11456-17014&t=17bHOZA2XWXdreu4-1) – 화면 설계
+- [Figma](https://www.figma.com/design/vqjyKpTXTVBKxg6FxrqH8l/KTB---2%EA%B8%B0-%ED%8C%90%EA%B5%90--10%EC%A1%B0--%EB%AA%A8%EC%9D%98%EB%A9%B4%EC%A0%91-%EB%A7%A4%EC%B9%AD-%EB%B0%8F-%ED%80%B4%EC%A6%88-%EC%84%9C%EB%B9%84%EC%8A%A4-AI-Service-Figma?node-id=11456-17014&t=17bHOZA2XWXdreu4-1) – 화면 설계서
 - [Figzam](https://www.figma.com/board/aNwvYodEwvaMKbb1ZwCKLJ/KTB---2%EA%B8%B0-%ED%8C%90%EA%B5%90--10%EC%A1%B0--%EB%AA%A8%EC%9D%98%EB%A9%B4%EC%A0%91-%EB%A7%A4%EC%B9%AD-%EB%B0%8F-%ED%80%B4%EC%A6%88-%EC%84%9C%EB%B9%84%EC%8A%A4-AI-Service-Figzam?node-id=0-1&t=uGKfhWHHa7fCta2V-1) – 협업 시각 자료
-
----
-
-## 📊 회고 및 리뷰
-
-- [피드백](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/FeedBack) – 매주 발표 피드백 모음
-- [리뷰](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/Review) – 코드/기획 리뷰 기록
-- [회고](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/Retrospective) – 팀 회고 내용 정리
 
 ---
