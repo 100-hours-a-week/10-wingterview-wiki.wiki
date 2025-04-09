@@ -12,7 +12,6 @@
 > - [주요 기능](#주요-기능)
 > - [팀원 소개](#팀원-소개)
 > - [기술 스택](#기술-스택)
-> - [로드맵](#로드맵)
 > - [개발 일정](#개발-일정)
 > - [아키텍처 구조](#아키텍처-구조)
 > - [API 명세서](#api-명세서)
@@ -94,33 +93,22 @@
 
 <br>
 
-## 로드맵
-
-| **분기**       | **개발 목표**                                                                                                                                                                                                                     | **영업 목표**                                                                                                                                       |
-|----------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **2025년 2분기** | - 카카오 Oauth 로그인 기능 구현<br>- 사용자 정보 등록 기능 (직무/분야 기반)<br>- 1:1 면접 매칭 로직 개발<br>- 기초 데이터베이스 설계 및 구축<br>- 마이페이지 내 오답 복습 UI 구축<br>- 로그인 기반 퀴즈 추천 기능 구현<br>- 백엔드 리팩토링 및 서버 모니터링 대시보드 구축<br>- SNS 게시판 기본 구조 설계<br>- 클라우드 인프라 초기 배포 | - 기획서 확정 (화면설계서, 기능정의서, API 명세서, ERD)<br>- 사용자 50명 확보<br>- 주간 면접 매칭 참여율 60% 이상 달성                                   |
-| **2025년 3분기** | - 퀴즈 생성 AI 성능 개선<br>- SNS 기능 개선 및 사용자 참여 유도<br>- 마이페이지 기능 고도화<br>- 퀴즈 정답률 분석 및 추천 알고리즘 개선<br>- 재시험 기능 완성 및 통계 시각화 기능 추가<br>- 운영 환경 기반 버그 수정 및 UI 개선 | - MAU(월간 활성 사용자 수) 100명 돌파<br>- SNS 게시글 월간 100건 이상 작성<br>- 자동 생성 퀴즈 정답률 50% → 70% 향상<br>- 퀴즈 재응시율 40% 이상 유지<br>- 기능 만족도 80% 이상 달성 (피드백 기반) |
-| **2025년 4분기** | *(작성 필요)*                                                                                                                                                                                                                     | *(작성 필요)*                                                                                                                                         |
-| **2026년 1분기** | *(작성 필요)*                                                                                                                                                                                                                     | *(작성 필요)*                                                                                                                                         |
-
----
-
 ## 🧩 아키텍처 구조
 
 > (아키텍처 이미지 혹은 도식 첨부 예정)
 
----
+<br>
 
-## 📑 프로젝트 문서
-- 📑 API 명세서 [🔗 Google Sheet에서 확인하기](https://docs.google.com/spreadsheets/d/1cQgINuFgEoW7Ju_hoMXgzbytNsSWqDOVn73atjcUsF4/edit?usp=sharing)
-- 📑 TC/TS [🔗 Google Sheet에서 확인하기](https://docs.google.com/spreadsheets/d/1vFj0PJ9KWRXB25MnREVhvc6X3FsCAdPcNlFJEOJPjD4/edit?usp=sharing)
-- 📑 ERD [🔗 ERD Cloud에서 확인하기](https://www.erdcloud.com/d/MWinCxLXcaDyjfp7X)
-- 📑 Figma [🔗 Figma 에서 확인하기](https://www.figma.com/design/vqjyKpTXTVBKxg6FxrqH8l/KTB---2%EA%B8%B0-%ED%8C%90%EA%B5%90--10%EC%A1%B0--%EB%AA%A8%EC%9D%98%EB%A9%B4%EC%A0%91-%EB%A7%A4%EC%B9%AD-%EB%B0%8F-%ED%80%B4%EC%A6%88-%EC%84%9C%EB%B9%84%EC%8A%A4-AI-Service-Figma?node-id=11456-17014&t=17bHOZA2XWXdreu4-1)
-- 📑 Figzam [🔗 Figzam에서 확인하기](https://www.figma.com/board/aNwvYodEwvaMKbb1ZwCKLJ/KTB---2%EA%B8%B0-%ED%8C%90%EA%B5%90--10%EC%A1%B0--%EB%AA%A8%EC%9D%98%EB%A9%B4%EC%A0%91-%EB%A7%A4%EC%B9%AD-%EB%B0%8F-%ED%80%B4%EC%A6%88-%EC%84%9C%EB%B9%84%EC%8A%A4-AI-Service-Figzam?node-id=0-1&t=uGKfhWHHa7fCta2V-1)
----
+## 📑 API 명세서 
+- [🔗 Google Sheet에서 확인하기](https://docs.google.com/spreadsheets/d/1cQgINuFgEoW7Ju_hoMXgzbytNsSWqDOVn73atjcUsF4/edit?usp=sharing)
+
+<br>
 
 ## 📂 하위 위키 보기
 
-- [Frontend Wiki 바로가기](https://github.com/100-hours-a-week/10-team-matching-quiz-fe)
-- [Backend Wiki 바로가기](https://github.com/100-hours-a-week/10-team-matching-quiz-be)
 - [AI Wiki 바로가기](https://github.com/100-hours-a-week/10-team-matching-quiz-ai)
+- [Cloud Wiki 바로가기](https://github.com/100-hours-a-week/10-team-matching-quiz-cloud)
+- [Backend Wiki 바로가기](https://github.com/100-hours-a-week/10-team-matching-quiz-be)
+- [Frontend Wiki 바로가기](https://github.com/100-hours-a-week/10-team-matching-quiz-fe)
+
+
