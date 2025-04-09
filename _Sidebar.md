@@ -1,6 +1,10 @@
 # WingTerView
-## Home Wiki
-[[🏠 Home Wiki|https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki]]
+## Wiki
+- [[🏠 Home Wiki|https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki]]
+- [[🧠 AI Wiki|https://github.com/100-hours-a-week/10-team-matching-quiz-ai/wiki]]
+- [[🧑‍💻 BE Wiki|https://github.com/100-hours-a-week/10-team-matching-quiz-be/wiki]]
+- [[☁️ Cloud Wiki|https://github.com/100-hours-a-week/10-team-matching-quiz-cloud/wiki]]
+- [[👩‍💻 FE Wiki|https://github.com/100-hours-a-week/10-team-matching-quiz-fe/wiki]]
 
 ## Daily Scrum
 
@@ -15,11 +19,6 @@
 </div>
 </details>
 
-## Wiki
-- [[🧠 AI Wiki|https://github.com/100-hours-a-week/10-team-matching-quiz-ai/wiki]]
-- [[🧑‍💻 BE Wiki|https://github.com/100-hours-a-week/10-team-matching-quiz-be/wiki]]
-- [[☁️ Cloud Wiki|https://github.com/100-hours-a-week/10-team-matching-quiz-cloud/wiki]]
-- [[👩‍💻 FE Wiki|https://github.com/100-hours-a-week/10-team-matching-quiz-fe/wiki]]
 
 ## Sprint Planning
 - [[🗓️ Sprint Planning 1|https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/8]]
