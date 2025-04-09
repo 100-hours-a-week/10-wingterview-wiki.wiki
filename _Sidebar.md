@@ -6,7 +6,6 @@
 - [프로덕트 백로그](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/Product%E2%80%90Backlog)
 - [릴리즈 플래닝](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/Release%E2%80%90Planning)
 
----
 
 ## 🧭 팀 Wiki
 - [🏠 Home Wiki](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki)
@@ -15,7 +14,6 @@
 - [☁️ Cloud Wiki](https://github.com/100-hours-a-week/10-team-matching-quiz-cloud/wiki)
 - [👩‍💻 FE Wiki](https://github.com/100-hours-a-week/10-team-matching-quiz-fe/wiki)
 
----
 ## 과정별 레포
 
 - [🧠 AI](https://github.com/100-hours-a-week/10-team-matching-quiz-ai)
@@ -43,7 +41,6 @@
 
 </details>
 
----
 
 ## 📆 스프린트
 
@@ -63,7 +60,6 @@
 
 </details>
 
----
 
 ### 📝 피드백, 리뷰, 회고
 
