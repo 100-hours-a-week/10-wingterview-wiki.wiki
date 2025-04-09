@@ -1,5 +1,4 @@
 # WingTerView (임시)
-_⚠️ 현재 위키 구성은 임시이며 지속적으로 업데이트되고 있습니다._
 
 ---
 
@@ -19,6 +18,14 @@ _⚠️ 현재 위키 구성은 임시이며 지속적으로 업데이트되고 
 - [👩‍💻 FE Wiki](https://github.com/100-hours-a-week/10-team-matching-quiz-fe/wiki)
 
 ---
+## 과정별 레포
+
+- [🧠 AI](https://github.com/100-hours-a-week/10-team-matching-quiz-ai)
+- [🧑‍💻 BE](https://github.com/100-hours-a-week/10-team-matching-quiz-be)
+- [☁️ Cloud](https://github.com/100-hours-a-week/10-team-matching-quiz-cloud)
+- [👩‍💻 FE](https://github.com/100-hours-a-week/10-team-matching-quiz-fe)
+
+---
 
 ## 🔁 스크럼 (Daily Scrum)
 
@@ -31,12 +38,19 @@ _⚠️ 현재 위키 구성은 임시이며 지속적으로 업데이트되고 
 
 </details>
 
+<details>
+<summary>🗓️ 2주차 Daily Scrum</summary>
+
+- [🗣️ ](링크 예정)
+
+</details>
+
 ---
 
 ## 📆 스프린트
 
 <details open>
-<summary>🟢 현재: Sprint 1 (2025-04-07 ~ 2025-04-14)</summary>
+<summary>🟢 현재: Sprint 1 (2025-03-31 ~ 2025-04-14)</summary>
 
 - [Sprint Planning 1](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/8)
 - [Sprint Backlog 1](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/7)
@@ -53,10 +67,11 @@ _⚠️ 현재 위키 구성은 임시이며 지속적으로 업데이트되고 
 
 ---
 
-### 📝 해당 주차의 피드백, 리뷰, 회고 내용은 아래 공통 페이지에서 확인하세요:
-- [📊 피드백](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/FeedBack)
-- [🧪 리뷰](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/Review)
-- [🪞 회고](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/Retrospective)
+### 📝 피드백, 리뷰, 회고
+
+- [📊 주차별 피드백](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/FeedBack)
+- [🧪 스프린트별 리뷰](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/Review)
+- [🪞 스프린트별 회고](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/Retrospective)
 
 ---
 
