@@ -1,5 +1,4 @@
-# WingTerView  
-_⚠️ 현재 위키 구성은 임시이며 지속적으로 업데이트되고 있습니다._
+# WingTerView(임시)
 
 ---
 
@@ -51,7 +50,7 @@ _⚠️ 현재 위키 구성은 임시이며 지속적으로 업데이트되고 
 
 ## 📊 회고 및 리뷰
 
-- [Presentation Feedback](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/FeedBack) – 발표 피드백 모음
+- [](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/FeedBack) – 발표 피드백 모음
 - [리뷰](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/Review) – 코드/기획 리뷰 기록
 - [회고](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/Retrospective) – 팀 회고 내용 정리
 
