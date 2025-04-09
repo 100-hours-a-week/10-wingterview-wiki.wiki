@@ -26,3 +26,6 @@
 
 ## Sprint Backlog
 - [[🗓️ Sprint Backlog 1|https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/7]]
+
+## Presentation Feedback
+- [[Feedback|https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/FeedBack]]
