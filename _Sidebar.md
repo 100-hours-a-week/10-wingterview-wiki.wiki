@@ -2,7 +2,7 @@
 ## Wiki
 - [[🏠 Home Wiki|https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki]]
 - [[🧠 AI Wiki|https://github.com/100-hours-a-week/10-team-matching-quiz-ai/wiki]]
-- [[🧑‍💻 BE Wiki|https://github.com/100-hours-a-week/10-team-matching-quiz-be/wiki]]
+- [[🧑‍💻 BE Wiki|https://github.com/100-hours-a-week/10-team-matching_quiz-be/wiki]]
 - [[☁️ Cloud Wiki|https://github.com/100-hours-a-week/10-team-matching-quiz-cloud/wiki]]
 - [[👩‍💻 FE Wiki|https://github.com/100-hours-a-week/10-team-matching-quiz-fe/wiki]]
 
