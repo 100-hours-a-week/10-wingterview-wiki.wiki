@@ -32,6 +32,7 @@
 - [🗣️ 2025-04-08](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/6)
 - [🗣️ 2025-04-09](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/10)
 - [🗣️ 2025-04-10](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/12)
+- [🗣️ 2025-04-14](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/13)
 
 </details>
 
