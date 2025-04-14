@@ -1,4 +1,4 @@
-# 프로젝트 이름 : WingTerView(임시)
+# 프로젝트 이름 : WingTerView
 
 **📅 프로젝트 기간**: 2025.03.31 ~ <br>
 **🔗 [서비스 바로가기](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/)**
