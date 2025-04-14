@@ -46,7 +46,7 @@
 ## 📆 스프린트
 
 <details open>
-<summary>🟢 현재: Sprint 1 (2025-03-31 ~ 2025-04-14)</summary>
+<summary>🟢 현재: Sprint 1 (2025-03-31 ~ 2025-04-13)</summary>
 
 - [Sprint Planning 1](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/8)
 - [Sprint Backlog 1](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/7)
@@ -54,10 +54,10 @@
 </details>
 
 <details>
-<summary>🗓️ Sprint 2 (예정)</summary>
+<summary>🗓️ Sprint 2 (2025-04-14~2025-04-27)</summary>
 
-- [Sprint Planning 2](링크 예정)
-- [Sprint Backlog 2](링크 예정)
+- [Sprint Planning 2](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/14)
+- [Sprint Backlog 2](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/15)
 
 </details>
 
