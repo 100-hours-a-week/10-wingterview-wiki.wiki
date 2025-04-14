@@ -35,7 +35,7 @@
 
 </details>
 
-<details>
+<details open>
 <summary>🗓️ 2주차 Daily Scrum</summary>
 
 - [🗣️ 2025-04-14](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/13)
@@ -45,7 +45,7 @@
 
 ## 📆 스프린트
 
-<details open>
+<details>
 <summary>Sprint 1 (2025-03-31 ~ 2025-04-13)</summary>
 
 - [Sprint Planning 1](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/8)
@@ -53,7 +53,7 @@
 
 </details>
 
-<details>
+<details open>
 <summary>🟢 현재: Sprint 2 (2025-04-14~2025-04-27)</summary>
 
 - [Sprint Planning 2](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/14)
