@@ -1,4 +1,4 @@
-# WingTerView (임시)
+# WingTerView 
 
 ## 📌 프로젝트 개요
 - [비전](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/Vision)
