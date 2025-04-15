@@ -39,6 +39,7 @@
 <summary>🗓️ 2주차 Daily Scrum</summary>
 
 - [🗣️ 2025-04-14](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/13)
+- [🗣️ 2025-04-15](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/34)
 
 </details>
 
