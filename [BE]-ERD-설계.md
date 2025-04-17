@@ -1,8 +1,10 @@
 <p><a href="https://www.erdcloud.com/d/NfNDvTk89GY5fZv4x">ERD 설계 링크</a>
-&lt;br/&gt;
-&lt;img width=&quot;963&quot; alt=&quot;스크린샷 2025-04-17 오후 1 34 18&quot; src=&quot;<a href="https://github.com/user-attachments/assets/0a044c95-436c-45bf-80c6-7922f7758d8f">https://github.com/user-attachments/assets/0a044c95-436c-45bf-80c6-7922f7758d8f</a>&quot; /&gt;
-&lt;br/&gt;
+<br/>
 <a href="https://www.notion.so/1d86165de8408015bc69ebe8e18d6332?pvs=21">노션 링크</a></p>
+
+<br/>
+<img width="963" alt="스크린샷 2025-04-17 오후 1 34 18" src="https://github.com/user-attachments/assets/0a044c95-436c-45bf-80c6-7922f7758d8f" />
+
 <h1>Table 구조</h1>
 <h2>user (회원)</h2>
 
@@ -24,14 +26,6 @@ modified_at | TIMESTAMP | NOT NULL | 유저 수정 일시 |  
 <p>1:1 채팅 기능을 위한 채팅방 정보를 저장하는 테이블입니다.
 모든 채팅(chat)은 특정 채팅방에 귀속됩니다.</p>
 <h3>설계 근거</h3>
-<ul>
-<li>고유한 채팅방 식별자(id) 기반으로 관리</li>
-</ul>
-<!-- notionvc: a5f31d74-2d11-41fc-98ae-59593c520f5f -->[[ERD 설계 링크](https://www.erdcloud.com/d/NfNDvTk89GY5fZv4x)](https://www.erdcloud.com/d/NfNDvTk89GY5fZv4x)
-<br/>
-<img width="963" alt="스크린샷 2025-04-17 오후 1 34 18" src="https://github.com/user-attachments/assets/0a044c95-436c-45bf-80c6-7922f7758d8f" />
-<br/>
-[[노션 링크](https://www.notion.so/1d86165de8408015bc69ebe8e18d6332?pvs=21)](https://www.notion.so/1d86165de8408015bc69ebe8e18d6332?pvs=21)
 
 # Table 구조
 
