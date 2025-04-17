@@ -138,7 +138,8 @@ Linaria는 CSS-in-JS 라이브러리이지만 스타일이 빌드 타임에 CSS 
 ESLint는 코드의 잠재적 문제를 발견하고, Prettier는 코드 스타일을 일관되게 유지하는 역할을 합니다.
 
 <br>
-<br>
 
 # B. 유저 플로우
 https://drive.google.com/file/d/1g4DXnuSl8KO25b1PXSMoDZbSYB6Mr23R/view?usp=sharing
+
+<br>
