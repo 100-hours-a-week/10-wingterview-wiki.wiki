@@ -4,6 +4,7 @@
 
 <br/>
 <img width="963" alt="스크린샷 2025-04-17 오후 1 34 18" src="https://github.com/user-attachments/assets/0a044c95-436c-45bf-80c6-7922f7758d8f" />
+![KTB - 2기 판교  10조  모의면접 매칭 및 퀴즈 서비스 AI Service ERD](https://github.com/user-attachments/assets/f7da36da-bc63-4933-aabf-42074a49cf8f)
 
 <h1>Table 구조</h1>
 <h2>user (회원)</h2>
