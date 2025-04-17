@@ -1,3 +1,7 @@
+# A. 1단계: 기술 스택 선정
+
+[노션 링크](https://www.notion.so/devjoylee/1d62467174f08068a389e009312b2e08)
+
 ## 1. 기본 기술 스택
 
 ### Typescript
@@ -132,3 +136,9 @@ Linaria는 CSS-in-JS 라이브러리이지만 스타일이 빌드 타임에 CSS 
 일관된 코드 스타일 유지, 잠재적 버그 조기 발견, 팀 협업 시 코드 컨벤션 자동화
 
 ESLint는 코드의 잠재적 문제를 발견하고, Prettier는 코드 스타일을 일관되게 유지하는 역할을 합니다.
+
+<br>
+<br>
+
+# B. 유저 플로우
+https://drive.google.com/file/d/1g4DXnuSl8KO25b1PXSMoDZbSYB6Mr23R/view?usp=sharing
