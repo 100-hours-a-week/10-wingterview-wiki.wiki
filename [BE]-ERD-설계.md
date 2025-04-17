@@ -1,1 +1,1 @@
-[BE] ERD 설계
+[ERD 설계](https://www.erdcloud.com/d/NfNDvTk89GY5fZv4x)
