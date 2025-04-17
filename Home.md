@@ -91,11 +91,4 @@
 
 <br>
 
-## 📂 하위 위키 보기
-
-- [AI Wiki 바로가기](https://github.com/100-hours-a-week/10-team-matching-quiz-ai)
-- [Cloud Wiki 바로가기](https://github.com/100-hours-a-week/10-team-matching-quiz-cloud)
-- [Backend Wiki 바로가기](https://github.com/100-hours-a-week/10-team-matching-quiz-be)
-- [Frontend Wiki 바로가기](https://github.com/100-hours-a-week/10-team-matching-quiz-fe)
-
 
