@@ -266,9 +266,9 @@
   </head>
   <body>
     <tr><td>1</td><td>EC2 SSH 접속</td><td><code>ssh ec2-user@&lt;IP&gt;</code></td><td>없음</td></tr>
-    <tr><td>2</td><td>서버 프로세스 중단</td><td><code>pkill -f java</code></td><td>시작</td></tr>
-    <tr><td>3</td><td>Git pull</td><td><code>git pull origin main</code></td><td>O</td></tr>
-    <tr><td>4</td><td>백엔드 빌드/실행</td><td><code>./gradlew build && java -jar build/*.jar</code></td><td>O</td></tr>
+    <tr><td>2</td><td>Git pull</td><td><code>git pull origin main</code></td><td>O</td></tr>
+    <tr><td>3</td><td>백엔드 빌드/실행</td><td><code>./gradlew build && java -jar build/*.jar</code></td><td>O</td></tr>
+    <tr><td>4</td><td>서버 프로세스 중단</td><td><code>pkill -f java</code></td><td>시작</td></tr>
     <tr><td>5</td><td>프론트엔드 배포</td><td><code>npm run build && cp -r build/* /var/www/html/</code></td><td>O</td></tr>
     <tr><td>6</td><td>서버 상태 확인</td><td><code>curl localhost:8080/health</code></td><td>종료</td></tr>
   </body>
@@ -276,7 +276,7 @@
 
 <ul>
   <li><strong>총 예상 소요 시간:</strong> 약 10~15분</li>
-  <li><strong>다운타임 예상:</strong> 최대 5분 (서비스 중단)</li>
+  <li><strong>다운타임 예상:</strong> 서비스 중단</li>
 </ul>
 
 <h3>5.2. 배포 전 점검 체크리스트</h3>
