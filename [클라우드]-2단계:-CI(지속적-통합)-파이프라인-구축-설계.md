@@ -157,8 +157,11 @@
   </tbody>
 </table>
 
+<h3>4.3 CI 파이프라인 다이어그램 </h3>
+<img width="1041" alt="Image" src="https://github.com/user-attachments/assets/3ba03007-0b13-420a-a876-32f37f38b739" />
 
-<h3>4.3 파이프라인 단계별 역할</h3>
+
+<h3>4.4 파이프라인 단계별 역할</h3>
 <table border="1">
   <tr>
     <th>단계</th>
@@ -169,7 +172,7 @@
     <th>성공/실패 기준</th>
   </tr>
   <tr>
-    <td>1. 트리거 감지</td>
+    <td><strong>1. 트리거 감지</strong></td>
     <td>브랜치 Push 또는 PR 이벤트 감지</td>
     <td>GitHub Webhook</td>
     <td>-</td>
@@ -177,7 +180,7 @@
     <td>Git 이벤트 정상 수신</td>
   </tr>
   <tr>
-    <td>2. Checkout</td>
+    <td><strong>2. Checkout</strong></td>
     <td>레포지토리 코드 clone</td>
     <td>Git</td>
     <td>전체 코드베이스</td>
@@ -185,31 +188,31 @@
     <td>Clone 성공 여부</td>
   </tr>
   <tr>
-    <td>3. Build</td>
-    <td>코드 컴파일 및 패키징</td>
+    <td><strong>3. Build</strong></td>
+    <td>코드 컴파일 및 패키징 (Spring Boot: Gradle, React: npm build, AI: 선택적 빌드 스크립트)</td>
     <td>Gradle, npm</td>
     <td><code>.jar</code>, <code>/build</code> 폴더</td>
-    <td><code>dev</code>, <code>main</code></td>
+    <td><code>dev</code>, <code>main</code>, <code>hotfix/*</code></td>
     <td>Exit code 0</td>
   </tr>
   <tr>
-    <td>4. 정적 분석</td>
+    <td><strong>4. 정적 분석</strong></td>
     <td>코드 스타일 검사 및 품질 분석</td>
     <td>Checkstyle, SonarQube</td>
     <td>분석 리포트</td>
-    <td>모든 브랜치</td>
+    <td><code>dev</code>, <code>main</code>, <code>hotfix/*</code></td>
     <td>에러/경고 0건 기준</td>
   </tr>
   <tr>
-    <td>5. 테스트</td>
+    <td><strong>5. 테스트</strong></td>
     <td>단위 테스트 및 커버리지 리포트 생성</td>
     <td>JUnit, Jest, pytest</td>
     <td>HTML 리포트, 커버리지 수치</td>
-    <td>모든 브랜치</td>
+    <td><code>dev</code>, <code>main</code>, <code>hotfix/*</code></td>
     <td>테스트 통과, 커버리지 80% 이상</td>
   </tr>
   <tr>
-    <td>6. 산출물 저장</td>
+    <td><strong>6. 산출물 저장</strong></td>
     <td>빌드 결과 및 리포트 저장</td>
     <td>Jenkins, S3</td>
     <td><code>.jar</code>, <code>index.html</code>, 리포트 폴더</td>
@@ -217,14 +220,15 @@
     <td>파일 업로드 성공 여부</td>
   </tr>
   <tr>
-    <td>7. 알림 전송</td>
-    <td>결과를 Email으로 전송</td>
+    <td><strong>7. 알림 전송</strong></td>
+    <td>결과를 Email로 전송</td>
     <td>Email Plugin</td>
     <td>성공/실패 메시지</td>
     <td>모든 브랜치</td>
     <td>전송 완료 여부</td>
   </tr>
 </table>
+
 <h2>5. 커밋 메시지 양식 (Commit Convention)</h2>
 
 <p>우리 팀은 일관된 커밋 메시지를 통해 협업 시 변경 사항을 명확하게 공유하고,</p>
