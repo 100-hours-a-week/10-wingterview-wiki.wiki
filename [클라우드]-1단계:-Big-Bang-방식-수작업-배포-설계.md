@@ -137,7 +137,87 @@
 </table>
 
 
-<h2 id="tech-stack">3. 기술 스택</h2>
+<h3>2.3. GCP 도입 배경 및 멀티 클라우드 사용 이유</h3>
+
+<h4>2.3.1. GCP 도입 이유</h4>
+<ul>
+  <li>
+    <strong>AI 관련 기능 최적화:</strong> Google은 AI/ML 관련 API 및 인스턴스(Google Vertex AI, TensorFlow 엔진 등)에 강점을 보이고 있어, 
+    특정 기능은 GCP 상에서 처리하는 것이 더 효율적입니다.
+  </li>
+  <li>
+    <strong>무료 크레딧 활용:</strong> GCP 신규 사용자에게 제공되는 <strong>40만 원 상당의 무료 크레딧</strong>을 적극 활용하여, 
+    초기 학습 및 테스트 목적의 인프라를 운영할 수 있습니다. 해당 크레딧은 90일 동안 다양한 GCP 리소스(GPU 인스턴스 포함)를 사용할 수 있어 
+    비용 부담 없이 AI 기능 실험이 가능합니다.
+  </li>
+</ul>
+
+<h4>2.3.2. 멀티 클라우드 사용 이유</h4>
+<ul>
+  <li>
+    <strong>비용 효율성과 리스크 분산:</strong> AWS는 주 인프라로 사용되지만, GCP는 AI 기능에 특화되어 있어 병행 사용을 통해 
+    특정 클라우드 의존도를 줄이고 <strong>비용 효율성</strong>을 높일 수 있습니다.
+  </li>
+  <li>
+    <strong>기술 확장성 확보:</strong> 멀티 클라우드 환경은 클라우드 네이티브 인프라 설계의 핵심 요소로, 
+    실제 연동 및 분산 구조 설계를 실습할 수 있는 기회를 제공합니다.
+  </li>
+  <li>
+    <strong>장기적 유연성 확보:</strong> 특정 클라우드의 비용 증가 또는 장애 발생 시, 다른 클라우드 자원으로 빠르게 전환할 수 있는 
+    <strong>유연한 구조</strong>를 마련하는 것이 목적입니다.
+  </li>
+</ul>
+
+<h4>2.3.3. AWS 단독 vs 멀티 클라우드(AWS + GCP) 비용 비교</h4>
+
+<table border="1" cellpadding="8" cellspacing="0">
+  <thead>
+    <tr>
+      <th>항목</th>
+      <th>AWS 단독 사용</th>
+      <th>멀티 클라우드 사용 (AWS + GCP)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>AI 연산 인스턴스 (예: GPU)</strong></td>
+      <td>
+        AWS EC2 g4dn.xlarge<br />
+        약 <strong>1.2~1.4 USD/시간</strong><br />
+        월 50시간 사용 시 약 <strong>7~8만 원</strong>
+      </td>
+      <td>
+        GCP GPU 인스턴스<br />
+        <strong>GCP 무료 크레딧 40만 원 사용</strong><br />
+        3개월 동안 <strong>비용 0원</strong>
+      </td>
+    </tr>
+    <tr>
+      <td><strong>AI 스토리지 및 데이터 처리</strong></td>
+      <td>
+        S3, SageMaker 연계 시<br />
+        스토리지 + I/O 요청별 과금<br />
+        <strong>약 1~2만 원/월</strong>
+      </td>
+      <td>
+        GCP Cloud Storage 및 BigQuery 사용<br />
+        <strong>크레딧 내 무료 사용</strong>
+      </td>
+    </tr>
+    <tr>
+      <td><strong>총 AI 관련 인프라 비용</strong></td>
+      <td><strong>월 약 9~10만 원</strong></td>
+      <td><strong>0원 (무료 크레딧 내 전액 커버)</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>
+  따라서, 단기적으로는 GCP의 크레딧을 활용하여 비용을 최소화하고, 장기적으로는 각 클라우드의 장점을 살리는 구조를 통해 
+  <strong>운영비 절감</strong>과 <strong>서비스 유연성 확보</strong>라는 두 마리 토끼를 모두 잡을 수 있습니다.
+</p>
+
+<h3 id="tech-stack">3. 기술 스택</h2>
 <table>
   <head>
     <tr><th>구분</th><th>기술</th></tr>
