@@ -279,7 +279,7 @@
   <li><strong>다운타임 예상:</strong> 최대 5분 (서비스 중단)</li>
 </ul>
 
-<h2>5.2. 배포 전 점검 체크리스트</h2>
+<h3>5.2. 배포 전 점검 체크리스트</h3>
 
 <table border="1">
   <tr><th>항목</th><th>확인 여부</th><th>비고</th></tr>
@@ -292,7 +292,7 @@
   <tr><td>백업 여부</td><td>☐</td><td>이전 버전 zip 보관</td></tr>
 </table>
 
-<h2>5.3. 담당자 역할 분담표</h2>
+<h3>5.3. 담당자 역할 분담표</h3>
 
 <table border="1">
   <tr><th>이름</th><th>역할</th><th>비고</th></tr>
@@ -301,6 +301,86 @@
   <tr><td>ken,jihoo(클라우드)</td><td>배포 로그 정리 및 보고</td><td>배포 보고서 작성</td></tr>
   <tr><td>ken,jihoo(클라우드)</td><td>기능 테스트 / 장애 감지</td><td>Test Case 수행</td></tr>
 </table>
+
+<h3>5.4. 수작업 배포 스크립트 (FE / BE / AI)</h3>
+
+<h4>5.4.1 백엔드(Spring Boot) 배포 스크립트</h4>
+
+<pre><code class="language-bash">#!/bin/bash
+
+echo "[BE] 백엔드 배포 시작..."
+
+# 1. EC2 접속 생략 (로컬 실행 가정)
+echo "[1] 기존 백엔드 프로세스 중지 중..."
+pkill -f 'java -jar'
+
+# 2. Git 업데이트
+echo "[2] 최신 코드 pull 중..."
+cd /home/ec2-user/backend
+git pull origin main
+
+# 3. 빌드 및 실행
+echo "[3] Gradle 빌드 중..."
+./gradlew build
+
+echo "[4] JAR 실행 중..."
+nohup java -jar build/libs/*.jar > /home/ec2-user/logs/backend.log 2>&1 &
+
+echo "[5] 서버 상태 확인 중..."
+sleep 5
+curl -f http://localhost:8080/health || echo "⚠️ 서버 상태 확인 실패"
+
+echo "[BE] 백엔드 배포 완료"
+</code></pre>
+
+<h4>5.4.2. 프론트엔드(React) 배포 스크립트</h4>
+
+<pre><code class="language-bash">#!/bin/bash
+
+echo "[FE] 프론트엔드 배포 시작..."
+
+# 1. 코드 위치로 이동 및 업데이트
+cd /home/ec2-user/frontend
+echo "[1] Git pull..."
+git pull origin main
+
+# 2. 빌드 및 배포
+echo "[2] React 앱 빌드 중..."
+npm install
+npm run build
+
+echo "[3] 빌드 결과 복사 중..."
+rm -rf /var/www/html/*
+cp -r build/* /var/www/html/
+
+echo "[FE] 프론트엔드 배포 완료"
+</code></pre>
+
+<h4>5.4.3. AI 서버 배포 스크립트 (GCP)</h4>
+
+<pre><code class="language-bash">#!/bin/bash
+
+echo "[AI] 꼬리질문 AI 서버 배포 시작..."
+
+# 1. SSH 접속 후 작업 (GCP에서 직접 실행 가정)
+cd /home/gcp-user/ai-server
+echo "[1] Git pull..."
+git pull origin main
+
+# 2. Python 환경 실행
+echo "[2] 가상환경 활성화 및 라이브러리 설치"
+source venv/bin/activate
+pip install -r requirements.txt
+
+# 3. 서버 재시작
+echo "[3] 기존 서버 종료..."
+pkill -f 'python main.py'
+
+echo "[4] AI 서버 실행..."
+nohup python main.py > ai.log 2>&1 &
+
+echo "[AI] 배포 완료"
+</code></pre>
 
 
 <h2 id="risks">6. 수작업 배포의 한계 및 리스크</h2>
