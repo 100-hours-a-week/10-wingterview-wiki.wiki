@@ -1,11 +1,14 @@
-<h2>2단계: CI(지속적 통합) 파이프라인 구축 설계</h2>
-<h3>2. CI(지속적 통합)의 필요성 및 도구 선택</h3>
+<h1>2단계: CI(지속적 통합) 파이프라인 구축 설계</h1>
+<h2>1. CI배포 파이프라인 아키텍처</h2>
+<img width="924" alt="Image" src="https://github.com/user-attachments/assets/3fcba30c-9816-4763-ae25-df67d5e48a51" />
+
+<h2>2. CI(지속적 통합)의 필요성 및 도구 선택</h2>
 
 <p>CI는 개발자가 코드를 자주 메인 브랜치에 병합할 수 있도록 지원하는 개발 방식이다.</p>
 <p>이를 위해 CI 도구는 코드가 커밋되거나 푸시될 때 자동으로 빌드, 테스트, 정적 분석 등을 수행해 문제를 빠르게 감지하고 코드 품질을 유지하게 도와준다.</p>
 
 
-<p><strong>2.1 도입 배경</strong></p>
+<h3>2.1 도입 배경</h3>
 <p>우리는 1단계에서 모든 컴포넌트를 EC2에 통합 배포하는 <strong>빅뱅 수작업 배포 방식</strong>을 사용했다.</p>
 <p>이 방식은 빠른 MVP 구축에는 효과적이었지만, 서비스가 실제 운영 또는 반복 테스트 단계에 진입하면서 다음과 같은 문제가 예상되었다:</p>
 <ul>
@@ -16,7 +19,7 @@
 </ul>
 <p>이러한 문제를 해결하기 위해, 각 레포지토리에 대해 커밋 단위로 자동으로 빌드와 테스트가 수행되는 CI 체계가 필요하게 되었고, CI 체계를 이용하여 서비스의 일관성과 안정성을 확보하고자 한다.</p>
 
-<p><strong>2.2 Jenkins를 선택한 이유 (GitHub Actions와의 비교)</strong></p>
+<h3>2.2 Jenkins를 선택한 이유 (GitHub Actions와의 비교)</h3>
 <table border="1">
   <tr>
     <th>비교 항목</th>
@@ -44,7 +47,7 @@
   </tr>
 </table>
 
-<h3>3. CI 도입 시 기대 효과</h3>
+<h2>3. CI 도입 시 기대 효과</h2>
 <table border="1">
   <tr>
     <th>항목</th>
@@ -72,9 +75,9 @@
   </tr>
 </table>
 
-<h3>4. CI 파이프라인 단계 설명</h3>
+<h2>4. CI 파이프라인 단계 설명</h2>
 
-<p><strong>🔁 브랜치 전략</strong></p>
+<h3>🔁 브랜치 전략</h3>
 <table border="1">
   <tr>
     <th>브랜치</th>
@@ -106,7 +109,7 @@
   </tr>
 </table>
 
-<p><strong>🔧 파이프라인 구성 요약</strong></p>
+<h3>🔧 파이프라인 구성 요약</h3>
 <table border="1">
   <tr>
     <th>항목</th>
@@ -141,7 +144,7 @@
   </tr>
 </table>
 
-<p><strong>🧩 파이프라인 단계별 역할</strong></p>
+<h3>🧩 파이프라인 단계별 역할</h3>
 <table border="1">
   <tr>
     <th>단계</th>
@@ -201,24 +204,23 @@
   </tr>
   <tr>
     <td>7. 알림 전송</td>
-    <td>결과를 Email 또는 Slack으로 전송</td>
-    <td>Email Plugin, Slack Plugin</td>
+    <td>결과를 Email으로 전송</td>
+    <td>Email Plugin</td>
     <td>성공/실패 메시지</td>
     <td>모든 브랜치</td>
     <td>전송 완료 여부</td>
   </tr>
 </table>
-<h3>5. 커밋 메시지 양식 (Commit Convention)</h3>
+<h2>5. 커밋 메시지 양식 (Commit Convention)</h2>
 
 <p>우리 팀은 일관된 커밋 메시지를 통해 협업 시 변경 사항을 명확하게 공유하고,</p>
 <p>CI 파이프라인 자동화 및 향후 릴리즈 노트 생성에도 활용하기 위해 <strong>다음과 같은 형식을 적용</strong>한다.</p>
 
-<p><strong>🔤 커밋 메시지 구조</strong></p>
+<h3>🔤 커밋 메시지 구조</h3>
 
 <pre><code>&lt;타입&gt;: &lt;변경 요약&gt; (선택적으로 #이슈번호 포함)</code></pre>
 
-<p><strong>🔧 타입 정의</strong></p>
-
+<h3>🔧 타입 정의</h3>
 <table border="1">
   <tr>
     <th>타입</th>
@@ -264,12 +266,11 @@
 
 <hr>
 
-<h3>5. 레포지토리별 테스트 도구 명세</h3>
+<h2>6. 레포지토리별 테스트 도구 명세</h2>
 
 <p>CI 파이프라인에서 자동화 테스트를 수행하기 위해, 각 레포지토리에 맞는 테스트 프레임워크 및 커버리지 도구를 다음과 같이 설정한다.</p>
 
-<p><strong>🧪 테스트 도구 요약</strong></p>
-
+<h3>🧪 테스트 도구 요약</h3>
 <table border="1">
   <tr>
     <th>레포지토리</th>
@@ -303,7 +304,7 @@
 
 <hr>
 
-<p><strong>📌 테스트 실행 기준</strong></p>
+<h3>📌 테스트 실행 기준</h3>
 
 <ul>
   <li>모든 Pull Request에는 최소한 테스트 및 정적 분석이 수행되어야 한다.</li>
@@ -311,7 +312,7 @@
   <li>테스트 실패 또는 커버리지 기준 미달 시 병합 불가 원칙 적용 예정.</li>
 </ul>
 
-<h3>7. 파이프라인 구성 요약</h3>
+<h2>7. 파이프라인 구성 요약</h2>
 
 <table border="1">
   <tr>
@@ -365,15 +366,15 @@
   </tr>
   <tr>
     <td><strong>7. 알림</strong></td>
-    <td>결과 Slack 알림 발송</td>
-    <td>Slack Plugin</td>
+    <td>결과 Email 알림 발송</td>
+    <td>Email Plugin</td>
     <td>성공/실패 메시지</td>
     <td>전송 성공</td>
   </tr>
 </table>
-<h3>8. Jenkinsfile 작성</h3>
+<h2>8. Jenkinsfile 작성</h2>
 
-<p><strong>8.1 백엔드 Jenkinsfile (Java + Gradle + Spring Boot)</strong></p>
+<h3>8.1 백엔드 Jenkinsfile (Java + Gradle + Spring Boot)</h3>
 
 <pre><code>pipeline {
     agent any
@@ -445,7 +446,7 @@
 
 <hr>
 
-<p><strong>8.2 프론트엔드 Jenkinsfile (React + npm + Jest)</strong></p>
+<h3>8.2 프론트엔드 Jenkinsfile (React + npm + Jest)</h3>
 
 <pre><code>pipeline {
     agent any
@@ -510,7 +511,7 @@
 
 <hr>
 
-<p><strong>8.3 AI Jenkinsfile (Python + Pytest + coverage)</strong></p>
+<h3>8.3 AI Jenkinsfile (Python + Pytest + coverage)</h3>
 
 <pre><code>pipeline {
     agent any
@@ -576,7 +577,8 @@
 }
 </code></pre>
 
-<h3>9. CI 도입의 한계 및 리스크</h3>
+<h2>9. CI 도입의 한계 및 리스크</h2>
+
 
 <table border="1">
   <tr>
@@ -609,7 +611,7 @@
   </tr>
 </table>
 
-<h3>10. 향후 개선 방향</h3>
+<h2>10. 향후 개선 방향</h2>
 
 <table border="1">
   <tr>
