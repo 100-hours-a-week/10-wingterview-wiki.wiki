@@ -77,74 +77,88 @@
 
 <h2>4. CI 파이프라인 단계 설명</h2>
 
-<h3>🔁 브랜치 전략</h3>
+<h3>4.1 브랜치 전략</h3>
 <table border="1">
-  <tr>
-    <th>브랜치</th>
-    <th>목적</th>
-    <th>CI 실행 단계</th>
-    <th>병합 대상</th>
-    <th>병합 조건</th>
-  </tr>
-  <tr>
-    <td><code>feature/*</code></td>
-    <td>기능 단위 개발</td>
-    <td>✅ 정적 분석 ✅ 단위 테스트</td>
-    <td><code>dev</code></td>
-    <td>CI 통과 후 PR 생성 및 코드 리뷰 승인</td>
-  </tr>
-  <tr>
-    <td><code>dev</code></td>
-    <td>통합 개발/테스트</td>
-    <td>✅ 전체 파이프라인</td>
-    <td><code>main</code></td>
-    <td>QA 완료 후 팀 승인 or 일정 기반 병합</td>
-  </tr>
-  <tr>
-    <td><code>main</code></td>
-    <td>릴리즈/배포용 코드</td>
-    <td>✅ 전체 재검증 + 태그 생성 가능</td>
-    <td>(없음)</td>
-    <td>병합 후 수동 또는 자동 배포 수행 (CD 시)</td>
-  </tr>
+  <thead>
+    <tr>
+      <th>브랜치</th>
+      <th>목적</th>
+      <th>CI 실행 단계</th>
+      <th>병합 대상</th>
+      <th>병합 조건</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>feature/*</code></td>
+      <td>기능 단위 개발</td>
+      <td> CI 없음 (정적 분석 및 테스트 생략)</td>
+      <td><code>dev</code></td>
+      <td>기능 개발 완료 후 PR 생성, 코드 리뷰 승인 시 병합</td>
+    </tr>
+    <tr>
+      <td><code>dev</code></td>
+      <td>통합 개발 및 QA</td>
+      <td> 전체 파이프라인 실행(빌드, 정적 분석, 테스트, 커버리지)</td>
+      <td><code>main</code></td>
+      <td>QA 완료 및 팀 승인 또는 일정 기반 배포 시점에 병합</td>
+    </tr>
+    <tr>
+      <td><code>main</code></td>
+      <td>릴리즈/운영 브랜치</td>
+      <td> 전체 재검증 실행 + 태그 생성 가능</td>
+      <td>(없음)</td>
+      <td>병합 후 배포 수행, 안정화 완료 후 hotfix 병합 가능</td>
+    </tr>
+    <tr>
+      <td><code>hotfix/*</code></td>
+      <td>운영 중 긴급 수정</td>
+      <td> 전체 파이프라인 실행</td>
+      <td><code>main</code>, <code>dev</code></td>
+      <td>빠른 수정 적용 후 main에 병합, dev와 코드 동기화 필요</td>
+    </tr>
+  </tbody>
 </table>
 
-<h3>🔧 파이프라인 구성 요약</h3>
+
+<h3>4.2 파이프라인 구성 요약</h3>
 <table border="1">
-  <tr>
-    <th>항목</th>
-    <th>내용</th>
-  </tr>
-  <tr>
-    <td><strong>대상 레포지토리</strong></td>
-    <td>백엔드(Spring Boot), 프론트엔드(React), AI 서버(Python)</td>
-  </tr>
-  <tr>
-    <td><strong>트리거 조건</strong></td>
-    <td><code>feature/*</code>, <code>dev</code>, <code>main</code> 브랜치에 Push 또는 PR 생성 시</td>
-  </tr>
-  <tr>
-    <td><strong>브랜치별 실행 단계</strong></td>
-    <td>
-      - <code>feature/*</code>: Checkout → 정적 분석 → 테스트 → 알림<br>
-      - <code>dev</code>, <code>main</code>: Checkout → Build → 정적 분석 → 테스트 → 산출물 저장 → 알림
-    </td>
-  </tr>
-  <tr>
-    <td><strong>성공 기준</strong></td>
-    <td>빌드/테스트 에러 0건, 정적 분석 오류 없음, 테스트 커버리지 기준 통과</td>
-  </tr>
-  <tr>
-    <td><strong>실패 기준</strong></td>
-    <td>빌드 실패, 테스트 실패, SonarQube/Coverage 기준 미달</td>
-  </tr>
-  <tr>
-    <td><strong>산출물 위치</strong></td>
-    <td>Jenkins Workspace (`dev`/`main` 브랜치만 저장)</td>
-  </tr>
+  <thead>
+    <tr>
+      <th>항목</th>
+      <th>내용</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>대상 레포지토리</strong></td>
+      <td>백엔드(Spring Boot), 프론트엔드(React), AI 서버(Python)</td>
+    </tr>
+    <tr>
+      <td><strong>트리거 조건</strong></td>
+      <td><code>feature/*</code>, <code>dev</code>, <code>main</code> 브랜치에 Push 또는 PR 생성 시</td>
+    </tr>
+    <tr>
+      <td><strong>브랜치별 실행 단계</strong></td>
+      <td>- <code>dev</code>, <code>main</code>, <code>hotfix/*</code>: Checkout → Build → 정적 분석 → 테스트 → 산출물 저장 → 알림</td>
+    </tr>
+    <tr>
+      <td><strong>성공 기준</strong></td>
+      <td>빌드/테스트 에러 0건, 정적 분석 오류 없음, 테스트 커버리지 기준 통과</td>
+    </tr>
+    <tr>
+      <td><strong>실패 기준</strong></td>
+      <td>빌드 실패, 테스트 실패, SonarQube/Coverage 기준 미달</td>
+    </tr>
+    <tr>
+      <td><strong>산출물 위치</strong></td>
+      <td>Jenkins Workspace (레포별 빌드 파일 보관, <code>dev</code>/<code>main</code> 브랜치만 저장)</td>
+    </tr>
+  </tbody>
 </table>
 
-<h3>🧩 파이프라인 단계별 역할</h3>
+
+<h3>4.3 파이프라인 단계별 역할</h3>
 <table border="1">
   <tr>
     <th>단계</th>
@@ -216,11 +230,11 @@
 <p>우리 팀은 일관된 커밋 메시지를 통해 협업 시 변경 사항을 명확하게 공유하고,</p>
 <p>CI 파이프라인 자동화 및 향후 릴리즈 노트 생성에도 활용하기 위해 <strong>다음과 같은 형식을 적용</strong>한다.</p>
 
-<h3>🔤 커밋 메시지 구조</h3>
+<h3>5.1 커밋 메시지 구조</h3>
 
 <pre><code>&lt;타입&gt;: &lt;변경 요약&gt; (선택적으로 #이슈번호 포함)</code></pre>
 
-<h3>🔧 타입 정의</h3>
+<h3>5.2 타입 정의</h3>
 <table border="1">
   <tr>
     <th>타입</th>
@@ -270,7 +284,7 @@
 
 <p>CI 파이프라인에서 자동화 테스트를 수행하기 위해, 각 레포지토리에 맞는 테스트 프레임워크 및 커버리지 도구를 다음과 같이 설정한다.</p>
 
-<h3>🧪 테스트 도구 요약</h3>
+<h3>6.1 테스트 도구 요약</h3>
 <table border="1">
   <tr>
     <th>레포지토리</th>
@@ -304,7 +318,7 @@
 
 <hr>
 
-<h3>📌 테스트 실행 기준</h3>
+<h3>6.2 테스트 실행 기준</h3>
 
 <ul>
   <li>모든 Pull Request에는 최소한 테스트 및 정적 분석이 수행되어야 한다.</li>
@@ -432,12 +446,12 @@
     post {
         success {
             mail to: 'team@example.com',
-                 subject: "✅ 빌드 성공: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                 subject: " 빌드 성공: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
                  body: "Jenkins에서 백엔드 빌드가 성공했습니다.\n\n- 프로젝트: ${env.JOB_NAME}\n- 빌드 번호: ${env.BUILD_NUMBER}\n- 결과: SUCCESS"
         }
         failure {
             mail to: 'team@example.com',
-                 subject: "❌ 빌드 실패: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                 subject: " 빌드 실패: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
                  body: "Jenkins에서 백엔드 빌드가 실패했습니다.\n\n- 프로젝트: ${env.JOB_NAME}\n- 빌드 번호: ${env.BUILD_NUMBER}\n- 결과: FAILURE"
         }
     }
@@ -565,12 +579,12 @@
     post {
         success {
             mail to: 'team@example.com',
-                 subject: "✅ AI 빌드 성공: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                 subject: " AI 빌드 성공: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
                  body: "Jenkins에서 AI 서버 빌드가 성공했습니다.\n\n- 프로젝트: ${env.JOB_NAME}\n- 빌드 번호: ${env.BUILD_NUMBER}\n- 결과: SUCCESS"
         }
         failure {
             mail to: 'team@example.com',
-                 subject: "❌ AI 빌드 실패: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                 subject: " AI 빌드 실패: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
                  body: "Jenkins에서 AI 서버 빌드가 실패했습니다.\n\n- 프로젝트: ${env.JOB_NAME}\n- 빌드 번호: ${env.BUILD_NUMBER}\n- 결과: FAILURE"
         }
     }
