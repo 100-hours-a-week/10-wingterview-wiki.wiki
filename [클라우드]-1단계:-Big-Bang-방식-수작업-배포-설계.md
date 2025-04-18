@@ -217,7 +217,7 @@
   <strong>운영비 절감</strong>과 <strong>서비스 유연성 확보</strong>라는 두 마리 토끼를 모두 잡을 수 있습니다.
 </p>
 
-<h3 id="tech-stack">3. 기술 스택</h2>
+<h2 id="tech-stack">3. 기술 스택</h2>
 <table>
   <head>
     <tr><th>구분</th><th>기술</th></tr>
