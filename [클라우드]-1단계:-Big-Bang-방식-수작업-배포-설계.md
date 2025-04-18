@@ -45,18 +45,18 @@
 <h4>🧩 서비스 운영 환경 (MVP 기준)</h4>
 
 <table>
-  <thead>
+  <head>
     <tr>
       <th>항목</th>
       <th>내용</th>
     </tr>
-  </thead>
-  <tbody>
+  </head>
+  <body>
     <tr><td>초기 사용자 수</td><td>약 50~100명 예상 (카카오테크 부트캠프 참가자 한정)</td></tr>
     <tr><td>사용 패턴</td><td>초반에는 실제 사용자보다는 개발팀의 QA 및 내부 테스트 위주로 활용</td></tr>
     <tr><td>동시 접속</td><td>매우 적을 것으로 예상됨</td></tr>
     <tr><td>배포 빈도</td><td>기능 변경 사항이 확정된 후 수동 반영 → 초기에는 낮지만, QA 피드백에 따라 1~2주 단위 수정 가능성 있음</td></tr>
-  </tbody>
+  </body>
 </table>
 
 <h3>🎯 빅뱅 배포 선택 이유</h3>
@@ -106,13 +106,13 @@
 <h3>✅ 빅뱅 배포 방식의 장점</h3>
 
 <table>
-  <thead>
+  <head>
     <tr>
       <th>장점</th>
       <th>설명</th>
     </tr>
-  </thead>
-  <tbody>
+  </head>
+  <body>
     <tr>
       <td><strong>단순한 배포 절차</strong></td>
       <td>프론트, 백엔드, DB를 하나의 서버에서 통합 실행 가능 → 설정과 배포 간편</td>
@@ -133,7 +133,7 @@
       <td><strong>낮은 초기 위험 부담</strong></td>
       <td>외부 사용자 적고, 트래픽 부담 낮아 시스템 리스크도 작음</td>
     </tr>
-  </tbody>
+  </body>
 </table>
 
 
@@ -171,14 +171,14 @@
 <h4>2.3.3. AWS 단독 vs 멀티 클라우드(AWS + GCP) 비용 비교</h4>
 
 <table border="1" cellpadding="8" cellspacing="0">
-  <thead>
+  <head>
     <tr>
       <th>항목</th>
       <th>AWS 단독 사용</th>
       <th>멀티 클라우드 사용 (AWS + GCP)</th>
     </tr>
-  </thead>
-  <tbody>
+  </head>
+  <body>
     <tr>
       <td><strong>AI 연산 인스턴스 (예: GPU)</strong></td>
       <td>
@@ -209,7 +209,7 @@
       <td><strong>월 약 9~10만 원</strong></td>
       <td><strong>0원 (무료 크레딧 내 전액 커버)</strong></td>
     </tr>
-  </tbody>
+  </body>
 </table>
 
 <p>
@@ -254,7 +254,7 @@
 
 <h2 id="process">5. 수작업 배포 프로세스 설계</h2>
 
-<h3>📋 배포 시나리오</h3>
+<h3>5.1. 배포 시나리오</h3>
 <table>
   <head>
     <tr>
@@ -278,6 +278,30 @@
   <li><strong>총 예상 소요 시간:</strong> 약 10~15분</li>
   <li><strong>다운타임 예상:</strong> 최대 5분 (서비스 중단)</li>
 </ul>
+
+<h2>5.2. 배포 전 점검 체크리스트</h2>
+
+<table border="1">
+  <tr><th>항목</th><th>확인 여부</th><th>비고</th></tr>
+  <tr><td>서버 접근 권한 확인</td><td>☐</td><td>EC2 SSH</td></tr>
+  <tr><td>Git 브랜치 상태</td><td>☐</td><td>main 최신 여부</td></tr>
+  <tr><td>빌드 성공 여부</td><td>☐</td><td>에러 로그 확인</td></tr>
+  <tr><td>환경 변수 설정</td><td>☐</td><td>.env 파일 확인</td></tr>
+  <tr><td>DB 연결 상태</td><td>☐</td><td>MySQL 정상 연결</td></tr>
+  <tr><td>프론트 빌드 확인</td><td>☐</td><td>npm run build 성공</td></tr>
+  <tr><td>백업 여부</td><td>☐</td><td>이전 버전 zip 보관</td></tr>
+</table>
+
+<h2>5.3. 담당자 역할 분담표</h2>
+
+<table border="1">
+  <tr><th>이름</th><th>역할</th><th>비고</th></tr>
+  <tr><td>ken(클라우드)</td><td>백엔드 배포 / 로그 모니터링</td><td>Spring Boot, EC2</td></tr>
+  <tr><td>jihoo(클라우드)</td><td>프론트 배포 / UI 테스트</td><td>React, Nginx</td></tr>
+  <tr><td>ken,jihoo(클라우드)</td><td>배포 로그 정리 및 보고</td><td>배포 보고서 작성</td></tr>
+  <tr><td>ken,jihoo(클라우드)</td><td>기능 테스트 / 장애 감지</td><td>Test Case 수행</td></tr>
+</table>
+
 
 <h2 id="risks">6. 수작업 배포의 한계 및 리스크</h2>
 <table>
