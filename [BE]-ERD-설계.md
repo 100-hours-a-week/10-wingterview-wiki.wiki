@@ -1,34 +1,4 @@
 <p><a href="https://www.erdcloud.com/d/NfNDvTk89GY5fZv4x">ERD 설계 링크</a>
-<br/>
-<a href="https://www.notion.so/1d86165de8408015bc69ebe8e18d6332?pvs=21">노션 링크</a></p>
-
-<br/>
-<img width="963" alt="스크린샷 2025-04-17 오후 1 34 18" src="https://github.com/user-attachments/assets/0a044c95-436c-45bf-80c6-7922f7758d8f" />
-![KTB - 2기 판교  10조  모의면접 매칭 및 퀴즈 서비스 AI Service ERD](https://github.com/user-attachments/assets/f7da36da-bc63-4933-aabf-42074a49cf8f)
-
-<h1>Table 구조</h1>
-<h2>user (회원)</h2>
-
-컬럼명 | 타입 | 제약조건 | 설명 | 비고
--- | -- | -- | -- | --
-id | BIGINT | NOT NULL | 유저 식별번호 | UUID, PK
-provider | VARCHAR(20) | NOT NULL | Oauth 제공자 | Enum으로 관리 (KAKAO, GOOGLE 등)
-provider_id | BIGINT | NOT NULL | Oauth 식별번호 | Unique
-name | VARCHAR(10) | NOT NULL | 유저 이름 | 2~10자, 한글만 허용
-nickname | VARCHAR(50) | NOT NULL | 닉네임 | 최소 5자, 최대 50자
-seat | INT | NOT NULL | 자리 위치 좌표 | 9 * 18 위치 정보를 1~162 숫자로 매핑
-profile_image_key | VARCHAR(255) | NULL | 프로필 사진 키 | AWS S3 key 값 저장
-curriculum | VARCHAR(5) | NOT NULL | 교육 과정 | 풀스택, 인공지능, 클라우드 중 하나 (enum)
-created_at | TIMESTAMP | NOT NULL | 유저 생성 일시 |  
-modified_at | TIMESTAMP | NOT NULL | 유저 수정 일시 |  
-
-
-<h3>설명</h3>
-<p>1:1 채팅 기능을 위한 채팅방 정보를 저장하는 테이블입니다.
-모든 채팅(chat)은 특정 채팅방에 귀속됩니다.</p>
-<h3>설계 근거</h3>
-
-# Table 구조
 
 ## user (회원)
 
@@ -39,11 +9,13 @@ modified_at | TIMESTAMP | NOT NULL | 유저 수정 일시 |  
 | provider_id | BIGINT | NOT NULL | Oauth 식별번호 | Unique |
 | name | VARCHAR(10) | NOT NULL | 유저 이름 | 2~10자, 한글만 허용 |
 | nickname | VARCHAR(50) | NOT NULL | 닉네임 | 최소 5자, 최대 50자 |
+| email | VARCHAR(320) | NOT NULL | 이메일 |  |
 | seat | INT | NOT NULL | 자리 위치 좌표 | 9 * 18 위치 정보를 1~162 숫자로 매핑 |
-| profile_image_key | VARCHAR(255) | NULL | 프로필 사진 키 | AWS S3 key 값 저장 |
+| profile_image_url | VARCHAR(255) | NULL | 프로필 사진 키 | AWS S3 url |
 | curriculum | VARCHAR(5) | NOT NULL | 교육 과정 | 풀스택, 인공지능, 클라우드 중 하나 (enum) |
 | created_at | TIMESTAMP | NOT NULL | 유저 생성 일시 |  |
 | modified_at | TIMESTAMP | NOT NULL | 유저 수정 일시 |  |
+| refresh_token | VARCHAR(500) | NULL |  | null일 시 비로그인 |
 
 ### 설명
 
@@ -55,7 +27,7 @@ Kakao OAuth2 Authorization code flow를 통해 생성되는 회원 정보를 담
 - `id`는 보안성을 위해 UUID 기반으로 설정 (규칙 예측 방지)
 - `provider`는 추후 Google, Naver 등의 확장을 고려한 enum 값
 - `provider_id`는 외부 플랫폼 식별용
-- `profile_image_key`는 S3 객체의 key만 저장하여 정적 리소스와 분리
+- `profile_image_url`는 S3 객체의 url 저장
 - `created_at`, `modified_at`은 MySQL에서 자동 관리
 
 ---
@@ -81,8 +53,9 @@ Kakao OAuth2 Authorization code flow를 통해 생성되는 회원 정보를 담
 
 | 컬럼명 | 타입 | 제약조건 | 설명 | 비고 |
 | --- | --- | --- | --- | --- |
-| user_id | BIGINT | NOT NULL | 유저 식별번호 | PK, FK |
-| job_interest_id | BIGINT | NOT NULL | 직무 식별번호 | PK, FK |
+| id | BIGINT | NOT NULL | 회원 희망 직무 식별번호 | PK|
+| user_id | BIGINT | NOT NULL | 유저 식별번호 | FK |
+| job_interest_id | BIGINT | NOT NULL | 직무 식별번호 | FK |
 
 ### 설명
 
@@ -91,7 +64,6 @@ Kakao OAuth2 Authorization code flow를 통해 생성되는 회원 정보를 담
 ### 설계 근거
 
 - N:M 구조 매핑용 중간 테이블
-- 복합 키(PK)로 유저와 직무 조합을 고유하게 관리
 
 ---
 
@@ -116,8 +88,9 @@ Kakao OAuth2 Authorization code flow를 통해 생성되는 회원 정보를 담
 
 | 컬럼명 | 타입 | 제약조건 | 설명 | 비고 |
 | --- | --- | --- | --- | --- |
-| user_id | BIGINT | NOT NULL | 유저 식별번호 | PK, FK |
-| tech_stack_id | BIGINT | NOT NULL | 기술 스택 식별번호 | PK, FK |
+| id | BIGINT | NOT NULL | 회원 기술 스택 식별번호 | PK |
+| user_id | BIGINT | NOT NULL | 유저 식별번호 | FK |
+| tech_stack_id | BIGINT | NOT NULL | 기술 스택 식별번호 | FK |
 
 ### 설명
 
@@ -126,7 +99,6 @@ Kakao OAuth2 Authorization code flow를 통해 생성되는 회원 정보를 담
 ### 설계 근거
 
 - N:M 구조 매핑용 중간 테이블
-- 복합 키(PK)로 유저와 기술 스택 조합을 고유하게 관리
 
 ---
 
@@ -152,8 +124,9 @@ Kakao OAuth2 Authorization code flow를 통해 생성되는 회원 정보를 담
 
 | 컬럼명 | 타입 | 제약조건 | 설명 | 비고 |
 | --- | --- | --- | --- | --- |
-| user_id | BIGINT | NOT NULL | 유저 식별번호 | PK, FK |
-| main_question_id | BIGINT | NOT NULL | 메인 질문 식별번호 | PK, FK |
+| id | BIGINT | NOT NULL | 회원 메인 질문 식별번호 | PK |
+| user_id | BIGINT | NOT NULL | 유저 식별번호 | FK |
+| main_question_id | BIGINT | NOT NULL | 메인 질문 식별번호 | FK |
 | created_at | TIMESTAMP | NOT NULL | 질문 받은 일시 |  |
 
 ### 설명
@@ -171,7 +144,8 @@ Kakao OAuth2 Authorization code flow를 통해 생성되는 회원 정보를 담
 
 | 컬럼명 | 타입 | 제약조건 | 설명 | 비고 |
 | --- | --- | --- | --- | --- |
-| id | BIGINT | NOT NULL | 유저 식별번호 | PK, FK |
+| id | BIGINT | NOT NULL | 퀴즈 통계 식별번호 | PK |
+| user_id | BIGINT | NOT NULL | 유저 식별번호 | FK |
 | solved_cnt | INT | NOT NULL | 푼 퀴즈 수 | 기본값 0 |
 | correct_cnt | INT | NOT NULL | 맞은 퀴즈 수 | 기본값 0 |
 
@@ -190,7 +164,8 @@ Kakao OAuth2 Authorization code flow를 통해 생성되는 회원 정보를 담
 
 | 컬럼명 | 타입 | 제약조건 | 설명 | 비고 |
 | --- | --- | --- | --- | --- |
-| id | BIGINT | NOT NULL | 유저 식별번호 | PK, FK |
+| id | BIGINT | NOT NULL | 오늘의 퀴즈 통계 식별번호 | PK |
+| user_id | BIGINT | NOT NULL | 유저 식별번호 | FK |
 | solved_cnt | INT | NOT NULL | 푼 퀴즈 수 | 기본값 10 |
 | correct_cnt | INT | NOT NULL | 맞은 퀴즈 수 | 기본값 0 |
 
@@ -209,8 +184,9 @@ Kakao OAuth2 Authorization code flow를 통해 생성되는 회원 정보를 담
 
 | 컬럼명 | 타입 | 제약조건 | 설명 | 비고 |
 | --- | --- | --- | --- | --- |
-| id | BIGINT | NOT NULL | 유저 식별번호 | PK, FK |
-| cnt | INT | NOT NULL | 면접 참여 횟수 |  |
+| id | BIGINT | NOT NULL | 면접 통계 식별번호 | PK |
+| user_id | BIGINT | NOT NULL | 유저 식별번호 | PK, FK |
+| interview_cnt | INT | NOT NULL | 면접 횟수 |  |
 
 ### 설명
 
@@ -245,7 +221,11 @@ Kakao OAuth2 Authorization code flow를 통해 생성되는 회원 정보를 담
 | 컬럼명 | 타입 | 제약조건 | 설명 | 비고 |
 | --- | --- | --- | --- | --- |
 | id | BIGINT | NOT NULL | 채팅방 식별번호 | PK |
+| user_id | BIGINT | NOT NULL | 유저 식별번호 | FK |
+| other_user_id | BIGINT | NOT NULL | 상대방 식별번호 | FK |
+| title | VARCHAR(100) | NOT NULL | 채팅방 제목 |  |
 | created_at | TIMESTAMP | NOT NULL | 채팅방 생성일시 |  |
+| is_pinned | BOOLEAN | NULL | 상단 핀 여부 | 추후의 기능 추가 가능성을 위해 컬럼을 남겨둠 |
 
 ### 설명
 
@@ -264,11 +244,12 @@ Kakao OAuth2 Authorization code flow를 통해 생성되는 회원 정보를 담
 | 컬럼명 | 타입 | 제약조건 | 설명 | 비고 |
 | --- | --- | --- | --- | --- |
 | id | BIGINT | NOT NULL | 채팅 식별번호 | PK |
-| chatroom_id | BIGINT | NOT NULL | 채팅방 식별번호 | FK ([chatroom.id](http://chatroom.id/)) |
-| sender_id | BIGINT | NOT NULL | 송신자 식별번호 | FK ([user.id](http://user.id/)) |
+| chatroom_id | BIGINT | NOT NULL | 채팅방 식별번호 | FK |
 | contents | LONGTEXT | NOT NULL | 채팅 내용 |  |
 | created_at | TIMESTAMP | NOT NULL | 채팅 생성일시 |  |
 | modified_at | TIMESTAMP | NOT NULL | 채팅 수정일시 |  |
+| is_sender | BOOLEAN | NOT NULL | 수신 송신 여부 |  |
+
 
 ### 설명
 
@@ -277,37 +258,17 @@ Kakao OAuth2 Authorization code flow를 통해 생성되는 회원 정보를 담
 
 ### 설계 근거
 
-- 채팅방(chatroom_id)과 송신자(sender_id) 정보로 메시지 소속과 주체 식별 가능
+- is_sender를 통해 송신, 수신자가 누구인지 식별 가능
 - 메시지 정렬을 위한 created_at, 수정 기능 확장을 위한 modified_at 포함
 
 ---
 
-## user_chatroom (회원 채팅방)
+## quiz_history (퀴즈 기록)
 
 | 컬럼명 | 타입 | 제약조건 | 설명 | 비고 |
 | --- | --- | --- | --- | --- |
-| user_id | BIGINT | NOT NULL | 유저 식별번호 | PK, FK ([user.id](http://user.id/)) |
-| chatroom_id | BIGINT | NOT NULL | 채팅방 식별번호 | PK, FK ([chatroom.id](http://chatroom.id/)) |
-| other_user_id | BIGINT | NOT NULL | 상대방 식별번호 | FK ([user.id](http://user.id/)) |
-| is_pinned | BOOLEAN | NOT NULL | 상단 고정 여부 | 기본값 FALSE |
-| title | VARCHAR(100) | NOT NULL | 채팅방 제목 | AI가 생성한 주제를 저장할 수 있음 |
-
-### 설명
-
-회원이 소유한 채팅방 정보를 저장하는 테이블입니다. 각 회원은 동일한 채팅방에 대해 별도의 제목, 고정 여부 등을 관리할 수 있습니다.
-
-### 설계 근거
-
-- user_id + chatroom_id를 복합 PK로 설정하여 사용자별 채팅방 고유 관리
-- 상대방 식별을 위한 other_user_id 저장
-- 사용자 경험 향상을 위한 상단 고정 여부, 맞춤 제목 저장
-
-## solved_quiz (푼 퀴즈)
-
-| 컴러명 | 타입 | 제약조건 | 설명 | 비고 |
-| --- | --- | --- | --- | --- |
 | id | BIGINT | NOT NULL | 퀴즈 식별번호 | PK |
-| user_id | BIGINT | NOT NULL | 유저 식별번호 | FK ([user.id](http://user.id/)) |
+| user_id | BIGINT | NOT NULL | 유저 식별번호 | FK |
 | question | VARCHAR(100) | NOT NULL | 퀴즈 질문 |  |
 | answer | VARCHAR(50) | NOT NULL | 유저 답변 |  |
 | correct_answer | VARCHAR(50) | NOT NULL | 정답 |  |
@@ -334,7 +295,7 @@ Kakao OAuth2 Authorization code flow를 통해 생성되는 회원 정보를 담
 | 컬럼명 | 타입 | 제약조건 | 설명 | 비고 |
 | --- | --- | --- | --- | --- |
 | id | BIGINT | NOT NULL | 퀴즈 식별번호 | PK |
-| user_id | BIGINT | NOT NULL | 유저 식별번호 | FK ([user.id](http://user.id/)) |
+| user_id | BIGINT | NOT NULL | 유저 식별번호 | FK |
 | user_selection | INT | NULL | 유저의 선택 (1~4) | 풀지 않았을 시 NULL |
 | question | VARCHAR(100) | NOT NULL | 퀴즈 질문 |  |
 | first_selection | VARCHAR(50) | NOT NULL | 보기 1 |  |
@@ -360,7 +321,8 @@ Kakao OAuth2 Authorization code flow를 통해 생성되는 회원 정보를 담
 
 | 컬럼명 | 타입 | 제약조건 | 설명 | 비고 |
 | --- | --- | --- | --- | --- |
-| id | BIGINT | NOT NULL | 유저 식별번호 | PK, FK ([user.id](http://user.id/)) |
+| id | BIGINT | NOT NULL | 매칭 대기자 식별번호 | PK |
+| user_id | BIGINT | NOT NULL | 유저 식별번호 | FK |
 | registration_time | TIMESTAMP | NOT NULL | 매칭 참가신청 시점 |  |
 
 ### 설명
@@ -373,7 +335,6 @@ Kakao OAuth2 Authorization code flow를 통해 생성되는 회원 정보를 담
 
 ### 설계 근거
 
-- user_id는 PK이자 FK로 사용되어 유저 1명이 1번만 대기할 수 있도록 보장
 - 대기열 방식의 큐 처리를 위해 등록 시간 필드 포함
 
 ---
@@ -383,8 +344,8 @@ Kakao OAuth2 Authorization code flow를 통해 생성되는 회원 정보를 담
 | 컬럼명 | 타입 | 제약조건 | 설명 | 비고 |
 | --- | --- | --- | --- | --- |
 | id | BIGINT | NOT NULL | 면접 식별번호 | PK |
-| first_interviewer_id | BIGINT | NOT NULL | 첫 번째 면접자 식별번호 | FK ([user.id](http://user.id/)) |
-| second_interviewer_id | BIGINT | NOT NULL | 두 번째 면접자 식별번호 | FK ([user.id](http://user.id/)) |
+| first_interviewer_id | BIGINT | NOT NULL | 첫 번째 면접자 식별번호 | FK  |
+| second_interviewer_id | BIGINT | NOT NULL | 두 번째 면접자 식별번호 | FK  |
 | status | VARCHAR(20) | NOT NULL | 진행 상태 | 진행 전, 진행 중, 종료 등 enum |
 | status_at | TIMESTAMP | NOT NULL | 상태 시작 시점 | 예: 진행 시작 시간 |
 
@@ -401,19 +362,3 @@ Kakao OAuth2 Authorization code flow를 통해 생성되는 회원 정보를 담
 - 첫 면접자와 두 번째 면접자를 구분하여 저장
 - 진행 상태에 따라 화면이나 로직을 다르게 처리하기 위한 status
 - 상태 변경 시간(status_at)을 저장하여 타임라인 추적 가능
-
-## chatroom (채팅방)
-
-| 컬럼명 | 타입 | 제약조건 | 설명 | 비고 |
-| --- | --- | --- | --- | --- |
-| id | BIGINT | NOT NULL | 채팅방 식별번호 | PK |
-| created_at | TIMESTAMP | NOT NULL | 채팅방 생성일시 |  |
-
-### 설명
-
-1:1 채팅 기능을 위한 채팅방 정보를 저장하는 테이블입니다.
-모든 채팅(chat)은 특정 채팅방에 귀속됩니다.
-
-### 설계 근거
-
-- 고유한 채팅방 식별자(id) 기반으로 관리
