@@ -16,6 +16,8 @@
 | created_at | TIMESTAMP | NOT NULL | 유저 생성 일시 |  |
 | modified_at | TIMESTAMP | NOT NULL | 유저 수정 일시 |  |
 | refresh_token | VARCHAR(500) | NULL |  | null일 시 비로그인 |
+| is_deleted | BOOLEAN | NOT NULL | 삭제 여부 |  |
+| deleted_at | TIMESTAMP | NULL | 유저 삭제 일시 | null일 시 삭제 안됨 |
 
 ### 설명
 
@@ -29,6 +31,7 @@ Kakao OAuth2 Authorization code flow를 통해 생성되는 회원 정보를 담
 - `provider_id`는 외부 플랫폼 식별용
 - `profile_image_url`는 S3 객체의 url 저장
 - `created_at`, `modified_at`은 MySQL에서 자동 관리
+- is_deleted를 통해 soft delete 구현
 
 ---
 
