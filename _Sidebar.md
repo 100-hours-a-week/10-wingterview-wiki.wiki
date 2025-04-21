@@ -8,7 +8,7 @@
 
 ## 🧭 팀 Wiki
 - [🧠 AI Wiki](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/%F0%9F%A7%A0-AI-Wiki)
-- [🧑‍💻 BE Wiki](https://github.com/100-hours-a-week/10-team-matching-quiz-be/wiki)
+- [🧑‍💻 BE Wiki](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/%F0%9F%A7%91%E2%80%8D%F0%9F%92%BB-BE-Wiki)
 - [👩‍💻 FE Wiki](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/%F0%9F%91%A9%E2%80%8D%F0%9F%92%BB-FE-Wiki)
 - [☁️ Cloud Wiki](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/%E2%98%81%EF%B8%8FCloud-Wiki)
 
