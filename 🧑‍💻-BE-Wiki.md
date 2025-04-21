@@ -9,7 +9,7 @@
 > - [개발 일정](#개발-일정)
 > - [컨벤션 룰](#컨벤션-룰)
 > - [트러블 슈팅](#트러블-슈팅)
-> - [ERD]()
+> - [ERD 설계](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/%5BBE%5D-ERD-%EC%84%A4%EA%B3%84)
 > - [API](#API)
 > - [배포 환경 및 CI/CD 파이프라인](#배포-환경-및-CI/CD-파이프라인)
 > - [코드 품질 관리 도구](#코드-품질-관리-도구)
