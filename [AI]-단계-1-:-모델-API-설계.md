@@ -357,6 +357,7 @@
 |------|--------|----------|------|
 | STT 처리 요청 | POST | /stt/submit | GCS URI 기반 음성 데이터 처리 요청, callback_url 포함 |
 | Webhook 응답 | POST | /stt/feedback | 처리 완료 시 BE로 피드백 결과 전송 (BE 제공 URL 사용) |
+- BE에서 전달한 callback_url로 Webhook 응답을 POST로 전송
 
 ## 3-2. STT 처리 요청
 
@@ -367,7 +368,6 @@ GCS 접근 오류 | 500 | Failed to access GCS audio file
 STT 실패 | 500 | STT engine error
 피드백 생성 실패 | 500 | LLM generation error
 Webhook 응답 실패 | 502 | Callback server error
-
 
 
 ### 요청(Request)
@@ -425,9 +425,7 @@ Webhook 응답 실패 | 502 | Callback server error
   "interview_id": "iv5678",
   "round": 1,
   "feedback": {
-    "transcription": "안녕하세요. 저는 ~ ... (200자)",
-    "summary": "말의 흐름이 부드러웠고 자신감이 느껴졌습니다.",
-    "keywords": ["자신감", "논리적 흐름", "면접 태도"]
+    "transcription": "안녕하세요. 저는 ~ ... (300자)",
   },
   "status": "completed"
 }
