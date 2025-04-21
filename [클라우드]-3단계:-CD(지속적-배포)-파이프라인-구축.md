@@ -16,6 +16,7 @@
 </li>
 </ul>
 <p data-start="532" data-end="586" class="">이를 통해 반복 작업 제거, 안정성 강화, 운영 통제 유지라는 세 가지 요구를 동시에 충족시킨다.</p>
+<img width="901" alt="Image" src="https://github.com/user-attachments/assets/e56c71dd-234f-4196-ab43-4c43fb346ca1" />
 <p data-start="588" data-end="651" class=""><strong data-start="588" data-end="595">구성:</strong> GitHub + Jenkins (EC2) + 서비스 EC2(Blue/Green), GCP AI 서버</p>
 <hr data-start="653" data-end="656" class="">
 <h2 data-start="658" data-end="681" class=""><strong data-start="661" data-end="681">2. CD 방식 및 도입 배경</strong></h2>
