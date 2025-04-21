@@ -377,38 +377,28 @@ Webhook 응답 실패 | 502 | Callback server error
 ### Body 예시:
 ```json
 {
-  "user_id": "user_abc123",
-  "interview_id": "iv5678",
-  "round": 1,
+  "task_id": "task-xyz-001",
   "audio_gcs_uri": "gs://your-bucket/interviews/user_abc123_iv5678_round1.wav",
   "callback_url": "https://your-backend.com/api/stt/feedback"
 }
 ```
 ### 응답 (Response)
-- ✅ 200 OK
-```json
-{
-  "task_id": "task-xyz-001",
-  "status": "accepted"
-}
-
-```
+- ✅ 202 ACCEPTED
 
 - ❌ 400 Bad Request
 ```json
 {
   "message": "invalid_request",
   "error": "Missing required field: user_id",
-  "task_id": null
 }
 ```
 
 - ❌ 500 Internal Server Error
 ```json
 {
+  "task_id": "task-xyz-001",
   "message": "internal_server_error",
   "error": "Failed to access GCS audio file or STT processing failed.",
-  "task_id": null
 }
 ```
 
@@ -421,9 +411,6 @@ Webhook 응답 실패 | 502 | Callback server error
 ```json
 {
   "task_id": "task-xyz-001",
-  "user_id": "user_abc123",
-  "interview_id": "iv5678",
-  "round": 1,
   "feedback": {
     "transcription": "안녕하세요. 저는 ~ ... (300자)",
   },
@@ -432,28 +419,20 @@ Webhook 응답 실패 | 502 | Callback server error
 
 ```
 ### 응답 (Response)
-- ✅ 200 OK
-```json
-{
-  "result": "received"
-}
-```
+- ✅ 204 NO CONTENT
 
 - ❌ 400 Bad Request
 ```json
 {
   "message": "invalid_callback_request",
-  "error": "Invalid feedback format or missing field",
-  "result": null
+  "error": "Invalid feedback format or missing field"
 }
 ```
 
 - ❌ 500 Internal Server Error
 ```json
 {
-  "message": "internal_server_error",
-  "error": "Failed to access GCS audio file or STT processing failed.",
-  "task_id": null
+  "message": "internal_server_error"
 }
 ```
 
