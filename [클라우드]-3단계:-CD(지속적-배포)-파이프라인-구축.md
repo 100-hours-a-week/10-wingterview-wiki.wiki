@@ -179,7 +179,7 @@ Blue-Green 배포는 두 개의 동일한 환경(Blue: 테스트, Green: 운영)
     <td>기능 개발</td>
     <td>X</td>
     <td>X</td>
-    <td>개인 개발/ 단위 테스트만 수행</td>
+    <td>개인 개발/ CI 도입X</td>
   </tr>
   <tr>
     <td><code>dev</code></td>
@@ -281,10 +281,10 @@ Blue-Green 배포는 두 개의 동일한 환경(Blue: 테스트, Green: 운영)
 <h3>7.1 Green 환경 유지 → 문제 발생 시 트래픽 복구</h3>
 <ul>
   <li>운영(Green)은 그대로, Blue에만 배포</li>
-  <li>문제 발생 시 Nginx 설정 복구
+  <li>문제 발생 시 Nginx 설정만 복구하면 즉시 롤백 가능
     <ul><li>예: <code>ln -sfn /green /current &amp;&amp; nginx reload</code></li></ul>
   </li>
-  <li>이전 <code>.jar</code>, <code>build/</code>는 자동 백업됨 (<code>.bak</code> 네이밍)</li>
+  <li>배포 전에 이전 <code>.jar</code>, <code>build/</code>는 자동 백업됨 (<code>.bak</code> 네이밍)</li>
 </ul>
 
 <h3>7.2 롤백 시나리오</h3>
@@ -321,9 +321,9 @@ systemctl restart nginx
   </tr>
 </table>
 
-<blockquote>
+
   현재는 Email만 사용, Slack은 프로덕트 사용량 증가 후 도입 예정
-</blockquote>
+
 
 <hr>
 
