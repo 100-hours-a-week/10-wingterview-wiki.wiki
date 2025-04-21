@@ -12,9 +12,10 @@
 | name | VARCHAR(10) | NOT NULL | 유저 이름 | 2~10자, 한글만 허용 |
 | nickname | VARCHAR(50) | NOT NULL | 닉네임 | 최소 5자, 최대 50자 |
 | email | VARCHAR(320) | NOT NULL | 이메일 |  |
+| profile_image_url | VARCHAR(255) | NULL | 프로필 사진 URL | AWS S3 url |
+| curriculum | VARCHAR(5) | NOT NULL | 교육 과정 | 풀스택, 인공지능, 클라우드 중 하나 (type) |
 | seat | INT | NOT NULL | 자리 위치 좌표 | 9 * 18 위치 정보를 1~162 숫자로 매핑 |
-| profile_image_url | VARCHAR(255) | NULL | 프로필 사진 키 | AWS S3 url |
-| curriculum | VARCHAR(5) | NOT NULL | 교육 과정 | 풀스택, 인공지능, 클라우드 중 하나 (enum) |
+| is_ai_interviewee | BOOLEAN | NOT NULL | AI 면접자 여부 | AI 면접 당첨 시 true. else false |
 | created_at | TIMESTAMP | NOT NULL | 유저 생성 일시 |  |
 | modified_at | TIMESTAMP | NOT NULL | 유저 수정 일시 |  |
 | refresh_token | VARCHAR(500) | NULL |  | null일 시 비로그인 |
@@ -33,7 +34,7 @@ Kakao OAuth2 Authorization code flow를 통해 생성되는 회원 정보를 담
 - `provider_id`는 외부 플랫폼 식별용
 - `profile_image_url`는 S3 객체의 url 저장
 - `created_at`, `modified_at`은 MySQL에서 자동 관리
-- is_deleted를 통해 soft delete 구현
+-  is_deleted, deleted_at을 통해 soft delete 구현
 
 ---
 
@@ -42,7 +43,7 @@ Kakao OAuth2 Authorization code flow를 통해 생성되는 회원 정보를 담
 | 컬럼명 | 타입 | 제약조건 | 설명 | 비고 |
 | --- | --- | --- | --- | --- |
 | id | BIGINT | NOT NULL | 직무 식별번호 | PK |
-| name | VARCHAR(20) | NOT NULL | 직무 이름 |  |
+| name | VARCHAR(20) | NOT NULL | 직무 이름 | type |
 
 ### 설명
 
@@ -77,7 +78,7 @@ Kakao OAuth2 Authorization code flow를 통해 생성되는 회원 정보를 담
 | 컬럼명 | 타입 | 제약조건 | 설명 | 비고 |
 | --- | --- | --- | --- | --- |
 | id | BIGINT | NOT NULL | 기술 스택 식별번호 | PK |
-| name | VARCHAR(20) | NOT NULL | 기술 스택 이름 |  |
+| name | VARCHAR(20) | NOT NULL | 기술 스택 이름 | type |
 
 ### 설명
 
@@ -210,7 +211,7 @@ Kakao OAuth2 Authorization code flow를 통해 생성되는 회원 정보를 담
 | id | BIGINT | NOT NULL | 질문 식별번호 | PK |
 | user_id | BIGINT | NOT NULL | 유저 식별번호 | FK |
 | contents | VARCHAR(100) | NOT NULL | 질문 내용 | 최대 100자 제한 |
-| received_at | TIMESTAMP | NOT NULL | 질문 수신 시각 |  |
+| received_at | TIMESTAMP | NOT NULL | 질문 일시 |  |
 
 ### 설명
 
@@ -228,6 +229,7 @@ Kakao OAuth2 Authorization code flow를 통해 생성되는 회원 정보를 담
 | id | BIGINT | NOT NULL | 채팅방 식별번호 | PK |
 | user_id | BIGINT | NOT NULL | 유저 식별번호 | FK |
 | other_user_id | BIGINT | NOT NULL | 상대방 식별번호 | FK |
+| interview_id | BIGINT | NOT NULL | 인터뷰 식별번호 | FK |
 | title | VARCHAR(100) | NOT NULL | 채팅방 제목 |  |
 | created_at | TIMESTAMP | NOT NULL | 채팅방 생성일시 |  |
 | is_pinned | BOOLEAN | NULL | 상단 핀 여부 | 추후의 기능 추가 가능성을 위해 컬럼을 남겨둠 |
@@ -241,6 +243,7 @@ Kakao OAuth2 Authorization code flow를 통해 생성되는 회원 정보를 담
 
 - 고유한 채팅방 식별자(id) 기반으로 관리
 - 채팅 목록 정렬 및 조회를 위한 생성일시 포함
+- 채팅 전송할 채팅방 쿼리용으로 interview.id를 FK로 설정
 
 ---
 
@@ -285,7 +288,7 @@ Kakao OAuth2 Authorization code flow를 통해 생성되는 회원 정보를 담
 
 회원이 푼 퀴즈에 대한 정보를 저장하는 테이블입니다.
 
-한 퀴즈에 대해 질문, 정답, 유저 답변, 정오 여부, 해설 등을 포함하며, 마이페이지의 푼 퀴즈 목록이나 통계 계산 등에 활용됩니다.
+한 퀴즈에 대해 질문, 정답, 유저 답변, 해설 등을 포함하며, 마이페이지의 푼 퀴즈 목록이나 통계 계산 등에 활용됩니다.
 
 ### 설계 근거
 
@@ -322,7 +325,7 @@ Kakao OAuth2 Authorization code flow를 통해 생성되는 회원 정보를 담
 
 ---
 
-## matching_participant (매칭 대기자)
+## matching_participant (매칭 대기자 큐)
 
 | 컬럼명 | 타입 | 제약조건 | 설명 | 비고 |
 | --- | --- | --- | --- | --- |
@@ -341,6 +344,7 @@ Kakao OAuth2 Authorization code flow를 통해 생성되는 회원 정보를 담
 ### 설계 근거
 
 - 대기열 방식의 큐 처리를 위해 등록 시간 필드 포함
+- 추후 Kafka, RabbitMQ 등의 큐 관리 기술 스택을 통해 관리 예정
 
 ---
 
@@ -351,19 +355,65 @@ Kakao OAuth2 Authorization code flow를 통해 생성되는 회원 정보를 담
 | id | BIGINT | NOT NULL | 면접 식별번호 | PK |
 | first_interviewer_id | BIGINT | NOT NULL | 첫 번째 면접자 식별번호 | FK  |
 | second_interviewer_id | BIGINT | NOT NULL | 두 번째 면접자 식별번호 | FK  |
-| status | VARCHAR(20) | NOT NULL | 진행 상태 | 진행 전, 진행 중, 종료 등 enum |
-| status_at | TIMESTAMP | NOT NULL | 상태 시작 시점 | 예: 진행 시작 시간 |
+| question_options_id | BIGINT | NULL | 질문 선택지 식별번호 |   |
+| round | INTEGER | NOT NULL | 라운드 | 1,2,3,4 중 하나. default value : 1 |
+| phase | VARCHAR(10) | NOT NULL | 상태 | PENDING, PROGRESS, FEEDBACK, COMPLETE 중 하나|
+| selected_question | VARCHAR(100) | NULL | 선택한 질문 | client의 캐시가 날라갔을 때 복원하기 위함. <br/> null : 1. 맨 처음에 선택안함 2. phase != PROGRESS |
+| keywords | VARCHAR(200) | NULL | 꼬리 질문 키워드 | null : 1. 키워드 입력을 하지 않음 2. 꼬리 질문 키워드 입력 후 페이즈가 아님 |
+| phase_at | TIMESTAMP | NOT NULL | 상태 시작 시점 | |
 
 ### 설명
 
 면접 세션에 대한 정보를 저장하는 테이블입니다.
 
 면접자는 두 명이며, 상태 값은 enum 형태로 관리됩니다.
-
-상태값은(FIRST_PENDING, FIRST_ROUND, FIRST_FEEDBACK, SECOND_PENDING, SECOND_ROUND, SECOND_FEEDBACK, COMPLETED)으로 설계하였습니다.
+라운드는 1,2,3,4 중 하나이며
+상태값은(PENDING, PROGRESS, FEEDBACK, COMPLETE)으로 설계하였습니다.
 
 ### 설계 근거
 
 - 첫 면접자와 두 번째 면접자를 구분하여 저장
-- 진행 상태에 따라 화면이나 로직을 다르게 처리하기 위한 status
-- 상태 변경 시간(status_at)을 저장하여 타임라인 추적 가능
+- client의 캐시가 휘발했을 경우를 대비한 column(round, phase, selected_question, keywords, phase_at)등이 존재
+- round와 phase를 조합하여 시점을 분류
+- selected_question, keywords, phase_at을 통해 PROGRESS 시의 정확한 시점 저장
+
+## question_options (면접 질문 선택지)
+
+| 컬럼명 | 타입 | 제약조건 | 설명 | 비고 |
+| --- | --- | --- | --- | --- |
+| id | BIGINT | NOT NULL | 질문 선택지 식별번호 | PK |
+| first_option | VARCHAR(100) | NOT NULL | 질문 선택지1 |  |
+| second_option | VARCHAR(100) | NOT NULL | 질문 선택지2 |  |
+| third_option | VARCHAR(100) | NOT NULL | 질문 선택지3 |  |
+| fourth_option | VARCHAR(100) | NOT NULL | 질문 선택지4 |  |
+
+### 설명
+
+면접 질문 선택지를 저장하는 테이블입니다.
+꼬리 질문을 생성한 시점에 클라이언트와의 연결이 종료되었을 때 생성됩니다.
+interview table에 FK로 연결되나, null 일 수 있어(꼬리질문을 생성한 시점이 아닌 경우) 관계에서는 연결하지 않았습니다.
+
+### 설계 근거
+
+- 질문 선택지 4개를 저장해둡니다.
+- 꼬리질문을 생성한 시점을 지나면 entity를 삭제합니다.
+
+## ai_feedback (면접 AI 피드백)
+
+| 컬럼명 | 타입 | 제약조건 | 설명 | 비고 |
+| --- | --- | --- | --- | --- |
+| id | BIGINT | NOT NULL | 피드백 작업 식별번호 | PK |
+| user_id | BIGINT | NOT NULL | 유저 식별번호 | FK |
+| round | INTEGER | NOT NULL | 라운드 | 1,2,3,4 중 하나 |
+
+
+### 설명
+
+비동기 ai 피드백이 누구의 몇 라운드 피드백인지를 저장하는 테이블입니다.
+비동기로 ai 피드백을 받고 난 후 그 유저의 채팅방을 생성한 후 채팅을 전송합니다.
+AI유저를 미리 build하고(user.id = 1), 그 사람에게 채팅을 전송 받은것으로 취급합니다.
+
+### 설계 근거
+
+- 비동기로 피드백을 받고난 후 채팅방 전송까지의 쿼리가 완료되면 해당 entity를 삭제합니다.
+
