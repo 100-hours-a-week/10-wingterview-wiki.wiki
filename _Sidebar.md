@@ -33,7 +33,7 @@
 
 </details>
 
-<details open>
+<details>
 <summary>🗓️ 2주차 Daily Scrum</summary>
 
 - [🗣️ 2025-04-14](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/13)
@@ -41,6 +41,12 @@
 - [🗣️ 2025-04-16](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/52)
 - [🗣️ 2025-04-17](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/55)
 - [🗣️ 2025-04-18](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/56)
+</details>
+
+<details open>
+<summary>🗓️ 3주차 Daily Scrum</summary>
+
+- [🗣️ 2025-04-21](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/13)
 </details>
 
 ## 📆 스프린트
