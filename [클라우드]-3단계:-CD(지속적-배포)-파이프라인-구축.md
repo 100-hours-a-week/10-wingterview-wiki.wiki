@@ -1,23 +1,23 @@
 <h1>3단계: CD(지속적 배포) 파이프라인 구축</h1>
 
-<h2 data-start="104" data-end="124" class=""><strong data-start="107" data-end="124">1. CD 아키텍처 개요</strong></h2>
-<p data-start="126" data-end="244" class="">본 프로젝트는 카카오테크 부트캠프 참가자들을 위한 1:1 모의 면접 매칭 서비스로, 사용자 수가 제한적이고, 기능 간 결합도가 높으며, 초기에는 빠른 반복 테스트와 안정적 배포가 병행되어야 한다는 특성을 가진다.</p>
-<p data-start="246" data-end="357" class="">기존 2단계까지는 Jenkins 기반의 CI 파이프라인만 적용된 상태로, 빌드와 테스트는 자동화되었지만, 운영 환경 반영은 수동으로 진행되며 반복적인 배포 작업과 인적 오류 발생 가능성이 존재하였다.</p>
-<p data-start="359" data-end="400" class="">이러한 상황에서 지속적 배포(CD)를 통해, 아래와 같은 구조를 도입한다</p>
-<ul data-start="402" data-end="530">
-<li data-start="402" data-end="447" class="">
-<p data-start="404" data-end="447" class="">Jenkins 서버에서 main 브랜치 머지 시 자동으로 산출물을 빌드하고</p>
-</li>
-<li data-start="448" data-end="480" class="">
-<p data-start="450" data-end="480" class="">Blue 환경(테스트용 운영 인스턴스)에 배포한 후</p>
-</li>
-<li data-start="481" data-end="530" class="">
-<p data-start="483" data-end="530" class="">검증을 마치고 승인되면 Green 환경(실 운영)에 트래픽을 전환하는 구조를 채택한다</p>
-</li>
+<h2>1. CD 아키텍처 개요</h2>
+
+<p>본 프로젝트는 카카오테크 부트캠프 참가자들을 위한 1:1 모의 면접 매칭 서비스로, 사용자 수가 제한적이고, 기능 간 결합도가 높으며, 초기에는 빠른 반복 테스트와 안정적 배포가 병행되어야 한다는 특성을 가진다.</p>
+
+<p>기존 2단계까지는 Jenkins 기반의 CI 파이프라인만 적용된 상태로, 빌드와 테스트는 자동화되었지만, 운영 환경 반영은 수동으로 진행되며 반복적인 배포 작업과 인적 오류 발생 가능성이 존재하였다.</p>
+
+<p>이러한 상황에서 지속적 배포(CD)를 통해, 아래와 같은 구조를 도입한다:</p>
+
+<ul>
+  <li>Jenkins 서버에서 main 브랜치 머지 시 자동으로 산출물을 빌드하고,</li>
+  <li>Blue 환경(테스트용 운영 인스턴스)에 배포한 후,</li>
+  <li>검증을 마치고 승인되면 Green 환경(실 운영)에 트래픽을 전환하는 구조를 채택한다.</li>
 </ul>
-<p data-start="532" data-end="586" class="">이를 통해 반복 작업 제거, 안정성 강화, 운영 통제 유지라는 세 가지 요구를 동시에 충족시킨다.</p>
+
+<p>이를 통해 반복 작업 제거, 안정성 강화, 운영 통제 유지라는 세 가지 요구를 동시에 충족시킨다.</p>
 <img width="901" alt="Image" src="https://github.com/user-attachments/assets/e56c71dd-234f-4196-ab43-4c43fb346ca1" />
-<p data-start="588" data-end="651" class=""><strong data-start="588" data-end="595">구성:</strong> GitHub + Jenkins (EC2) + 서비스 EC2(Blue/Green), GCP AI 서버</p>
+<p><strong>구성:</strong> GitHub + Jenkins (EC2) + 서비스 EC2(Blue/Green), GCP AI 서버</p>
+
 <hr data-start="653" data-end="656" class="">
 <h2 data-start="658" data-end="681" class=""><strong data-start="661" data-end="681">2. CD 방식 및 도입 배경</strong></h2>
 <h3 data-start="683" data-end="718" class="">2.1 선택한 방식: Continuous Delivery</h3>
