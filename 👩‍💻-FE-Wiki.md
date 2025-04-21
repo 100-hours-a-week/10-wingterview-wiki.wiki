@@ -5,6 +5,10 @@
 
 <br />
 
+## 설계 
+- [1단계 : 기술 스택 설계](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/%5BFE%5D-1%EB%8B%A8%EA%B3%84-:-%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D-%EC%84%A4%EA%B3%84)
+- [2단계 : 유저 플로우 차트]()
+
 ## 목차
 > - [개발 일정](#개발-일정)
 > - [컨벤션 룰](#컨벤션-룰)
