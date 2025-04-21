@@ -345,3 +345,125 @@
 채점, 피드백, 로그 저장, 결과 분석 등 다양한 후속 기능의 진입점으로도 활용됩니다.
 또한 사용자가 퀴즈를 제출하면 백엔드가 채점을 수행하고,  
 정답/오답 피드백 및 점수를 계산하여 프론트엔드로 반환합니다.
+
+
+---
+
+# 3. STT 및 피드백 생성
+
+## 3-1. 엔드포인트
+
+| 기능 | Method | Endpoint | 설명 |
+|------|--------|----------|------|
+| STT 처리 요청 | POST | /api/v1/interview/submit | GCS URI 기반 음성 데이터 처리 요청, callback_url 포함 |
+| Webhook 응답 | POST | /api/v1/callback/feedback | 처리 완료 시 BE로 피드백 결과 전송 (BE 제공 URL 사용) |
+
+## 3-2. STT 처리 요청
+
+상황 | 응답 코드 | 메시지
+-- | -- | --
+요청 필드 누락 | 400 | Invalid request payload
+GCS 접근 오류 | 500 | Failed to access GCS audio file
+STT 실패 | 500 | STT engine error
+피드백 생성 실패 | 500 | LLM generation error
+Webhook 응답 실패 | 502 | Callback server error
+
+
+
+### 요청(Request)
+- **Method: POST**  
+- **Content-Type: application/json**
+
+### Body 예시:
+```json
+{
+  "user_id": "user_abc123",
+  "interview_id": "iv5678",
+  "round": 1,
+  "audio_gcs_uri": "gs://your-bucket/interviews/user_abc123_iv5678_round1.wav",
+  "callback_url": "https://your-backend.com/api/v1/callback/feedback"
+}
+```
+### 응답 (Response)
+- ✅ 200 OK
+```json
+{
+  "task_id": "task-xyz-001",
+  "status": "accepted"
+}
+
+```
+
+- ❌ 400 Bad Request
+```json
+{
+  "message": "invalid_request",
+  "error": "Missing required field: user_id",
+  "task_id": null
+}
+```
+
+- ❌ 500 Internal Server Error
+```json
+{
+  "message": "internal_server_error",
+  "error": "Failed to access GCS audio file or STT processing failed.",
+  "task_id": null
+}
+```
+
+## 3-3. Webhook 응답
+### 요청 (Request)
+- **Method: POST**
+- **URL: BE가 제공한 callback_url**
+
+### Body 예시:
+```json
+{
+  "task_id": "task-xyz-001",
+  "user_id": "user_abc123",
+  "interview_id": "iv5678",
+  "round": 1,
+  "feedback": {
+    "transcription": "안녕하세요. 저는 ~",
+    "summary": "말의 흐름이 부드러웠고 자신감이 느껴졌습니다.",
+    "keywords": ["자신감", "논리적 흐름", "면접 태도"]
+  },
+  "status": "completed"
+}
+
+```
+### 응답 (Response)
+- ✅ 200 OK
+```json
+{
+  "result": "received"
+}
+```
+
+- ❌ 400 Bad Request
+```json
+{
+  "message": "invalid_callback_request",
+  "error": "Invalid feedback format or missing field",
+  "result": null
+}
+```
+
+- ❌ 500 Internal Server Error
+```json
+{
+  "message": "internal_server_error",
+  "error": "Failed to access GCS audio file or STT processing failed.",
+  "task_id": null
+}
+```
+
+## 3-4 시스템 내 역할 및 연동구조
+모듈 이름 (Class/Service) | 책임 (기능 범위) | 독립 이유 (설계상 분리 목적)
+-- | -- | --
+TaskManager | task_id 발급 및 상태 관리 | 비동기 요청 추적 및 로깅을 위한 독립 필요
+GCSHandler | GCS로부터 음성 다운로드 및 삭제 | GCP SDK 독립 사용, 추후 스토리지 교체 대응
+STTModel (e.g. Whisper) | 음성 → 텍스트 변환 | 모델 교체 가능성 대비 독립화
+FeedbackGenerator | 텍스트 기반 피드백 생성 (LLM 기반) | LLM Prompt 정책, 결과 다양성 확보를 위한 모듈화
+WebhookNotifier | 결과 전달 및 재시도 처리 | 장애 복구 및 BE와의 decoupling 용이
