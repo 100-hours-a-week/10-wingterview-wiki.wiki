@@ -458,10 +458,14 @@
 
     post {
         success {
-            slackSend(channel: '#ci-notify', message: "✅ 프론트 빌드 성공: ${env.JOB_NAME} #${env.BUILD_NUMBER}")
+            mail to: 'receiver@example.com',
+                 subject: "프론트 빌드 성공: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                 body: "Job '${env.JOB_NAME} [#${env.BUILD_NUMBER}]' was successful.\n\nCheck details at: ${env.BUILD_URL}"
         }
         failure {
-            slackSend(channel: '#ci-notify', message: "❌ 프론트 빌드 실패: ${env.JOB_NAME} #${env.BUILD_NUMBER}")
+            mail to: 'receiver@example.com',
+                 subject: "프론트 빌드 실패: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                 body: "Job '${env.JOB_NAME} [#${env.BUILD_NUMBER}]' failed.\n\nCheck details at: ${env.BUILD_URL}"
         }
     }
 }
