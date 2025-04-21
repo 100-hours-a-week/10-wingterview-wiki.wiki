@@ -18,7 +18,6 @@
 | is_ai_interviewee | BOOLEAN | NOT NULL | AI 면접자 여부 | AI 면접 당첨 시 true. else false |
 | created_at | TIMESTAMP | NOT NULL | 유저 생성 일시 |  |
 | modified_at | TIMESTAMP | NOT NULL | 유저 수정 일시 |  |
-| refresh_token | VARCHAR(500) | NULL |  | null일 시 비로그인 |
 | is_deleted | BOOLEAN | NOT NULL | 삭제 여부 |  |
 | deleted_at | TIMESTAMP | NULL | 유저 삭제 일시 | null일 시 삭제 안됨 |
 
@@ -35,6 +34,29 @@ Kakao OAuth2 Authorization code flow를 통해 생성되는 회원 정보를 담
 - `profile_image_url`는 S3 객체의 url 저장
 - `created_at`, `modified_at`은 MySQL에서 자동 관리
 -  is_deleted, deleted_at을 통해 soft delete 구현
+
+---
+
+## refresh_token (리프레시 토큰)
+
+| 컬럼명 | 타입 | 제약조건 | 설명 | 비고 |
+| --- | --- | --- | --- | --- |
+| id | BIGINT | NOT NULL | 직무 식별번호 | PK |
+| user_id | BIGINT | NOT NULL | 유저 식별번호 | FK |
+| refresh_token | VARCHAR(500) | NOT NULL | 리프레시 토큰 | FK |
+
+### 설명
+
+유저의 리프레시 토큰을 관리하는 테이블입니다.
+
+### 설계 근거
+
+- 유저가 로그인을 했을 때, 테이블이 생성됨
+- user.id를 FK로 받아와, 어떤 유저의 refresh_token인지 확인 가능
+- 기존의 user 테이블에서 정규화 하였습니다 그 이유는 아래와 같습니다.
+  1. 여러 기기에서 동시에 로그인 시 각각의 refresh token을 저장해야함
+  2. db 유출 시 유츨된 user의 refresh token만 골라서 무효화 가능
+  3. 추후 redis를 이용한 상태관리가 용이해짐
 
 ---
 
@@ -222,6 +244,8 @@ Kakao OAuth2 Authorization code flow를 통해 생성되는 회원 정보를 담
 - 질문 재사용 방지를 위해 기록 저장
 - received_at은 복습 퀴즈 생성시 old data를 배제하기 위한 기준으로 활용
 
+---
+
 ## chatroom (채팅방)
 
 | 컬럼명 | 타입 | 제약조건 | 설명 | 비고 |
@@ -377,6 +401,8 @@ Kakao OAuth2 Authorization code flow를 통해 생성되는 회원 정보를 담
 - round와 phase를 조합하여 시점을 분류
 - selected_question, keywords, phase_at을 통해 PROGRESS 시의 정확한 시점 저장
 
+---
+
 ## question_options (면접 질문 선택지)
 
 | 컬럼명 | 타입 | 제약조건 | 설명 | 비고 |
@@ -397,6 +423,8 @@ interview table에 FK로 연결되나, null 일 수 있어(꼬리질문을 생�
 
 - 질문 선택지 4개를 저장해둡니다.
 - 꼬리질문을 생성한 시점을 지나면 entity를 삭제합니다.
+
+---
 
 ## ai_feedback (면접 AI 피드백)
 
