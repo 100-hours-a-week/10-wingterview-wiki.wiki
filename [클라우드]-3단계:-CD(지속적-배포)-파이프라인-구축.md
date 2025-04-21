@@ -338,3 +338,86 @@ systemctl restart nginx
   <li>모든 환경 변수는 <code>.env</code> 파일로 구성하고, EC2에만 직접 존재</li>
   <li><code>.env</code> 파일은 Git에 포함되지 않으며, SCP 배포 제외 대상에 등록되어 있음</li>
 </ul>
+<h2>9. 파이프라인 구성 명세</h2>
+
+<h3>9.1 Jenkinsfile 구조 요약 (CD)</h3>
+
+<pre><code>pipeline {
+    agent any
+    stages {
+        stage('Build') {
+            steps {
+                sh './gradlew build'
+            }
+        }
+        stage('Send Artifact') {
+            steps {
+                sh 'scp build/libs/app.jar ec2-user@blue:/home/ec2-user/app.jar'
+            }
+        }
+        stage('Deploy') {
+            steps {
+                sh 'ssh ec2-user@blue "bash /home/ec2-user/deploy.sh"'
+            }
+        }
+    }
+    post {
+        success {
+            mail to: 'team@example.com', subject: "배포 성공", body: "Blue 서버에 배포 완료"
+        }
+        failure {
+            mail to: 'team@example.com', subject: "배포 실패", body: "배포 중 오류 발생"
+        }
+    }
+}
+</code></pre>
+
+<hr>
+
+<h3>9.2 deploy.sh 예시</h3>
+
+<pre><code>#!/bin/bash
+
+echo "[1] 기존 프로세스 중지"
+pkill -f 'java -jar'
+
+echo "[2] 새 버전 실행"
+nohup java -jar /home/ec2-user/app.jar > /home/ec2-user/backend.log 2>&1 &
+
+echo "[3] 헬스 체크"
+curl -f http://localhost:8080/health || {
+  echo "헬스체크 실패, 롤백 필요"
+  exit 1
+}
+</code></pre>
+
+<hr>
+
+<h2>10. 향후 개선 방향</h2>
+
+<table border="1">
+  <tr>
+    <th>항목</th>
+    <th>개선 방향</th>
+  </tr>
+  <tr>
+    <td><strong>무중단 배포 고도화</strong></td>
+    <td>현재는 Blue-Green 구조지만, Nginx 링크 변경이 수동→ 향후에는 배포 승인 후 자동 스위칭 파이프라인 구축</td>
+  </tr>
+  <tr>
+    <td><strong>롤백 자동화</strong></td>
+    <td>오류 발생 시 자동으로 이전 버전으로 링크 전환되는 스크립트 추가 예정</td>
+  </tr>
+  <tr>
+    <td><strong>AI 서버 성능 테스트 자동화</strong></td>
+    <td>AI 서버도 부하 테스트 대상 포함 예정 (응답 지연률 분석 포함)</td>
+  </tr>
+  <tr>
+    <td><strong>Slack 알림 통합</strong></td>
+    <td>팀 내부 피드백 속도 향상을 위해 Slack Webhook 연동 계획</td>
+  </tr>
+  <tr>
+    <td><strong>GitHub Actions + Jenkins 연계 고려</strong></td>
+    <td>PR 리뷰 단계에서는 GitHub Actions로 기본 테스트, main 병합 시에만 Jenkins CD 실행 구조도 고려 가능</td>
+  </tr>
+</table>
