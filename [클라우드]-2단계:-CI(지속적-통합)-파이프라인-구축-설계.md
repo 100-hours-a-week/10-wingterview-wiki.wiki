@@ -330,69 +330,9 @@
   <li>테스트 실패 또는 커버리지 기준 미달 시 병합 불가 원칙 적용 예정.</li>
 </ul>
 
-<h2>7. 파이프라인 구성 요약</h2>
+<h2>7. Jenkinsfile 작성</h2>
 
-<table border="1">
-  <tr>
-    <th>단계</th>
-    <th>설명</th>
-    <th>사용 도구</th>
-    <th>산출물 예시</th>
-    <th>성공 기준</th>
-  </tr>
-  <tr>
-    <td><strong>1. 트리거 감지</strong></td>
-    <td>GitHub의 <code>feature/*</code>, <code>dev</code>, <code>main</code> 브랜치에 push 또는 PR 발생 시 파이프라인 시작</td>
-    <td>GitHub Webhook</td>
-    <td>-</td>
-    <td>Git 이벤트 정상 수신</td>
-  </tr>
-  <tr>
-    <td><strong>2. Checkout</strong></td>
-    <td>코드 clone</td>
-    <td>Git</td>
-    <td>전체 코드베이스</td>
-    <td>성공적으로 clone 수행</td>
-  </tr>
-  <tr>
-    <td><strong>3. Build</strong></td>
-    <td>백엔드 코드 빌드 (<code>./gradlew build</code>)</td>
-    <td>Gradle</td>
-    <td><code>.jar</code> 파일</td>
-    <td>Exit code 0</td>
-  </tr>
-  <tr>
-    <td><strong>4. 정적 분석</strong></td>
-    <td>코드 스타일 및 품질 분석</td>
-    <td>Checkstyle, SonarQube</td>
-    <td>분석 리포트</td>
-    <td>경고 없음, 오류 없음</td>
-  </tr>
-  <tr>
-    <td><strong>5. 테스트</strong></td>
-    <td>단위 테스트 및 커버리지 분석</td>
-    <td>JUnit, Jacoco</td>
-    <td>HTML 테스트 리포트</td>
-    <td>테스트 통과, 커버리지 80% 이상</td>
-  </tr>
-  <tr>
-    <td><strong>6. 산출물 저장</strong></td>
-    <td><code>.jar</code>, 테스트 리포트 저장</td>
-    <td>Jenkins 내부 Workspace</td>
-    <td><code>/build/libs/*.jar</code>, 리포트</td>
-    <td>파일 저장 완료</td>
-  </tr>
-  <tr>
-    <td><strong>7. 알림</strong></td>
-    <td>결과 Email 알림 발송</td>
-    <td>Email Plugin</td>
-    <td>성공/실패 메시지</td>
-    <td>전송 성공</td>
-  </tr>
-</table>
-<h2>8. Jenkinsfile 작성</h2>
-
-<h3>8.1 백엔드 Jenkinsfile (Java + Gradle + Spring Boot)</h3>
+<h3>7.1 백엔드 Jenkinsfile (Java + Gradle + Spring Boot)</h3>
 
 <pre><code>pipeline {
     agent any
@@ -464,7 +404,7 @@
 
 <hr>
 
-<h3>8.2 프론트엔드 Jenkinsfile (React + npm + Jest)</h3>
+<h3>7.2 프론트엔드 Jenkinsfile (React + npm + Jest)</h3>
 
 <pre><code>pipeline {
     agent any
@@ -529,7 +469,7 @@
 
 <hr>
 
-<h3>8.3 AI Jenkinsfile (Python + Pytest + coverage)</h3>
+<h3>7.3 AI Jenkinsfile (Python + Pytest + coverage)</h3>
 
 <pre><code>pipeline {
     agent any
@@ -595,7 +535,7 @@
 }
 </code></pre>
 
-<h2>9. CI 도입의 한계 및 리스크</h2>
+<h2>8. CI 도입의 한계 및 리스크</h2>
 
 
 <table border="1">
@@ -629,7 +569,7 @@
   </tr>
 </table>
 
-<h2>10. 향후 개선 방향</h2>
+<h2>9. 향후 개선 방향</h2>
 
 <table border="1">
   <tr>
