@@ -7,7 +7,7 @@
 - [릴리즈 플래닝](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/Release%E2%80%90Planning)
 
 ## 🧭 팀 Wiki
-- [🧠 AI Wiki](https://github.com/100-hours-a-week/10-team-matching-quiz-ai/wiki)
+- [🧠 AI Wiki](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/%F0%9F%A7%A0-AI-Wiki)
 - [🧑‍💻 BE Wiki](https://github.com/100-hours-a-week/10-team-matching-quiz-be/wiki)
 - [👩‍💻 FE Wiki](https://github.com/100-hours-a-week/10-team-matching-quiz-fe/wiki)
 - [☁️ Cloud Wiki](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/%E2%98%81%EF%B8%8FCloud-Wiki)
