@@ -5,6 +5,12 @@
 
 <br />
 
+# 우리 서비스를 위해서는 어떻게 설계해야 하는가?
+우리 서비스는 다음의 세 가지 AI 모델 기능을 기반으로 구성됩니다:
+1. **면접 질문 생성**
+2. **면접 복습용 퀴즈 생성**
+3. **STT 기반 면접 피드백 요약**
+
 ## 설계
 1. [단계 1: 모델 API 설계](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/%5BAI%5D-%EB%8B%A8%EA%B3%84-1-:-%EB%AA%A8%EB%8D%B8-API-%EC%84%A4%EA%B3%84)
 2. [단계 2: 모델 추론 성능 최적화](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/%5BAI%5D-%EB%8B%A8%EA%B3%84-2:-%EB%AA%A8%EB%8D%B8-%EC%B6%94%EB%A1%A0-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94)
