@@ -291,10 +291,50 @@ Blue-Green 배포는 두 개의 동일한 환경(Blue: 테스트, Green: 운영)
 ln -sfn /var/www/html-green /var/www/html
 systemctl restart nginx
 </code></pre>
-
-<h3>안전 장치</h3>
+<h3>7.3 안전 장치</h3>
 <ul>
   <li><code>deploy.sh</code> 내에서 <code>curl -f localhost:8080/health</code> 실패 시 배포 중단</li>
   <li><code>/var/log/deploy.log</code>에 전체 작업 기록</li>
   <li>이전 버전은 <code>/backup</code> 디렉토리에 자동 보관 (버전명 포함)</li>
+</ul>
+<h2>8. 배포 검증 및 모니터링, 보안 설정</h2>
+
+<h3>8.1 알림 및 모니터링</h3>
+
+<table border="1">
+  <tr>
+    <th>항목</th>
+    <th>내용</th>
+  </tr>
+  <tr>
+    <td>이메일 알림</td>
+    <td>Jenkins 파이프라인 성공/실패 시 개발팀 전체 메일 전송 (<code>team@example.com</code>)</td>
+  </tr>
+  <tr>
+    <td>Slack 알림 (계획)</td>
+    <td>추후 Slack Webhook 설정 → <code>#deploy-notify</code> 채널로 전송</td>
+  </tr>
+  <tr>
+    <td>로그 기록</td>
+    <td><code>/var/log/deploy.log</code>에 배포 및 실행 기록 저장</td>
+  </tr>
+</table>
+
+<blockquote>
+  현재는 Email만 사용, Slack은 프로덕트 사용량 증가 후 도입 예정
+</blockquote>
+
+<hr>
+
+<h3>8.2 보안 및 시크릿 관리</h3>
+<ul>
+  <li>Jenkins에서는 <code>credentialsId</code>를 통해 아래 정보들을 안전하게 관리:
+    <ul>
+      <li>GitHub Personal Access Token</li>
+      <li>SSH Key (서비스 EC2 및 GCP 접속용)</li>
+      <li>SonarQube Token (정적 분석 시 사용)</li>
+    </ul>
+  </li>
+  <li>모든 환경 변수는 <code>.env</code> 파일로 구성하고, EC2에만 직접 존재</li>
+  <li><code>.env</code> 파일은 Git에 포함되지 않으며, SCP 배포 제외 대상에 등록되어 있음</li>
 </ul>
