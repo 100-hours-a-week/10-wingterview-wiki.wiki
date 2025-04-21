@@ -355,8 +355,8 @@
 
 | 기능 | Method | Endpoint | 설명 |
 |------|--------|----------|------|
-| STT 처리 요청 | POST | /api/v1/interview/submit | GCS URI 기반 음성 데이터 처리 요청, callback_url 포함 |
-| Webhook 응답 | POST | /api/v1/callback/feedback | 처리 완료 시 BE로 피드백 결과 전송 (BE 제공 URL 사용) |
+| STT 처리 요청 | POST | /stt/submit | GCS URI 기반 음성 데이터 처리 요청, callback_url 포함 |
+| Webhook 응답 | POST | /stt/feedback | 처리 완료 시 BE로 피드백 결과 전송 (BE 제공 URL 사용) |
 
 ## 3-2. STT 처리 요청
 
@@ -381,7 +381,7 @@ Webhook 응답 실패 | 502 | Callback server error
   "interview_id": "iv5678",
   "round": 1,
   "audio_gcs_uri": "gs://your-bucket/interviews/user_abc123_iv5678_round1.wav",
-  "callback_url": "https://your-backend.com/api/v1/callback/feedback"
+  "callback_url": "https://your-backend.com/api/stt/feedback"
 }
 ```
 ### 응답 (Response)
@@ -425,7 +425,7 @@ Webhook 응답 실패 | 502 | Callback server error
   "interview_id": "iv5678",
   "round": 1,
   "feedback": {
-    "transcription": "안녕하세요. 저는 ~",
+    "transcription": "안녕하세요. 저는 ~ ... (200자)",
     "summary": "말의 흐름이 부드러웠고 자신감이 느껴졌습니다.",
     "keywords": ["자신감", "논리적 흐름", "면접 태도"]
   },
