@@ -6,7 +6,7 @@
 <br />
 
 ## 설계 
-- [ERD 설계](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/%5BBE%5D-ERD-%EC%84%A4%EA%B3%84)
+- [1단계 : ERD 설계](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/%5BBE%5D-ERD-%EC%84%A4%EA%B3%84)
 
 ## 목차
 > - [개발 일정](#개발-일정)
