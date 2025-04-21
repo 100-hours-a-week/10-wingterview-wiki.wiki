@@ -38,9 +38,10 @@
 
 - [🗣️ 2025-04-14](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/13)
 - [🗣️ 2025-04-15](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/34)
-
+- [🗣️ 2025-04-16](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/52)
+- [🗣️ 2025-04-17](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/55)
+- [🗣️ 2025-04-18](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/56)
 </details>
-
 
 ## 📆 스프린트
 
