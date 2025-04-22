@@ -8,6 +8,7 @@
   <li><a href="#compare">배포 구조 비교</a></li>
   <li><a href="#process">수작업 배포 프로세스 설계</a></li>
   <li><a href="#risks">수작업 배포의 한계 및 리스크</a></li>
+  <li><a href="#rollback">롤백 전략</a></li>
   <li><a href="#improvement">향후 개선 방향</a></li>
 </ol>
 
@@ -379,50 +380,41 @@ echo "[AI] 배포 완료"
   </body>
 </table>
 
-<h2 id="improvement">7. 향후 개선 방향</h2>
-<ul>
-  <li>CI 도구(Jenkins, GitHub Actions) 도입으로 자동화</li>
-  <li>Blue/Green 배포 전략을 통해 무중단 배포 설계</li>
-  <li>EC2 분리 또는 ECS/EKS 등 컨테이너 기반 전환</li>
-  <li>배포 로그 저장 및 롤백 전략 수립</li>
-  <li>IaC (Terraform 등) 및 Ansible 도입 검토</li>
-</ul>
+<h2 id="rollback">7. 롤백 전략 (Big Bang 수작업 배포용)</h2>
 
-<h2 id="rollback">8. 롤백 전략 (Big Bang 수작업 배포용)</h2>
-
-<h3>8.1. 롤백 개요</h3>
+<h3>7.1. 롤백 개요</h3>
 <p>
   Big Bang 배포에서는 전체 서비스를 한 번에 배포하기 때문에 하나의 구성 요소라도 오류가 발생하면 전체 서비스 중단으로 이어질 수 있습니다.
   이를 대비해 이전 버전으로 빠르게 복구할 수 있는 수동 롤백 시나리오를 마련해야 합니다.
 </p>
 
-<h3>8.2. 롤백 전략 구조</h3>
+<h3>7.2. 롤백 전략 구조</h3>
 <ul>
   <li><strong>백업 구조:</strong> 배포 전에 기존 JAR, React 빌드 파일을 <code>/home/ec2-user/backup</code> 디렉토리에 보관</li>
   <li><strong>파일 네이밍:</strong> 백업 파일명에 타임스탬프 또는 Git 커밋 해시 포함</li>
   <li><strong>실행 방식:</strong> 오류 발생 시 백업 파일 복구 → 서버 재시작 → 헬스체크</li>
 </ul>
 
-<h3>8.3. 롤백 스크립트 예시</h3>
+<h3>7.3. 롤백 스크립트 예시</h3>
 <pre><code class="language-bash">#!/bin/bash
 
 echo "[🔁 ROLLBACK] 롤백 작업 시작"
 
-# 롤백 대상 버전 명시 (예: 20250421_2100)
+//롤백 대상 버전 명시 (예: 20250421_2100)
 VERSION="20250421_2100"
 
-# 백엔드 롤백
+//백엔드 롤백
 echo "[1] 백엔드 롤백 중..."
 pkill -f 'java -jar'
 cp /home/ec2-user/backup/backend_$VERSION.jar /home/ec2-user/backend/build/libs/app.jar
 nohup java -jar /home/ec2-user/backend/build/libs/app.jar > /home/ec2-user/logs/backend.log 2>&1 &
 
-# 프론트엔드 롤백
+//프론트엔드 롤백
 echo "[2] 프론트엔드 롤백 중..."
 rm -rf /var/www/html/*
 cp -r /home/ec2-user/backup/frontend_$VERSION/* /var/www/html/
 
-# 헬스체크
+//헬스체크
 echo "[3] 서버 상태 확인..."
 sleep 5
 curl -f http://localhost:8080/health || echo "⚠️ 백엔드 헬스체크 실패"
@@ -430,7 +422,7 @@ curl -f http://localhost:8080/health || echo "⚠️ 백엔드 헬스체크 실�
 echo "[✅ ROLLBACK] 롤백 완료 (버전: $VERSION)"
 </code></pre>
 
-<h3>8.4. 롤백 체크리스트</h3>
+<h3>7.4. 롤백 체크리스트</h3>
 <table border="1" cellpadding="6" cellspacing="0">
   <thead>
     <tr><th>항목</th><th>체크 여부</th><th>비고</th></tr>
@@ -443,13 +435,11 @@ echo "[✅ ROLLBACK] 롤백 완료 (버전: $VERSION)"
   </tbody>
 </table>
 
-<h3>8.5. 향후 개선 제안</h3>
+<h2 id="improvement">8. 향후 개선 방향</h2>
 <ul>
-  <li>배포 스크립트 내 자동 백업 기능 포함:
-    <pre><code class="language-bash">
-cp build/libs/*.jar /home/ec2-user/backup/backend_$(date +%Y%m%d_%H%M).jar
-cp -r build/* /home/ec2-user/backup/frontend_$(date +%Y%m%d_%H%M)
-    </code></pre>
-  </li>
-  <li><strong>자동 버전 탐지 기능 추가:</strong> 가장 최신 백업을 기준으로 자동 롤백</li>
-  <li><strong>
+  <li>CI 도구(Jenkins, GitHub Actions) 도입으로 자동화</li>
+  <li>Blue/Green 배포 전략을 통해 무중단 배포 설계</li>
+  <li>EC2 분리 또는 ECS/EKS 등 컨테이너 기반 전환</li>
+  <li>배포 로그 저장 및 롤백 전략 수립</li>
+  <li>IaC (Terraform 등) 및 Ansible 도입 검토</li>
+</ul>
