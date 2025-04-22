@@ -345,27 +345,27 @@ systemctl restart nginx
 <h3>9.1. Swap 메모리 설정</h3>
 <p>EC2 스펙에 따라 메모리 사양이 다를 수 있으며, Jenkins 실행 중에 메모리 부족으로 작업이 중단될 수 있습니다. 이를 방지하기 위해서 스왑 메모리를 설정해 줍니다.</p>
 <pre>
-<!-- swap 파일을 생성 -->
+// swap 파일 생성
 $ sudo mkdir /var/spool/swap
 $ sudo touch /var/spool/swap/swapfile
 $ sudo dd if=/dev/zero of=/var/spool/swap/swapfile count=2048000 bs=1024
 
-<!-- swap 파일을 설정 -->
+// swap 파일 설정
 $ sudo chmod 600 /var/spool/swap/swapfile
 $ sudo mkswap /var/spool/swap/swapfile
 $ sudo swapon /var/spool/swap/swapfile
 
-<!-- swap 파일을 등록 -->
+// swap 파일 등록
 $ sudo vim /etc/fstab
-<!-- /etc/fstab 파일에 다음 내용 추가 -->
+// /etc/fstab 파일에 다음 내용 추가
 /var/spool/swap/swapfile none swap defaults 0 0
 
-<!-- 메모리 상태 확인 -->
+// 메모리 상태 확인
 $ free -h
 </pre>
 
 <h3>9.2. BE 파이프라인 구축</h3>
-<p>백엔드 파이프라인을 구축하기 위한 예시입니다.</p>
+<p>백엔드 파이프라인을 구축하기 위한 예시</p>
 <pre>
 pipeline {
     agent any
@@ -399,8 +399,8 @@ pipeline {
     }
 }
 </pre>
-
-<h3>deploy.sh 파일 내용</h3>
+<p>운영 서버로의 배포는 sshagent 플러그인을 이용하여 진행되며, scp 명령어를 사용하여 빌드된 jar 파일을 운영 서버로 전송한 후, 미리 작성된 deploy.sh 파일을 실행하여 애플리케이션을 실행</p>
+<h4>deploy.sh 파일 내용</h4>
 <pre>
 #!/bin/bash
 pid=$(pgrep -f momo)
@@ -420,14 +420,14 @@ nohup java -jar ./momo/momo-0.0.1-SNAPSHOT.jar >> application.log 2> /dev/null &
 <h4>9.3.1. (프론트) 배포 서버에 Nginx 설치</h4>
 <p>NGINX 설치 및 설정</p>
 <pre>
-<!-- NGINX 설치 -->
+//NGINX 설치
 sudo apt install nginx
 
-<!-- 기본 설정파일 제거 -->
+// 기본 설정파일 제거
 sudo rm /etc/nginx/sites-available/default
 sudo rm /etc/nginx/sites-enabled/default
 
-<!-- NGINX 설정파일 생성 -->
+// NGINX 설정파일 생성
 sudo vi /etc/nginx/sites-available/project.conf
 </pre>
 <pre>
@@ -441,18 +441,18 @@ server {
 }
 </pre>
 <pre>
-<!-- 심볼릭 링크 생성 -->
+// 심볼릭 링크 생성 
 sudo ln -s /etc/nginx/sites-available/project.conf /etc/nginx/sites-enabled/project.conf
 
-<!-- NGINX 재실행 -->
+// NGINX 재실행
 sudo systemctl restart nginx
 sudo systemctl status nginx
 </pre>
 
 <h4>9.3.2. Jenkins에 NodeJS 플러그인 설치</h4>
-<p>Jenkins에서 React 프로젝트를 빌드하기 위해 NodeJS 플러그인을 설치합니다.</p>
+<p>Jenkins에서 React 프로젝트를 빌드하기 위해 NodeJS 플러그인을 설치</p>
 <pre>
-<!-- NodeJS 플러그인 설치 -->
+//NodeJS 플러그인 설치 
 Jenkins 관리 → 시스템 설정 → 플러그인 관리 → NodeJS 플러그인 선택 및 설치
 </pre>
 
@@ -502,7 +502,7 @@ pipeline {
 <h3>9.4. AI 파이프라인 구축</h3>
 
 <h4>9.4.1. AI 파이프라인 구축을 위한 준비</h4>
-<p>AI 모델 훈련을 위한 코드 저장소와 데이터 준비 및 필요한 라이브러리와 패키지 설정 (예: TensorFlow, PyTorch 등), 모델 훈련 및 평가 스크립트를 작성합니다.</p>
+<p>AI 모델 훈련을 위한 코드 저장소와 데이터 준비 및 필요한 라이브러리와 패키지 설정 (예: TensorFlow, PyTorch 등), 모델 훈련 및 평가 스크립트를 작성</p>
 
 <h4>9.4.2. AI 모델 훈련</h4>
 <pre>
@@ -565,7 +565,7 @@ else
         echo no process
 fi
 
-# 새 모델 실행
+// 새 모델 실행
 chmod +x ./ai_model/model.pkl
 nohup python3 ./ai_model/model.py >> model.log 2>&1 &
 </pre>
