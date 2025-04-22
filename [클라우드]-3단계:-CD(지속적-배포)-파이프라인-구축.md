@@ -230,7 +230,7 @@ Blue-Green 배포는 두 개의 동일한 환경(Blue: 테스트, Green: 운영)
 <h2 id="flowchart">5. CD 파이프라인 흐름도</h2>
 
 <h3>5.1 전체 배포 흐름</h3>
-<img width="509" alt="Image" src="https://github.com/user-attachments/assets/cebf44fa-c806-41b6-986a-057595db78d1" />
+<img width="553" alt="Image" src="https://github.com/user-attachments/assets/2789631d-d192-4a2f-b3d9-62a1282f7a41" />
 <h3>5.2 트리거 조건</h3>
 <ul>
   <li>main 브랜치로 merge 발생 시 자동 실행</li>
