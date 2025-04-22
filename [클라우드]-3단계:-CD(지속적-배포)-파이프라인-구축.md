@@ -4,17 +4,17 @@
 <ol>
   <li><a href="#architecture">CD 아키텍처 개요</a></li>
   <li><a href="#background">CD 방식 및 도입 배경</a></li>
-  <li><a href="#tech-stack">배포 전략: Blue-Green</a></li>
-  <li><a href="#compare">CD 적용 범위 및 브랜치 전략</a></li>
-  <li><a href="#process">CD 파이프라인 흐름도</a></li>
-  <li><a href="#risks">단계별 처리 로직</a></li>
-  <li><a href="#improvement">롤백 전략</a></li>
-  <li><a href="#improvement">배포 검증 및 모니터링, 보안 설정</a></li>
-  <li><a href="#improvement">파이프라인 구성 명세</a></li>
+  <li><a href="#deploy">배포 전략: Blue-Green</a></li>
+  <li><a href="#branch">CD 적용 범위 및 브랜치 전략</a></li>
+  <li><a href="#flowchart">CD 파이프라인 흐름도</a></li>
+  <li><a href="#logic">단계별 처리 로직</a></li>
+  <li><a href="#rollback">롤백 전략</a></li>
+  <li><a href="#set">배포 검증 및 모니터링, 보안 설정</a></li>
+  <li><a href="#pipeline">파이프라인 구성 명세</a></li>
   <li><a href="#improvement">향후 개선 방향</a></li>
 </ol>
 
-<h2>1. CD 아키텍처 개요</h2>
+<h2 id="architecture>1. CD 아키텍처 개요</h2>
 
 <p>본 프로젝트는 카카오테크 부트캠프 참가자들을 위한 1:1 모의 면접 매칭 서비스로, 사용자 수가 제한적이고, 기능 간 결합도가 높으며, 초기에는 빠른 반복 테스트와 안정적 배포가 병행되어야 한다는 특성을 가진다.</p>
 
@@ -33,7 +33,7 @@
 <p><strong>구성:</strong> GitHub + Jenkins (EC2) + 서비스 EC2(Blue/Green), GCP AI 서버</p>
 
 <hr data-start="653" data-end="656" class="">
-<h2 data-start="658" data-end="681" class=""><strong data-start="661" data-end="681">2. CD 방식 및 도입 배경</strong></h2>
+<h2 id="backgroud"> <data-start="658" data-end="681" class=""><strong data-start="661" data-end="681">2. CD 방식 및 도입 배경</strong></h2>
 <h3 data-start="683" data-end="718" class="">2.1 선택한 방식: Continuous Delivery</h3>
 <p data-start="720" data-end="743" class="">현재 서비스는 다음과 같은 조건을 가진다:</p>
 <ul data-start="745" data-end="1158">
@@ -95,7 +95,7 @@
 </table>
 
 <!-- 배포 전략 설명 -->
-<h2>3. 배포 전략: Blue-Green</h2>
+<h2 id="blue">3. 배포 전략: Blue-Green</h2>
 
 <h3>3.1 선택한 전략: Blue-Green 배포</h3>
 
@@ -177,7 +177,7 @@ Blue-Green 배포는 두 개의 동일한 환경(Blue: 테스트, Green: 운영)
 </ul>
 
 <!-- 4. CD 적용 범위 및 브랜치 전략 -->
-<h2>4. CD 적용 범위 및 브랜치 전략</h2>
+<h2 id="branch">4. CD 적용 범위 및 브랜치 전략</h2>
 
 <h3>4.1 브랜치 기준</h3>
 <table border="1">
@@ -241,7 +241,7 @@ Blue-Green 배포는 두 개의 동일한 환경(Blue: 테스트, Green: 운영)
     </ul>
   </li>
 </ul>
-<h2>5. CD 파이프라인 흐름도</h2>
+<h2 id="flowchart">5. CD 파이프라인 흐름도</h2>
 
 <h3>5.1 전체 배포 흐름</h3>
 <img width="509" alt="Image" src="https://github.com/user-attachments/assets/cebf44fa-c806-41b6-986a-057595db78d1" />
@@ -251,7 +251,7 @@ Blue-Green 배포는 두 개의 동일한 환경(Blue: 테스트, Green: 운영)
   <li>모든 테스트 성공 및 빌드 오류 0건일 때만 배포 수행</li>
 </ul>
 
-<h2>6. 단계별 처리 로직</h2>
+<h2 id="logic">6. 단계별 처리 로직</h2>
 <table border="1">
   <tr><th>단계</th><th>설명</th><th>도구/스크립트</th></tr>
   <tr><td>Checkout</td><td>GitHub에서 코드 clone</td><td>Jenkinsfile</td></tr>
@@ -266,7 +266,7 @@ Blue-Green 배포는 두 개의 동일한 환경(Blue: 테스트, Green: 운영)
 </table>
 <p>- 단계별로 모든 작업은 로그로 기록되며, 실패 시 Email로 알림 전송</p>
 
-<h2>7. 롤백 전략</h2>
+<h2 id="rollback">7. 롤백 전략</h2>
 <h3>7.1 Green 환경 유지 → 문제 발생 시 트래픽 복구</h3>
 <ul>
   <li>운영(Green)은 그대로, Blue에만 배포</li>
@@ -287,7 +287,7 @@ systemctl restart nginx
   <li><code>/var/log/deploy.log</code>에 전체 작업 기록</li>
   <li>이전 버전은 <code>/backup</code> 디렉토리에 자동 보관 (버전명 포함)</li>
 </ul>
-<h2>8. 배포 검증 및 모니터링, 보안 설정</h2>
+<h2 id="set">8. 배포 검증 및 모니터링, 보안 설정</h2>
 
 <h3>8.1 알림 및 모니터링</h3>
 
@@ -329,7 +329,7 @@ systemctl restart nginx
   <li><code>.env</code> 파일은 Git에 포함되지 않으며, SCP 배포 제외 대상에 등록되어 있음</li>
 </ul>
 
-<h2>9. 파이프라인 구성 명세</h2>
+<h2 id="pipeline">9. 파이프라인 구성 명세</h2>
 
 <h3>9.1. Swap 메모리 설정</h3>
 <p>EC2 스펙에 따라 메모리 사양이 다를 수 있으며, Jenkins 실행 중에 메모리 부족으로 작업이 중단될 수 있습니다. 이를 방지하기 위해서 스왑 메모리를 설정해 줍니다.</p>
@@ -560,7 +560,7 @@ nohup python3 ./ai_model/model.py >> model.log 2>&1 &
 </pre>
 
 
-<h2>10. 향후 개선 방향</h2>
+<h2 id="improvement">10. 향후 개선 방향</h2>
 
 <table border="1">
   <tr>
