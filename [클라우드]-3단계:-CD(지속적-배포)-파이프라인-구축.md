@@ -339,58 +339,264 @@ systemctl restart nginx
   <li>모든 환경 변수는 <code>.env</code> 파일로 구성하고, EC2에만 직접 존재</li>
   <li><code>.env</code> 파일은 Git에 포함되지 않으며, SCP 배포 제외 대상에 등록되어 있음</li>
 </ul>
-<h2>9. 파이프라인 구성 명세</h2>
 
-<h3>9.1 Jenkinsfile 구조 요약 (CD)</h3>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>파이프라인 구성 명세</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 20px;
+        }
+        pre {
+            background-color: #f4f4f4;
+            padding: 10px;
+            border-radius: 5px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        h1, h2 {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
 
-<pre><code>pipeline {
-    agent any
-    stages {
-        stage('Build') {
-            steps {
-                sh './gradlew build'
+    <h1>9. 파이프라인 구성 명세</h1>
+
+    <h2>9.1. Swap 메모리 설정</h2>
+    <p>EC2 스펙에 따라 메모리 사양이 다를 수 있으며, Jenkins 실행 중에 메모리 부족으로 작업이 중단될 수 있습니다. 이를 방지하기 위해서 스왑 메모리를 설정해 줍니다.</p>
+
+    <pre>
+        // swap 파일을 생성
+        $ sudo mkdir /var/spool/swap
+        $ sudo touch /var/spool/swap/swapfile
+        $ sudo dd if=/dev/zero of=/var/spool/swap/swapfile count=2048000 bs=1024
+
+        // swap 파일을 설정
+        $ sudo chmod 600 /var/spool/swap/swapfile
+        $ sudo mkswap /var/spool/swap/swapfile
+        $ sudo swapon /var/spool/swap/swapfile
+
+        // swap 파일을 등록
+        $ sudo vim /etc/fstab
+        // /etc/fstab 파일에 다음 내용 추가
+        /var/spool/swap/swapfile none swap defaults 0 0
+
+        // 메모리 상태 확인
+        $ free -h
+    </pre>
+
+    <h2>9.2. BE 파이프라인 구축</h2>
+    <p>백엔드 파이프라인을 구축하기 위한 예시입니다.</p>
+
+    <pre>
+        pipeline {
+            agent any
+            tools {
+                gradle 'gradle'
+            }
+            stages {
+                stage('Git Clone') {
+                    steps {
+                        git branch: 'develop-be', url: 'https://github.com/woowacourse-teams/2022-momo.git'
+                    }
+                }
+                stage('BE-Build') {
+                    steps {
+                        dir("./backend") {
+                            sh "./gradlew clean build"
+                        }
+                    }
+                }
+                stage('Deploy') {
+                    steps {
+                        sshagent(credentials: ['aws_key']) {
+                            sh '''
+                                ssh -o StrictHostKeyChecking=no ubuntu@192.168.xxx.xxx uptime
+                                scp /var/jenkins_home/workspace/Momo/backend/build/libs/momo-0.0.1-SNAPSHOT.jar ubuntu@192.168.xxx.xxx:/home/ubuntu/momo
+                                ssh -t ubuntu@192.168.xxx.xxx ./deploy.sh
+                            '''
+                        }
+                    }
+                }
             }
         }
-        stage('Send Artifact') {
-            steps {
-                sh 'scp build/libs/app.jar ec2-user@blue:/home/ec2-user/app.jar'
+    </pre>
+
+    <h2>9.3. FE 파이프라인 구축</h2>
+
+    <h3>9.3.1. (프론트) 배포 서버에 Nginx 설치</h3>
+    <p>배포 서버에 Nginx를 설치하고 설정하는 과정입니다.</p>
+
+    <pre>
+        // NGINX 설치
+        sudo apt install nginx
+
+        // 기본 설정파일 제거
+        sudo rm /etc/nginx/sites-available/default
+        sudo rm /etc/nginx/sites-enabled/default
+
+        // NGINX 설정파일 생성
+        sudo vi /etc/nginx/sites-available/project.conf
+    </pre>
+
+    <p>NGINX 설정 파일 예시:</p>
+    <pre>
+        server {
+            listen 80;
+            location / {
+                root /home/ubuntu/dist;
+                index index.html index.htm;
+                try_files $uri $uri/ /index.html;
             }
         }
-        stage('Deploy') {
-            steps {
-                sh 'ssh ec2-user@blue "bash /home/ec2-user/deploy.sh"'
+    </pre>
+
+    <pre>
+        // 심볼릭 링크 생성
+        sudo ln -s /etc/nginx/sites-available/project.conf /etc/nginx/sites-enabled/project.conf
+
+        // NGINX 재실행
+        sudo systemctl restart nginx
+        sudo systemctl status nginx
+    </pre>
+
+    <h3>9.3.2. Jenkins에 NodeJS 플러그인 설치</h3>
+    <p>Jenkins에서 React 프로젝트를 빌드하기 위해 NodeJS 플러그인을 설치합니다.</p>
+
+    <pre>
+        // NodeJS 플러그인 설치
+        Jenkins 관리 → 시스템 설정 → 플러그인 관리 → NodeJS 플러그인 선택 및 설치
+    </pre>
+
+    <h3>9.3.3. 프론트 CI/CD item 생성</h3>
+    <p>Jenkins에서 프론트엔드 빌드를 위한 CI/CD 파이프라인을 설정하는 예시입니다.</p>
+
+    <pre>
+        pipeline {
+            agent any
+            stages {
+                stage('Git Clone') {
+                    steps {
+                        git branch: 'develop-fe', url: 'https://github.com/woowacourse-teams/2022-momo.git'
+                    }
+                }
+                stage('FE-build') {
+                    steps {
+                        dir("./frontend") {
+                            nodejs(nodeJSInstallationName: 'NodeJS 16.14.0') {
+                                sh 'npm install && npm run build'
+                            }
+                        }
+                    }
+                }
+                stage('Compression') {
+                    steps {
+                        dir("./frontend") {
+                            sh '''
+                            rm -rf node_modules
+                            tar -cvf dist.tar dist
+                            '''
+                        }
+                    }
+                }
+                stage('Deploy') {
+                    steps {
+                        sshagent(credentials: ['aws_key']) {
+                            sh '''
+                                scp /var/jenkins_home/workspace/FE/frontend/dist.tar ubuntu@192.xxx.xxx.xxx:/home/ubuntu
+                                ssh -t ubuntu@192.xxx.xxx.xxx ./deploy.sh
+                            '''
+                        }
+                    }
+                }
             }
         }
-    }
-    post {
-        success {
-            mail to: 'team@example.com', subject: "배포 성공", body: "Blue 서버에 배포 완료"
+    </pre>
+
+    <h2>9.4. AI 파이프라인 구축</h2>
+
+    <h3>9.4.1. AI 파이프라인 구축을 위한 준비</h3>
+    <p>AI 모델을 훈련하고 배포하는 과정입니다.</p>
+
+    <pre>
+        // AI 모델 훈련을 위한 코드 저장소와 데이터 준비
+        // 필요한 라이브러리와 패키지 설정 (예: TensorFlow, PyTorch 등)
+        // 모델 훈련 및 평가 스크립트 작성
+    </pre>
+
+    <h3>9.4.2. AI 모델 훈련</h3>
+    <pre>
+        pipeline {
+            agent any
+            tools {
+                python 'python-3.8'
+            }
+            stages {
+                stage('Git Clone') {
+                    steps {
+                        git branch: 'develop-ai', url: 'https://github.com/woowacourse-teams/2022-momo-ai.git'
+                    }
+                }
+                stage('Install Dependencies') {
+                    steps {
+                        dir("./ai") {
+                            sh 'pip install -r requirements.txt'
+                        }
+                    }
+                }
+                stage('Train Model') {
+                    steps {
+                        dir("./ai") {
+                            sh 'python train_model.py'
+                        }
+                    }
+                }
+                stage('Model Evaluation') {
+                    steps {
+                        dir("./ai") {
+                            sh 'python evaluate_model.py'
+                        }
+                    }
+                }
+                stage('Deploy Model') {
+                    steps {
+                        sshagent(credentials: ['aws_key']) {
+                            sh '''
+                                scp ./ai/model.pkl ubuntu@192.xxx.xxx.xxx:/home/ubuntu/ai_model
+                                ssh -t ubuntu@192.xxx.xxx.xxx ./deploy_model.sh
+                            '''
+                        }
+                    }
+                }
+            }
         }
-        failure {
-            mail to: 'team@example.com', subject: "배포 실패", body: "배포 중 오류 발생"
-        }
-    }
-}
-</code></pre>
+    </pre>
 
-<hr>
+    <h3>9.4.3. AI 모델 배포 스크립트</h3>
+    <pre>
+        #!/bin/bash
+        pid=$(pgrep -f ai_model)
+        if [ -n "${pid}" ]
+        then
+                kill -15 ${pid}
+                echo kill process ${pid}
+        else
+                echo no process
+        fi
 
-<h3>9.2 deploy.sh 예시</h3>
+        chmod +x ./ai_model/model.pkl
+        nohup python3 ./ai_model/model.py >> model.log 2>&1 &
+    </pre>
 
-<pre><code>#!/bin/bash
+</body>
+</html>
 
-echo "[1] 기존 프로세스 중지"
-pkill -f 'java -jar'
-
-echo "[2] 새 버전 실행"
-nohup java -jar /home/ec2-user/app.jar > /home/ec2-user/backend.log 2>&1 &
-
-echo "[3] 헬스 체크"
-curl -f http://localhost:8080/health || {
-  echo "헬스체크 실패, 롤백 필요"
-  exit 1
-}
-</code></pre>
 
 <hr>
 
