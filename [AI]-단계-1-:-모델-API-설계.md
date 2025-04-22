@@ -359,7 +359,13 @@
 | Webhook 응답 (AI)| POST | /stt/feedback | 처리 완료 시 BE로 피드백 결과 전송 (BE 제공 URL 사용) |
 - BE에서 전달한 callback_url로 Webhook 응답을 POST로 전송
 
-## 3-2. STT 처리 요청 (BE)
+> 💡 참고: callback_url은 필수 필드이며, AI 서버는 이 URL을 기준으로 Webhook을 전송합니다. 전송 실패 시, WebhookNotifier가 재시도를 수행하며, 기본 정책은 아래와 같습니다:
+- 최대 3회 재시도
+- 5초 → 15초 → 30초 (exponential backoff)
+
+
+
+## 3-2. STT 처리 요청 (BE -> AI)
 
 상황 | 응답 코드 | 메시지
 -- | -- | --
@@ -402,7 +408,7 @@ Webhook 응답 실패 | 502 | Callback server error
 }
 ```
 
-## 3-3. Webhook 응답 (AI)
+## 3-3. Webhook 응답 (AI -> BE)
 ### 요청 (Request)
 - **Method: POST**
 - **URL: BE가 제공한 callback_url**
@@ -411,6 +417,7 @@ Webhook 응답 실패 | 502 | Callback server error
 ```json
 {
   "task_id": "task-xyz-001",
+  "audio_gcs_uri": "gs://your-bucket/interviews/user_abc123_iv5678_round1.wav",
   "feedback": {
     "transcription": "안녕하세요. 저는 ~ ... (300자)",
   },
@@ -444,3 +451,12 @@ GCSHandler | GCS로부터 음성 다운로드 및 삭제 | GCP SDK 독립 사용
 STTModel (e.g. Whisper) | 음성 → 텍스트 변환 | 모델 교체 가능성 대비 독립화
 FeedbackGenerator | 텍스트 기반 피드백 생성 (LLM 기반) | LLM Prompt 정책, 결과 다양성 확보를 위한 모듈화
 WebhookNotifier | 결과 전달 및 재시도 처리 | 장애 복구 및 BE와의 decoupling 용이
+
+### 향후 WebhookNotifier 구현 방안
+- BE와 추가적인 논의 필요 
+
+전략 | 설명
+-- | --
+지수 백오프 (Exponential Backoff) | 실패 시마다 일정 시간 후 재시도, 점진적으로 간격을 늘려 서버 부하 방지
+Job Queue 사용 (ex: Celery, RQ) | Webhook 전송 실패를 Queue에 등록 후 retry 처리. 재시도 실패 시 DLQ(Dead Letter Queue)로 이동 가능
+모니터링 + 알림 연동 | 일정 횟수 이상 실패 시 Slack, Email 등 알림 시스템 연동 (예: Sentry, Prometheus Alertmanager 등과 연결)
