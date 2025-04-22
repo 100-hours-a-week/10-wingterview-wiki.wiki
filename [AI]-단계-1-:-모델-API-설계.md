@@ -147,8 +147,7 @@
 --- 
 ## 1-4. API 요청 구조도
 
-
-![Editor _ Mermaid Chart-2025-04-22-075936](https://github.com/user-attachments/assets/a1a547fa-fcef-4930-89d7-a5ad39523e6e)
+![Editor _ Mermaid Chart-2025-04-22-082337](https://github.com/user-attachments/assets/8ce3673c-217e-499b-b522-2fcb9c724087)
 
 
 ---
