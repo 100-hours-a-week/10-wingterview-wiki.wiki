@@ -1,3 +1,5 @@
+[10조 윙터뷰 유저 플로우 차트 링크](https://miro.com/app/board/uXjVI_s8yi4=/?share_link_id=310148255330)
+
 ## 0. 프로젝트 개요
 
 ### 프로젝트 이름
