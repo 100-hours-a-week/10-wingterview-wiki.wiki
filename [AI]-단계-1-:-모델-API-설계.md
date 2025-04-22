@@ -11,8 +11,8 @@
 ## 1-1. 엔드포인트
 | 기능                             | Method | Endpoint                               | 설명                                                 |
 |----------------------------------|--------|----------------------------------------|------------------------------------------------------|
-| 꼬리 질문 생성                    | POST   | `/interview/followup-questions`        | interview_id에 해당하는 면접에서 선택한 질문(selected_question과 해당하는 키워드(keyword)를 기반으로 꼬리 질문 4개를 생성하여, 새로운 질문 세트로 question_options 테이블에 저장합니다      |
-| 꼬리 질문 새로고침                | POST   | ` /interview/followup-questions/refresh`| interview_id에 해당하는 면접에서 선택한 질문(selected_question과 해당하는 키워드(keyword)를 기반으로,면접 내에서 이전에 사용된 질문 세트와 중복되지 않는 새로운 꼬리 질문 4개를 생성하여 question_options 테이블에 저장합니다.|
+| 꼬리 질문 생성                    | POST   | `/interview/followup-questions`        | interview_id에 해당하는 면접에서 선택한 질문(selected_question과 해당하는 키워드(keyword)를 기반으로 꼬리 질문 4개를 생성하여, 새로운 질문 세트로 question_options 테이블에 저장합니다.(해당 면접자의 user_id를 기준으로 user 테이블을 조회해AI 면접자인 경우에는 질문 1개만 생성하고, 일반 사용자일 경우 4개 질문을 생성)      |
+| 꼬리 질문 새로고침                | POST   | ` /interview/followup-questions/refresh`| interview_id에 해당하는 면접에서 선택한 질문(selected_question과 해당하는 키워드(keyword)를 기반으로,면접 내에서 이전에 사용된 질문 세트와 중복되지 않는 새로운 꼬리 질문 4개를 생성하여 question_options 테이블에 저장합니다.(해당 면접자의 user_id를 기준으로 user 테이블을 조회해AI 면접자인 경우에는 질문 1개만 생성하고, 일반 사용자일 경우 4개 질문을 생성) |
 
 ## 1-2. 꼬리 질문 생성
 
@@ -37,7 +37,7 @@
 | keyword      | String | ✅        | 클라이언트가 입력한 keyword(빈 문자열 또는 null 허용)            |
 
 ### 응답 (Response)
-- ✅ 200 OK
+- ✅ 200 OK(일반 면접대상자 일때)
 ```json
 {
   "message": "followup_questions_generated",
@@ -46,6 +46,15 @@
     "멀티스레드 프로그래밍에서 메모리 일관성(Memory Consistency Model)은 어떻게 보장되나요?",
     "자바나 C++11에서 volatile 키워드가 멀티스레딩에 미치는 영향에 대해 설명해주세요.",
     "멀티스레딩과 멀티프로세싱을 선택할 때 고려해야 하는 캐시 계층 구조의 차이는 무엇인가요?"
+  ]
+}
+```
+- ✅ 200 OK(AI 면접 대상자때)
+```json
+{
+  "message": "ai_interviewer_followup_question_generated",
+  "followup_questions": [
+    "LLM이 선택한 대표 꼬리 질문 1개"
   ]
 }
 ```
@@ -93,7 +102,7 @@
 | keyword      | String | ✅        | 클라이언트가 입력한 keyword(빈 문자열 또는 null 허용)            |
 
 ### 응답 (Response)
-- ✅ 200 OK
+- ✅ 200 OK(일반 면접대상자 일때)
 ```json
 {
   "message": "followup_questions_refreshed",
@@ -102,6 +111,17 @@
     "Critical Section을 안전하게 다루기 위해 고려해야 할 요소는 무엇인가요?",
     "멀티스레딩 환경에서의 세마포어(semaphore)와 뮤텍스(mutex)의 차이점은 무엇인가요?",
     "동기화가 멀티코어 시스템에서의 캐시 일관성 유지에 어떤 영향을 주나요?"
+  ]
+}
+```
+
+```
+- ✅ 200 OK(AI 면접 대상자때)
+```json
+{
+  "message": "ai_interviewer_followup_question_generated",
+  "followup_questions": [
+    "LLM이 선택한 대표 꼬리 질문 1개"
   ]
 }
 ```
