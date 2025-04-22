@@ -597,9 +597,6 @@ systemctl restart nginx
 </body>
 </html>
 
-
-<hr>
-
 <h2>10. 향후 개선 방향</h2>
 
 <table border="1">
