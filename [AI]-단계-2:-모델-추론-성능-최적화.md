@@ -177,6 +177,100 @@
 ---
 # 2. 면접 복습용 퀴즈 생성
 
+<h1>AI 모델 추론 성능 최적화 보고서</h1>
+
+<p>본 문서는 CS 면접 답변 피드백 생성을 위한 AI 모델 추론 성능 최적화 방안을 설명합니다. 병목 요소 분석, 성능 비교, 모델 선정 및 최적화 기법을 포함합니다.</p>
+
+<h2>1. 개요</h2>
+<p>AI 기반 커리어 탐색 서비스의 핵심 기능인 CS 면접 답변 생성에서 추론 속도와 품질은 필수적입니다. 본 문서는 이에 맞는 모델을 비교·분석하고, 서비스 최적화를 위한 기법을 제시합니다.</p>
+
+<h2>2. 모델 성능 비교</h2>
+<table border="1">
+<thead><tr><th>모델명</th><th>Hugging Face 경로</th><th>속도 (tokens/sec)</th><th>VRAM 사용량 (MB)</th></tr></thead>
+<tbody>
+<tr><td>DeepSeek-V2 Chat 7B</td><td>deepseek-ai/DeepSeek-V2-Chat</td><td>-</td><td>-</td></tr>
+<tr><td>Qwen2.5-7B-Instruct</td><td>Qwen/Qwen2.5-7B-Instruct</td><td>18.68</td><td>5564.99</td></tr>
+<tr><td>Mistral-7B-Instruct-v0.3</td><td>mistralai/Mistral-7B-Instruct-v0.3</td><td>19.03</td><td>4496.57</td></tr>
+<tr><td>LLaMA-3-8B Instruct</td><td>meta-llama/Meta-Llama-3-8B-instruct</td><td>18.64</td><td>6047.93</td></tr>
+<tr><td>Llama-2-ko-7b-Chat</td><td>kfkas/Llama-2-ko-7b-Chat</td><td>27.11</td><td>13720.25</td></tr>
+<tr><td>gemma-2-9b-it</td><td>google/gemma-2-9b-it</td><td>10.17</td><td>6867.19</td></tr>
+<tr><td>gemma-ko-7b</td><td>beomi/gemma-ko-7b</td><td>27.61</td><td>17083.89</td></tr>
+<tr><td>KoAlpaca Polyglot 12.8B</td><td>beomi/KoAlpaca-Polyglot-12.8B</td><td>20.62</td><td>7706.31</td></tr>
+</tbody>
+</table>
+
+<h3>2-1. GPT 평가 기준</h3>
+<ul>
+  <li><strong>정확성 및 논리성</strong>: 사실 기반 + 논리적 흐름</li>
+  <li><strong>문맥 및 질문 적합성</strong>: 질문 의도와의 정합성</li>
+  <li><strong>표현력 및 언어 자연스러움</strong>: 매끄러운 문장, 용어 선택</li>
+  <li><strong>실무 적합성 및 구체성</strong>: 실질적 통찰력 제공 여부</li>
+</ul>
+
+<h2>3. 모델 선정 기준</h2>
+<table border="1">
+<thead><tr><th>항목</th><th>설명</th><th>가중치</th></tr></thead>
+<tbody>
+<tr><td>응답 품질</td><td>GPT 평가 기준</td><td>40%</td></tr>
+<tr><td>추론 속도</td><td>tokens/sec</td><td>20%</td></tr>
+<tr><td>VRAM 효율</td><td>적을수록 우수</td><td>20%</td></tr>
+<tr><td>비용 효율</td><td>GPU 단가 기준</td><td>20%</td></tr>
+</tbody>
+</table>
+
+<h3>GPU 비용 기준</h3>
+<table border="1">
+<thead><tr><th>VRAM 조건</th><th>GPU 종류</th><th>시간당 비용 (USD)</th></tr></thead>
+<tbody>
+<tr><td>&le; 16 GB</td><td>T4</td><td>$0.4</td></tr>
+<tr><td>&le; 24 GB</td><td>L4</td><td>$1.2</td></tr>
+<tr><td>&le; 40 GB</td><td>A100</td><td>$3.0</td></tr>
+<tr><td>> 40 GB</td><td>H100</td><td>별도</td></tr>
+</tbody>
+</table>
+
+<h2>4. 통합 평가 결과</h2>
+<table border="1">
+<thead><tr><th>모델명</th><th>응답 품질</th><th>속도</th><th>VRAM 효율</th><th>비용 효율</th><th>통합 스코어</th></tr></thead>
+<tbody>
+<tr><td>Qwen2.5-7B-Instruct</td><td>1.000</td><td>0.050</td><td>0.915</td><td>1.000</td><td>0.793</td></tr>
+<tr><td>Mistral-7B-Instruct-v0.3</td><td>0.853</td><td>0.011</td><td>1.000</td><td>1.000</td><td>0.743</td></tr>
+<tr><td>Meta-LLaMA-3-8B-Instruct</td><td>0.890</td><td>0.000</td><td>0.877</td><td>1.000</td><td>0.731</td></tr>
+<tr><td>Llama-2-ko-7b-Chat</td><td>0.282</td><td>0.976</td><td>0.267</td><td>1.000</td><td>0.561</td></tr>
+<tr><td>KoAlpaca-12.8B</td><td>0.000</td><td>0.223</td><td>0.745</td><td>1.000</td><td>0.394</td></tr>
+<tr><td>Gemma-ko-7B</td><td>0.288</td><td>1.000</td><td>0.000</td><td>0.000</td><td>0.351</td></tr>
+</tbody>
+</table>
+
+<h2>5. 최적화 기법 요약</h2>
+<ul>
+  <li><strong>양자화 (8bit)</strong>: VRAM 절감 + 속도 향상</li>
+  <li><strong>LoRA 튜닝</strong>: 도메인 특화 훈련 지원</li>
+  <li><strong>지식 증류</strong>: Gemini 기반 응답 이식</li>
+  <li><strong>KV-Cache</strong>: 반복 입력 속도 향상</li>
+  <li><strong>FlashAttention</strong>: 긴 입력 최적화</li>
+  <li><strong>Async + Streaming</strong>: 비동기 응답 + 사용자 체감 개선</li>
+  <li><strong>Auto-scaling</strong>: 부하 대응</li>
+</ul>
+
+<h2>6. 기대 성능 지표</h2>
+<table border="1">
+<thead><tr><th>항목</th><th>최적화 전</th><th>최적화 후</th><th>개선율</th></tr></thead>
+<tbody>
+<tr><td>평균 추론 시간</td><td>3.5s</td><td>1.8s</td><td>50% ↓</td></tr>
+<tr><td>처리량</td><td>0.29 req/s</td><td>0.56 req/s</td><td>90% ↑</td></tr>
+<tr><td>GPU 사용량</td><td>80%</td><td>40%</td><td>50% ↓</td></tr>
+<tr><td>VRAM</td><td>14GB</td><td>8.5GB</td><td>40% ↓</td></tr>
+</tbody>
+</table>
+
+<h2>7. 결론</h2>
+<ul>
+  <li><strong>Mistral-7B-Instruct-v0.3</strong> 모델은 FlashAttention, KV-Cache, vLLM 호환성을 모두 갖추어 실시간 서비스에 최적화됨</li>
+  <li>GPT 품질 평가와 실측 성능을 고려해 선택된 최적 모델로, 운영 환경에서도 안정적</li>
+  <li>최적화 조합 적용 시, 응답 품질과 비용 모두에서 만족할 성능 확보 가능</li>
+</ul>
+
 ---
 # 3. STT 기반 면접 피드백 요약
 
