@@ -363,7 +363,6 @@ $ sudo vim /etc/fstab
 // 메모리 상태 확인
 $ free -h
 </pre>
----
 
 <h3>9.2. BE 파이프라인 구축</h3>
 <p>백엔드 파이프라인을 구축하기 위한 예시</p>
@@ -415,7 +414,6 @@ fi
 chmod +x ./momo/momo-0.0.1-SNAPSHOT.jar
 nohup java -jar ./momo/momo-0.0.1-SNAPSHOT.jar >> application.log 2> /dev/null &
 </pre>
----
 
 <h3>9.3. FE 파이프라인 구축</h3>
 
@@ -500,7 +498,7 @@ pipeline {
     }
 }
 </pre>
----
+
 <h3>9.4. AI 파이프라인 구축</h3>
 
 <h4>9.4.1. AI 파이프라인 구축을 위한 준비</h4>
@@ -572,7 +570,6 @@ chmod +x ./ai_model/model.pkl
 nohup python3 ./ai_model/model.py >> model.log 2>&1 &
 </pre>
 
----
 
 <h2>10. 향후 개선 방향</h2>
 
