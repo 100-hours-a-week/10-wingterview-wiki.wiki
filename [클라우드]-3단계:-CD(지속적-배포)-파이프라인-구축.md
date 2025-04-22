@@ -223,39 +223,14 @@ Blue-Green 배포는 두 개의 동일한 환경(Blue: 테스트, Green: 운영)
   <li><strong>AI 서버 (GCP, FastAPI)</strong>: Jenkins에서 자동 빌드 및 원격 배포(CD) 수행
     <ul>
       <li>→ GCP Compute Engine에서 Git Pull + 가상환경 실행 or SCP 방식</li>
-      <li>→ AI 서버는 독립적으로 동작하므로 Blue-Green 대상은 아니지만, <code>main</code>에 병합되면 같은 시점에 트래픽 전환 없이 최신 버전으로 자동배포 됨</li>
+      <li>→ AI 서버는 독립적으로 동작하므로 Blue-Green 대상은 아니지만, <code>main</code>에 병합되면 같은 시점에 최신 버전으로 자동배포 됨</li>
     </ul>
   </li>
 </ul>
 <h2>5. CD 파이프라인 흐름도</h2>
 
 <h3>5.1 전체 배포 흐름</h3>
-<pre><code>[main 브랜치 Merge]
-      ↓
-[GitHub Webhook → Jenkins Trigger]
-      ↓
-[Checkout + Build + Test + Static Analysis]
-      ↓
-┌────────────────────────────┬────────────────────────────┐
-│                            │                            │
-│ [프론트/백엔드 산출물 생성]    │ [AI 서버 산출물 생성]         │
-│ (.jar, build/, deploy.sh)  │ (main.py, 모델 파일 등)       │
-│                            │                            │
-│       ↓                    │            ↓               │
-│ [SCP로 Blue EC2 서버 전송]     │ [SCP 또는 git pull로 GCP 전송] │
-│       ↓                    │            ↓               │
-│ [SSH 접속 후 deploy.sh 실행] │ [GCP 서버에서 deploy.sh 실행]  │
-│       ↓                    │            ↓               │
-│ [Blue EC2에 배포 완료]        │ [AI 서버에 덮어쓰기 배포]       │
-└──────────┬─────────────────┴────────────────────────────┘
-           ↓
-  [QA 담당자 검증 후 수동 승인]
-           ↓
-  [Nginx 트래픽 Blue → Green 전환]
-           ↓
-    [최종 운영 환경 전환 완료]
-</code></pre>
-
+<img width="509" alt="Image" src="https://github.com/user-attachments/assets/cebf44fa-c806-41b6-986a-057595db78d1" />
 <h3>5.2 트리거 조건</h3>
 <ul>
   <li>main 브랜치로 merge 발생 시 자동 실행</li>
