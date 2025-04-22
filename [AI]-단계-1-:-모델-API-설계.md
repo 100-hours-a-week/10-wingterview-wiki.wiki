@@ -355,11 +355,11 @@
 
 | 기능 | Method | Endpoint | 설명 |
 |------|--------|----------|------|
-| STT 처리 요청 | POST | /stt/submit | GCS URI 기반 음성 데이터 처리 요청, callback_url 포함 |
-| Webhook 응답 | POST | /stt/feedback | 처리 완료 시 BE로 피드백 결과 전송 (BE 제공 URL 사용) |
+| STT 처리 요청 (BE) | POST | /stt/submit | GCS URI 기반 음성 데이터 처리 요청, callback_url 포함 |
+| Webhook 응답 (AI)| POST | /stt/feedback | 처리 완료 시 BE로 피드백 결과 전송 (BE 제공 URL 사용) |
 - BE에서 전달한 callback_url로 Webhook 응답을 POST로 전송
 
-## 3-2. STT 처리 요청
+## 3-2. STT 처리 요청 (BE)
 
 상황 | 응답 코드 | 메시지
 -- | -- | --
@@ -402,7 +402,7 @@ Webhook 응답 실패 | 502 | Callback server error
 }
 ```
 
-## 3-3. Webhook 응답
+## 3-3. Webhook 응답 (AI)
 ### 요청 (Request)
 - **Method: POST**
 - **URL: BE가 제공한 callback_url**
