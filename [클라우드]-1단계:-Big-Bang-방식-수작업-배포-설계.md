@@ -41,7 +41,7 @@
 </p>
 <ul>
   <li>백엔드(Spring Boot), 프론트엔드(React), 데이터베이스(MySQL)를 모두 하나의 EC2 인스턴스에 통합 배포</li>
-  <li>꼬리질문 생성용 AI 서버는 별도로 GCP Compute Engine에 배포하여 통신하도록 구성한다./li>
+  <li>꼬리질문 생성용 AI 서버는 별도로 GCP Compute Engine에 배포하여 통신하도록 구성한다.</li>
 </ul>
 
 <h4>2.2.2. 서비스 운영 환경 (MVP 기준)</h4>
