@@ -1,6 +1,6 @@
 <h1>2단계: CI(지속적 통합) 파이프라인 구축 설계</h1>
 <h2>1. CI배포 파이프라인 아키텍처</h2>
-<img width="924" alt="Image" src="https://github.com/user-attachments/assets/3fcba30c-9816-4763-ae25-df67d5e48a51" />
+<img width="865" alt="Image" src="https://github.com/user-attachments/assets/bceea2b7-16f3-4342-9e30-6d4beb8fdfdf" />
 
 <h2>2. CI(지속적 통합)의 필요성 및 도구 선택</h2>
 
