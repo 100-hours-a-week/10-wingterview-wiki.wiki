@@ -262,11 +262,47 @@ Blue-Green 배포는 두 개의 동일한 환경(Blue: 테스트, Green: 운영)
   <li>배포 전에 이전 <code>.jar</code>, <code>build/</code>는 자동 백업됨 (<code>.bak</code> 네이밍)</li>
 </ul>
 
-<h3>7.2 롤백 시나리오</h3>
+<h3>7.2. 롤백 시나리오</h3>
 <pre><code># 문제 발생 시 롤백 스크립트
 ln -sfn /var/www/html-green /var/www/html
 systemctl restart nginx
 </code></pre>
+
+<h3>7.3. 롤백 스크립트</h3>
+<pre><code>
+#!/bin/bash
+
+echo "[ROLLBACK] 롤백 작업 시작..."
+
+//1. 기존 Blue 링크를 Green으로 교체
+echo "[1] Nginx 심볼릭 링크를 Green으로 변경 중..."
+ln -sfn /var/www/html-green /var/www/html
+
+//2. Nginx 재시작 (또는 reload)
+echo "[2] Nginx 설정 반영 중..."
+sudo systemctl restart nginx
+
+//3. 백엔드 서비스 롤백 (이전 .jar 실행)
+echo "[3] 백엔드 서버 롤백 실행 중..."
+cd /home/ec2-user/backend
+if [ -f build/libs/previous.jar ]; then
+    echo "[3-1] 기존 프로세스 중지"
+    pkill -f 'java -jar'
+
+    echo "[3-2] 이전 버전 실행"
+    nohup java -jar build/libs/previous.jar > /home/ec2-user/logs/backend.log 2>&1 &
+else
+    echo "[⚠️] previous.jar 파일이 존재하지 않습니다. 수동 확인 필요."
+fi
+
+//4. 로그 출력 확인
+echo "[4] 현재 서버 상태 확인 중..."
+sleep 5
+curl -f http://localhost:8080/health || echo "⚠️ 서버 상태 확인 실패"
+
+echo "[ROLLBACK] 롤백 완료"
+</code></pre>
+
 <h3>7.3 안전 장치</h3>
 <ul>
   <li><code>deploy.sh</code> 내에서 <code>curl -f localhost:8080/health</code> 실패 시 배포 중단</li>
@@ -515,7 +551,7 @@ pipeline {
         }
         stage('Deploy Model') {
             steps {
-                sshagent(credentials: ['aws_key']) {
+                sshagent(credentials: ['gcp_key']) {
                     sh '''
                         scp ./ai/model.pkl ubuntu@192.xxx.xxx.xxx:/home/ubuntu/ai_model
                         ssh -t ubuntu@192.xxx.xxx.xxx ./deploy_model.sh
