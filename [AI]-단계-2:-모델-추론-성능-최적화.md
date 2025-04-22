@@ -184,20 +184,19 @@
 <h2>1. 개요</h2>
 <p>AI 기반 커리어 탐색 서비스의 핵심 기능인 CS 면접 답변 생성에서 추론 속도와 품질은 필수적입니다. 본 문서는 이에 맞는 모델을 비교·분석하고, 서비스 최적화를 위한 기법을 제시합니다.</p>
 
-<h2>2. 모델 성능 비교</h2>
+<h2>2. 모델 성능 비교 (실험 기반)</h2>
 <table border="1">
-<thead><tr><th>모델명</th><th>Hugging Face 경로</th><th>속도 (tokens/sec)</th><th>VRAM 사용량 (MB)</th></tr></thead>
+<thead><tr><th>Index</th><th>모델</th><th>생성속도 (tokens/sec)</th><th>Latency (sec)</th><th>VRAM 사용량 (MB)</th></tr></thead>
 <tbody>
-<tr><td>DeepSeek-V2 Chat 7B</td><td>deepseek-ai/DeepSeek-V2-Chat</td><td>-</td><td>-</td></tr>
-<tr><td>Qwen2.5-7B-Instruct</td><td>Qwen/Qwen2.5-7B-Instruct</td><td>18.68</td><td>5564.99</td></tr>
-<tr><td>Mistral-7B-Instruct-v0.3</td><td>mistralai/Mistral-7B-Instruct-v0.3</td><td>19.03</td><td>4496.57</td></tr>
-<tr><td>LLaMA-3-8B Instruct</td><td>meta-llama/Meta-Llama-3-8B-instruct</td><td>18.64</td><td>6047.93</td></tr>
-<tr><td>Llama-2-ko-7b-Chat</td><td>kfkas/Llama-2-ko-7b-Chat</td><td>27.11</td><td>13720.25</td></tr>
-<tr><td>gemma-2-9b-it</td><td>google/gemma-2-9b-it</td><td>10.17</td><td>6867.19</td></tr>
-<tr><td>gemma-ko-7b</td><td>beomi/gemma-ko-7b</td><td>27.61</td><td>17083.89</td></tr>
-<tr><td>KoAlpaca Polyglot 12.8B</td><td>beomi/KoAlpaca-Polyglot-12.8B</td><td>20.62</td><td>7706.31</td></tr>
+<tr><td>0</td><td>beomi/gemma-ko-7b</td><td>40.04</td><td>9.84</td><td>17784.33</td></tr>
+<tr><td>1</td><td>kfkas/Llama-2-ko-7b-Chat</td><td>39.38</td><td>9.65</td><td>1539.87</td></tr>
+<tr><td>2</td><td>mistralai/Mistral-7B-Instruct-v0.3</td><td>42.98</td><td>10.19</td><td>5125.7</td></tr>
+<tr><td>3</td><td>Qwen/Qwen2.5-7B-Instruct</td><td>37.14</td><td>10.15</td><td>4511.69</td></tr>
+<tr><td>4</td><td>beomi/KoAlpaca-Polyglot-12.8B</td><td>-</td><td>-</td><td>-</td></tr>
 </tbody>
 </table>
+
+<p>※ 위 데이터는 동일 환경(GPU 기준)에서 추론 속도와 지연 시간을 측정한 실제 실험 기반 결과입니다.</p>
 
 <h3>2-1. GPT 평가 기준</h3>
 <ul>
@@ -218,29 +217,9 @@
 </tbody>
 </table>
 
-<h3>GPU 비용 기준</h3>
-<table border="1">
-<thead><tr><th>VRAM 조건</th><th>GPU 종류</th><th>시간당 비용 (USD)</th></tr></thead>
-<tbody>
-<tr><td>&le; 16 GB</td><td>T4</td><td>$0.4</td></tr>
-<tr><td>&le; 24 GB</td><td>L4</td><td>$1.2</td></tr>
-<tr><td>&le; 40 GB</td><td>A100</td><td>$3.0</td></tr>
-<tr><td>> 40 GB</td><td>H100</td><td>별도</td></tr>
-</tbody>
-</table>
-
 <h2>4. 통합 평가 결과</h2>
-<table border="1">
-<thead><tr><th>모델명</th><th>응답 품질</th><th>속도</th><th>VRAM 효율</th><th>비용 효율</th><th>통합 스코어</th></tr></thead>
-<tbody>
-<tr><td>Qwen2.5-7B-Instruct</td><td>1.000</td><td>0.050</td><td>0.915</td><td>1.000</td><td>0.793</td></tr>
-<tr><td>Mistral-7B-Instruct-v0.3</td><td>0.853</td><td>0.011</td><td>1.000</td><td>1.000</td><td>0.743</td></tr>
-<tr><td>Meta-LLaMA-3-8B-Instruct</td><td>0.890</td><td>0.000</td><td>0.877</td><td>1.000</td><td>0.731</td></tr>
-<tr><td>Llama-2-ko-7b-Chat</td><td>0.282</td><td>0.976</td><td>0.267</td><td>1.000</td><td>0.561</td></tr>
-<tr><td>KoAlpaca-12.8B</td><td>0.000</td><td>0.223</td><td>0.745</td><td>1.000</td><td>0.394</td></tr>
-<tr><td>Gemma-ko-7B</td><td>0.288</td><td>1.000</td><td>0.000</td><td>0.000</td><td>0.351</td></tr>
-</tbody>
-</table>
+<p>생성 속도와 VRAM 효율이 모두 우수한 <strong>kfkas/Llama-2-ko-7b-Chat</strong>이 실제 측정 결과 기준으로도 높은 성능을 보임.<br>
+반면 <strong>gemma-ko-7b</strong>는 속도는 빠르지만 VRAM 소모량이 과도하여 경량 환경에는 부적합.</p>
 
 <h2>5. 최적화 기법 요약</h2>
 <ul>
@@ -266,9 +245,9 @@
 
 <h2>7. 결론</h2>
 <ul>
-  <li><strong>Mistral-7B-Instruct-v0.3</strong> 모델은 FlashAttention, KV-Cache, vLLM 호환성을 모두 갖추어 실시간 서비스에 최적화됨</li>
-  <li>GPT 품질 평가와 실측 성능을 고려해 선택된 최적 모델로, 운영 환경에서도 안정적</li>
-  <li>최적화 조합 적용 시, 응답 품질과 비용 모두에서 만족할 성능 확보 가능</li>
+  <li><strong>Mistral-7B-Instruct-v0.3</strong>은 안정성 + 최적화 호환성 측면에서 여전히 가장 높은 완성도를 보이며, </li>
+  <li><strong>kfkas/Llama-2-ko-7b-Chat</strong>은 실제 실험 속도, VRAM 모두 탁월하여 운영 비용 측면에서 강점</li>
+  <li>향후 GPT 평가 기반 응답 품질 정밀 분석과 함께 최종 도입 모델 확정 가능</li>
 </ul>
 
 ---
