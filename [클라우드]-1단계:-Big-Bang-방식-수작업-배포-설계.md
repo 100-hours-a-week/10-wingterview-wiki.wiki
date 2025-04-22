@@ -417,9 +417,9 @@ cp -r /home/ec2-user/backup/frontend_$VERSION/* /var/www/html/
 //헬스체크
 echo "[3] 서버 상태 확인..."
 sleep 5
-curl -f http://localhost:8080/health || echo "⚠️ 백엔드 헬스체크 실패"
+curl -f http://localhost:8080/health || echo "백엔드 헬스체크 실패"
 
-echo "[✅ ROLLBACK] 롤백 완료 (버전: $VERSION)"
+echo "[ROLLBACK] 롤백 완료 (버전: $VERSION)"
 </code></pre>
 
 <h3>7.4. 롤백 체크리스트</h3>
