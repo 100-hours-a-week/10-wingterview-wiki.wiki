@@ -262,13 +262,7 @@ Blue-Green 배포는 두 개의 동일한 환경(Blue: 테스트, Green: 운영)
   <li>배포 전에 이전 <code>.jar</code>, <code>build/</code>는 자동 백업됨 (<code>.bak</code> 네이밍)</li>
 </ul>
 
-<h3>7.2. 롤백 시나리오</h3>
-<pre><code># 문제 발생 시 롤백 스크립트
-ln -sfn /var/www/html-green /var/www/html
-systemctl restart nginx
-</code></pre>
-
-<h3>7.3. 롤백 스크립트</h3>
+<h3>7.2 롤백 스크립트</h3>
 <pre><code>
 #!/bin/bash
 
