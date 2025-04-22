@@ -292,7 +292,7 @@ fi
 //4. 로그 출력 확인
 echo "[4] 현재 서버 상태 확인 중..."
 sleep 5
-curl -f http://localhost:8080/health || echo "⚠️ 서버 상태 확인 실패"
+curl -f http://localhost:8080/health || echo "서버 상태 확인 실패"
 
 echo "[ROLLBACK] 롤백 완료"
 </code></pre>
