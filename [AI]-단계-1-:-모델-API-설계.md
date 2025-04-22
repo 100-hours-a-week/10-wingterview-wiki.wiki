@@ -124,9 +124,15 @@
 }
 ```
 
+--- 
+## 1-4. API 요청 구조도
+
+![Untitled diagram-2025-04-22-074512](https://github.com/user-attachments/assets/0d197c1f-b44f-4bae-a886-47fabb979405)
+
+
 ---
 
-## 1-4. 시스템 내 역할 및 연동 구조
+## 1-5. 면접 질문 생성기 모듈 및 구조
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/f046f41c-6a11-4dba-9f28-7d5abe1c8101" alt="module drawio" />
@@ -139,7 +145,6 @@
 | EmbeddingService(옵션)          | 질문을 벡터로 변환 (KULLM)               | 임베딩 모델 교체 시 영향 최소화                             |
 | VectorRetriever(옵션)           | Chroma DB에서 유사 질문 검색               | 검색 기반 다양성 강화. 향후 RAG 확장 시 대비        |
 | LLMInferenceAPI           | 완성된 프롬프트로 꼬리 질문 4개 생성            | LLM 종류 또는 서빙 방식 변경 시 모듈 재사용 가능      |
-| ModelOrchestrator (선택)  | 전체 모듈 실행 흐름 관리 및 에러 처리             | 통합 관리 및 에러 복구 전략 수립 용이                |
 <br>
 ---
 <br>
