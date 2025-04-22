@@ -38,9 +38,8 @@
   1. 러닝커브가 낮고 다른 라이브러리와 호환성이 뛰어나 빠른 MVP 개발이 이루어 질 것으로 예상합니다.
   2. Suspense & useTransition 등의 활용으로 면접질문/퀴즈 데이터 로딩 중 사용자 경험 개선
   3. 자동 배치 처리 및 오프스크린 렌더링으로 성능 최적화. 예) “다음 면접 질문” 사전 렌더링
-  4. useTransition과 useDeferredValue 등의 훅으로 중요 UI 업데이트 우선 처리 (Concurrent 렌더링)
-  5. React 19의 내장 SSR API 사용하여 필요 시 간단한 SSR을 부분적으로 구현해서 사용
-     (예.`renderToString` 으로 내가 푼 퀴즈 오답 SSR로 렌더링 )
+  4. `useTransition`과 `useDeferredValue` 등의 훅으로 중요 UI 업데이트 우선 처리 (Concurrent 렌더링)
+  5. (필요 시) React + Vite SSR 플러그인을 사용하여 간단한 SSR을 부분적으로 구현해서 사용 (예.`renderToString` 으로 내가 푼 퀴즈 오답 SSR로 렌더링) 
 
 <br/> 
 
