@@ -1,18 +1,18 @@
 # WingTerView 
 
-## 📌 프로젝트 개요
+## 프로젝트 개요
 - [비전](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/Vision)
 - [로드맵](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/Roadmap)
 - [프로덕트 백로그](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/Product%E2%80%90Backlog)
 - [릴리즈 플래닝](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/Release%E2%80%90Planning)
 
-## 🧭 팀 Wiki
+## Wiki
 - [🧠 AI Wiki](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/%F0%9F%A7%A0-AI-Wiki)
 - [🧑‍💻 BE Wiki](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/%F0%9F%A7%91%E2%80%8D%F0%9F%92%BB-BE-Wiki)
 - [👩‍💻 FE Wiki](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/%F0%9F%91%A9%E2%80%8D%F0%9F%92%BB-FE-Wiki)
 - [☁️ Cloud Wiki](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/%E2%98%81%EF%B8%8FCloud-Wiki)
 
-## 과정별 레포
+## Repository
 
 - [🧠 AI](https://github.com/100-hours-a-week/10-team-matching-quiz-ai)
 - [🧑‍💻 BE](https://github.com/100-hours-a-week/10-team-matching-quiz-be)
