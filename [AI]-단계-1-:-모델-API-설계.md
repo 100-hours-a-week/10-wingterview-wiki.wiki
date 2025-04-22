@@ -11,8 +11,8 @@
 ## 1-1. 엔드포인트
 | 기능                             | Method | Endpoint                               | 설명                                                 |
 |----------------------------------|--------|----------------------------------------|------------------------------------------------------|
-| 꼬리 질문 생성                    | POST   | `/interview/followup-questions`        | 서버는 user_id를 기준으로 received_question 테이블에서 가장 최근에 받은 질문 (recieved_at 기준 최신)을 자동 조회하고 클라이언트에서 전달된 keyword(선택 사항)를 함께 사용하여 꼬리 질문 4개를 생성         |
-| 꼬리 질문 새로고침                | POST   | ` /interview/followup-questions/refresh`| 서버는 user_id를 기준으로 received_question 테이블에서 가장 최근에 받은 질문 (recieved_at 기준 최신)을 자동 조회하고 클라이언트에서 전달된 keyword(선택 사항)를 사용하여 기존에 생성된 꼬리 질문을 재사용하지 않고, 새롭게 4개의 질문을 생성|
+| 꼬리 질문 생성                    | POST   | `/interview/followup-questions`        | interview_id에 해당하는 면접에서 선택한 질문(selected_question과 해당하는 키워드(keyword)를 기반으로 꼬리 질문 4개를 생성하여, 새로운 질문 세트로 question_options 테이블에 저장합니다      |
+| 꼬리 질문 새로고침                | POST   | ` /interview/followup-questions/refresh`| interview_id에 해당하는 면접에서 선택한 질문(selected_question과 해당하는 키워드(keyword)를 기반으로,면접 내에서 이전에 사용된 질문 세트와 중복되지 않는 새로운 꼬리 질문 4개를 생성하여 question_options 테이블에 저장합니다.|
 
 ## 1-2. 꼬리 질문 생성
 
@@ -23,16 +23,18 @@
 ### Body 예시
 ```json
 {
-  "user_id": 7,
-  "keyword": "멀티스레딩에 대해서 더 깊고 전문적인 질문을 해줘." 
+  "interview_id": 7,
+  "selected_question": "멀티스레딩이란 무엇인가요?", 
+  "keyword" : "동기화에 대해 더 자세히 질문해주세요."
 }
 ```
 
 ### Query Parameters
 | 필드명       | 타입   | 필수 여부 | 설명                     |
 |--------------|--------|-----------|--------------------------|
-| user_id      | String | ✅        | 면접관 고유 ID            |
-| keyword | String | ❌ |꼬리 질문 생성에 참고되는 키워드 |
+| interview_id      | Integer | ✅        | 면접 고유 ID            |
+| selected_question      | String | ✅        | 선택한 질문
+| keyword      | String | ✅        | 클라이언트가 입력한 keyword(빈 문자열 또는 null 허용)            |
 
 ### 응답 (Response)
 - ✅ 200 OK
@@ -48,11 +50,11 @@
 }
 ```
 
-- ❌ 404 Not Found
+- ❌ 400 Bad Request
 ```json
 {
   "message": "invalid_request",
-  "error": "Missing required field: user_id",
+  "error": "Missing required field: interview_id",
   "followup_questions": null
 }
 ```
@@ -77,16 +79,18 @@
 ### Body 예시
 ```json
 {
-  "user_id": 7,
-  "keyword": "멀티스레딩" 
+  "interview_id": 7,
+  "selected_question": "멀티스레딩이란 무엇인가요?", 
+  "keyword" : "동기화에 대해 더 자세히 질문해주세요."
 }
 ```
 
-### Request Body Parameters
-| 필드명         | 타입    | 필수 여부 | 설명                           |
-|----------------|---------|-----------|--------------------------------|
-| user_id        | Integer | ✅        | 면접관 고유 ID                |
-| keyword       | String    | ❌       | 꼬리 질문 생성에 참고되는 키워드 |
+### Query Parameters
+| 필드명       | 타입   | 필수 여부 | 설명                     |
+|--------------|--------|-----------|--------------------------|
+| interview_id      | Integer | ✅        | 면접 고유 ID            |
+| selected_question      | String | ✅        | 선택한 질문
+| keyword      | String | ✅        | 클라이언트가 입력한 keyword(빈 문자열 또는 null 허용)            |
 
 ### 응답 (Response)
 - ✅ 200 OK
@@ -94,10 +98,10 @@
 {
   "message": "followup_questions_refreshed",
   "followup_questions": [
-    "스레드 풀(Thread Pool)의 크기를 설계할 때 고려해야 할 요소는 무엇인가요?",
-    "병렬 처리와 동시성 처리를 구분하고, 각각 멀티스레딩과 어떤 관계가 있는지 설명해주세요.",
-    "락-프리(Lock-Free) 또는 워크-스틸링(Work-Stealing) 방식이 멀티스레딩 성능에 주는 영향은 무엇인가요?",
-    "운영체제에서 컨텍스트 스위칭(Context Switching)이 멀티스레딩 성능에 끼치는 영향을 실제 사례와 함께 설명해보세요."
+    "멀티스레딩에서 동기화를 과도하게 사용할 경우 어떤 부작용이 발생할 수 있나요?",
+    "Critical Section을 안전하게 다루기 위해 고려해야 할 요소는 무엇인가요?",
+    "멀티스레딩 환경에서의 세마포어(semaphore)와 뮤텍스(mutex)의 차이점은 무엇인가요?",
+    "동기화가 멀티코어 시스템에서의 캐시 일관성 유지에 어떤 영향을 주나요?"
   ]
 }
 ```
