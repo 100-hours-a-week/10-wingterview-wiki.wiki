@@ -340,30 +340,7 @@ systemctl restart nginx
   <li><code>.env</code> 파일은 Git에 포함되지 않으며, SCP 배포 제외 대상에 등록되어 있음</li>
 </ul>
 
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>파이프라인 구성 명세</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-            margin: 20px;
-        }
-        pre {
-            background-color: #f4f4f4;
-            padding: 10px;
-            border-radius: 5px;
-            white-space: pre-wrap;
-            word-wrap: break-word;
-        }
-        h1, h2 {
-            color: #333;
-        }
-    </style>
-</head>
+
 <body>
 
     <h1>9. 파이프라인 구성 명세</h1>
