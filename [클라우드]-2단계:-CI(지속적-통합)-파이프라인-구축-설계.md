@@ -1,8 +1,23 @@
 <h1>2단계: CI(지속적 통합) 파이프라인 구축 설계</h1>
-<h2>1. CI배포 파이프라인 아키텍처</h2>
+<nav>
+  <h2>목차</h2>
+  <ul>
+    <li><a href="#ci-architecture">1. CI배포 파이프라인 아키텍처</a></li>
+    <li><a href="#ci-tools">2. CI(지속적 통합)의 필요성 및 도구 선택</a></li>
+    <li><a href="#ci-benefits">3. CI 도입 시 기대 효과</a></li>
+    <li><a href="#ci-stages">4. CI 파이프라인 단계 설명</a></li>
+    <li><a href="#commit-convention">5. 커밋 메시지 양식 (Commit Convention)</a></li>
+    <li><a href="#test-tools">6. 레포지토리별 테스트 도구 명세</a></li>
+    <li><a href="#jenkinsfile">7. Jenkinsfile 작성</a></li>
+    <li><a href="#ci-limitations">8. CI 도입의 한계 및 리스크</a></li>
+    <li><a href="#ci-future">9. 향후 개선 방향</a></li>
+  </ul>
+</nav>
+
+<h2 id="ci-architecture">1. CI배포 파이프라인 아키텍처</h2>
 <img width="865" alt="Image" src="https://github.com/user-attachments/assets/bceea2b7-16f3-4342-9e30-6d4beb8fdfdf" />
 
-<h2>2. CI(지속적 통합)의 필요성 및 도구 선택</h2>
+<h2 id="ci-tools">2. CI(지속적 통합)의 필요성 및 도구 선택</h2>
 
 <p>CI는 개발자가 코드를 자주 메인 브랜치에 병합할 수 있도록 지원하는 개발 방식이다.</p>
 <p>이를 위해 CI 도구는 코드가 커밋되거나 푸시될 때 자동으로 빌드, 테스트, 정적 분석 등을 수행해 문제를 빠르게 감지하고 코드 품질을 유지하게 도와준다.</p>
@@ -47,7 +62,7 @@
   </tr>
 </table>
 
-<h2>3. CI 도입 시 기대 효과</h2>
+<h2 id="ci-benefits">3. CI 도입 시 기대 효과</h2>
 <table border="1">
   <tr>
     <th>항목</th>
@@ -75,7 +90,7 @@
   </tr>
 </table>
 
-<h2>4. CI 파이프라인 단계 설명</h2>
+<h2 id="ci-stages">4. CI 파이프라인 단계 설명</h2>
 
 <h3>4.1 브랜치 전략</h3>
 <table border="1">
@@ -229,7 +244,7 @@
   </tr>
 </table>
 
-<h2>5. 커밋 메시지 양식 (Commit Convention)</h2>
+<h2 id="commit-convention">5. 커밋 메시지 양식 (Commit Convention)</h2>
 
 <p>우리 팀은 일관된 커밋 메시지를 통해 협업 시 변경 사항을 명확하게 공유하고,</p>
 <p>CI 파이프라인 자동화 및 향후 릴리즈 노트 생성에도 활용하기 위해 <strong>다음과 같은 형식을 적용</strong>한다.</p>
@@ -284,7 +299,7 @@
 
 <hr>
 
-<h2>6. 레포지토리별 테스트 도구 명세</h2>
+<h2 id="test-tools">6. 레포지토리별 테스트 도구 명세</h2>
 
 <p>CI 파이프라인에서 자동화 테스트를 수행하기 위해, 각 레포지토리에 맞는 테스트 프레임워크 및 커버리지 도구를 다음과 같이 설정한다.</p>
 
@@ -330,7 +345,7 @@
   <li>테스트 실패 또는 커버리지 기준 미달 시 병합 불가 원칙 적용 예정.</li>
 </ul>
 
-<h2>7. Jenkinsfile 작성</h2>
+<h2 id="jenkinsfile">7. Jenkinsfile 작성</h2>
 
 <h3>7.1 백엔드 Jenkinsfile (Java + Gradle + Spring Boot)</h3>
 
@@ -539,7 +554,7 @@
 }
 </code></pre>
 
-<h2>8. CI 도입의 한계 및 리스크</h2>
+<h2 id="ci-limitations">8. CI 도입의 한계 및 리스크</h2>
 
 
 <table border="1">
@@ -573,7 +588,7 @@
   </tr>
 </table>
 
-<h2>9. 향후 개선 방향</h2>
+<h2 id="ci-future">9. 향후 개선 방향</h2>
 
 <table border="1">
   <tr>
