@@ -29,7 +29,7 @@
 </ul>
 
 <p>이를 통해 반복 작업 제거, 안정성 강화, 운영 통제 유지라는 세 가지 요구를 동시에 충족시킨다.</p>
-<img width="901" alt="Image" src="https://github.com/user-attachments/assets/e56c71dd-234f-4196-ab43-4c43fb346ca1" />
+<img width="930" alt="Image" src="https://github.com/user-attachments/assets/95cc302f-2899-4491-b5a9-c9fbd6a180f4" />
 <p><strong>구성:</strong> GitHub + Jenkins (EC2) + 서비스 EC2(Blue/Green), GCP AI 서버</p>
 
 <hr data-start="653" data-end="656" class="">
