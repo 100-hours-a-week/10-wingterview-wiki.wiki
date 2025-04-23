@@ -23,8 +23,8 @@
 |------------------------|----------------------------------------------------------------------|----------------------------------------------------------------------|
 | **EmbeddingService**      | 입력 질문을 벡터 임베딩 모델로 변환 (KULLM 임베딩 등)                                  | 벡터 임베딩 모델 교체/추가 시 다른 모듈에 영향 없이 변경 가능                         |
 | **VectorSearchService**   | 벡터DB 등에서 유사 질문 검색                                          | 검색 파라미터 튜닝, 벡터 DB 교체 및 구조 변경 시 모듈 단위 대응 가능                  |
-| **PromptBuilder**         | 이전 질문 목록(`passed_question`)# AI 면접관일 경우 이전 질문은 생략 + 선택 질문 (`contents`) + 입력 키워드 (`keyword`) + 유사 질문을 조합하여 호출용 프롬프트 | 다양한 프롬프트 포맷 적용 가능, 키워드 유무/새로고침 여부 등 정책 대응 유연성 확보       |
-| **LLMInferenceService**   | 전달 받은 프롬포트를 처리하여 꼬리 질문 1개 혹은 4개을 LLM 모델에서 생성                             | LLM 종류 변경(예: Gemma → LLaMA), 서빙 방식(vLLM, LLMStudio, HuggingFace Text Generation Inference 등) 교체시 유연대응 가능 |
+| **PromptBuilder**         | 이전 질문 목록(`passed_question`)# AI 면접관일 경우 이전 질문은 생략 + 선택 질문 (`contents`) + 입력 키워드 (`keyword`) + 유사 질문을 조합하여 호출용 프롬프트 | 다양한 프롬프트 포맷 적용 가능, 키워드 유무/새로고침 여부 등 유연성 확보       |
+| **LLMInferenceService**   | 전달 받은 프롬포트를 처리하여 꼬리 질문 1개 혹은 4개을 LLM 모델에서 생성                             | LLM 종류 변경(예: Gemma → LLaMA), 서빙 방식(vLLM, LLMStudio, HuggingFace Text Generation Inference 등) 교체시 유연하게 대응 가능 |
 
 | 단계 | 처리 내웅 |
 | :--- | :--- |
@@ -60,7 +60,7 @@ def build_prompt(contents: str, keyword: str, similar_questions: List[str]) -> s
 일반 면접 대상자 
 
 ```python
-def build_prompt(contents: str, keyword: str, similar_questions: List[str]) -> str:
+def build_prompt(contents: str, keyword: str, similar_questions: List[str],passed_question:List[str]) -> str:
     joined_similars = "\n".join(f"- {q}" for q in similar_questions)
     return f"""당신은 면접관입니다. 아래 정보를 바탕으로 문맥에 맞는 꼬리질문 4개를 생성해 주세요.
 
