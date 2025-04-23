@@ -1,20 +1,17 @@
-# 프로젝트 이름 : WingTerView
+# WingTerView (윙터뷰)
 
-**📅 프로젝트 기간**: 2025.03.31 ~ 2025.08.01 <br>
-**🔗 [서비스 바로가기](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/)**
-
-<br>
-
-## 📌 목차
-
-> - [프로젝트 소개](#프로젝트-소개)
-> - [주요 기능](#주요-기능)
-> - [팀원 소개](#팀원-소개)
-> - [기술 스택](#기술-스택)
-> - [개발 일정](#개발-일정)
-> - [아키텍처 구조](#아키텍처-구조)
-> - [API 명세서](#api-명세서)
-> - [하위 위키 보기](#하위-위키-보기)
+<!-- TABLE OF CONTENTS -->
+<details align="right">
+  <summary>Table of Contents</summary>
+    <div><a href="#프로젝트-소개">프로젝트 소개</a></div>
+    <div><a href="#주요-기능">주요 기능</a></div>
+    <div><a href="#팀원-소개">팀원 소개</a></div>
+    <div><a href="#기술-스택">기술 스택</a></div>
+    <div><a href="#개발-일정">개발 일정</a></div>
+    <div><a href="#아키텍처-구조">아키텍처 구조</a></div>
+    <div><a href="#api-명세서">API 명세서</a></div>
+    <div><a href="#하위-위키-보기">하위 위키 보기</a></div>
+</details>
 
 <br>
 
@@ -23,6 +20,12 @@
 ### 프로젝트 이름
 
 윙터뷰 (Wingterview), 면접에 날개를 달자! 🪽
+
+- **🔗 [서비스 바로가기](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/)**
+
+### 프로젝트 기간
+
+2025.03.31 ~ 2025.08.01
 
 ### 프로젝트 설명
 
