@@ -25,16 +25,37 @@ def build_prompt(contents: str, keyword: str, similar_questions: List[str]) -> s
     return f"""당신은 면접관입니다. 아래 정보를 바탕으로 문맥에 맞는 꼬리질문 4개를 생성해 주세요.
 
 [메인 질문]
-{contents}  # received_question 테이블에서 가장 최신 질문을 가져온다 (recieved_at 기준)
+{contents}  # 선택 질문, 사용자가 입력한 키워드, 이전 질문 목록
 
 [사용자 키워드]
-{keyword}  # 사용자가 입력한 키워드 (캐시된 값)
+{keyword}  # 사용자가 입력한 키워(nullable)
+
+[이전 질문 목록]
+{passed_question}  # 사용자가 입력한 키워드(nullable)
 
 [유사 질문 목록]
 {joined_similars}  # Chroma 벡터 DB에서 검색된 유사 질문들
 
 [요청 사항]
 위 정보를 참고하여 실제 면접 상황에서 활용할 수 있는 꼬리 질문 4개를 생성하고, JSON 배열 형식으로 출력해주세요.
+"""
+
+```python
+def build_prompt(contents: str, keyword: str, similar_questions: List[str]) -> str:
+    joined_similars = "\n".join(f"- {q}" for q in similar_questions)
+    return f"""당신은 AI 면접관입니다. 아래 정보를 바탕으로 문맥에 맞는 대표적인 꼬리 질문 1개를 생성해 주세요.
+
+[메인 질문]
+{contents}  # 사용작가 선택한 질문 
+
+[사용자 키워드]
+{keyword}  # 사용자가 입력한 키워드(nullable)
+
+[유사 질문 목록]
+{joined_similars}  # Chroma 벡터 DB에서 검색된 유사 질문들
+
+[요청 사항]
+위 정보를 참고하여 실제 면접 상황에서 활용할 수 있는 대표적인 꼬리 질문 1개를 생성하고, JSON 배열 형식으로 출력해주세요.
 """
 
 """ 
