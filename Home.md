@@ -1,4 +1,11 @@
-# WingTerView (윙터뷰)
+<div align="center">
+  <img src="https://github.com/user-attachments/assets/fcbe381a-189e-4d70-ac82-722e12acfd9c" alt="Logo" width="130" >
+  <h1>WingTerView</h1>
+  <p>
+    <a href="#">서비스 바로가기</a>
+  </p>
+</div>
+
 
 <!-- TABLE OF CONTENTS -->
 <details align="right">
@@ -19,8 +26,6 @@
 ### 프로젝트 이름
 
 윙터뷰 (Wingterview), 면접에 날개를 달자! 🪽
-
-- **🔗 [서비스 바로가기](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/)**
 
 ### 프로젝트 기간
 
