@@ -175,24 +175,169 @@ deploy:
 
 <h2>6. 배포 구성 Template</h2>
 
-<h3>6.1 Jenkinsfile</h3>
-<pre><code>[... Jenkinsfile 내용 생략 ...]</code></pre>
+<h3>6.1. docker-compose.prod.yml</h3>
+<pre><code>version: '3.8'
 
-<h3>6.2 docker-compose.prod.yml</h3>
-<pre><code>[... docker-compose.prod.yml 내용 생략 ...]</code></pre>
+services:
+  web:
+    image: myrepo/frontend:latest
+    container_name: frontend-blue # green 시 frontend-green
+    ports:
+      - "80:80"
+    networks:
+      - app-network
+    depends_on:
+      - was
 
-<h3>6.3 deploy.sh</h3>
-<pre><code>[... deploy.sh 내용 생략 ...]</code></pre>
+  was:
+    image: myrepo/backend:latest
+    container_name: backend-blue # green 시 backend-green
+    environment:
+      - DB_HOST=db
+    ports:
+      - "8080:8080"
+    networks:
+      - app-network
+    depends_on:
+      - db
 
-<h3>6.4 Jenkinsfile (Blue/Green)</h3>
-<pre><code>[... Blue/Green Jenkinsfile 생략 ...]</code></pre>
+  db:
+    image: mysql:8
+    container_name: mysql-blue # green 시 mysql-green
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: example
+    volumes:
+      - db-data-blue:/var/lib/mysql # green 시 db-data-green
+    ports:
+      - "3306:3306"
+    networks:
+      - app-network
 
-<h3>6.5 rollback.sh</h3>
-<pre><code>[... rollback.sh 내용 생략 ...]</code></pre>
+volumes:
+  db-data-blue:
 
-<h3>6.6 주요 구성 요약</h3>
+networks:
+  app-network:
+    driver: bridge</code></pre>
+
+<h3>6.2. deploy.sh</h3>
+<pre><code>#!/bin/bash
+
+# === 설정 ===
+BLUE_DIR="/home/ubuntu/deploy-blue"
+GREEN_DIR="/home/ubuntu/deploy-green"
+NGINX_PATH="/etc/nginx/sites-enabled/default"
+CURRENT_LINK="/var/www/html" # Nginx root
+
+# === Blue or Green 선택 ===
+if [ "$(readlink $CURRENT_LINK)" == "$BLUE_DIR" ]; then
+    TARGET_DIR=$GREEN_DIR
+    TARGET="green"
+    CURRENT="blue"
+else
+    TARGET_DIR=$BLUE_DIR
+    TARGET="blue"
+    CURRENT="green"
+fi
+
+echo "[INFO] 배포 대상: $TARGET (${TARGET_DIR})"
+
+# === 컨테이너 실행 ===
+cd $TARGET_DIR
+docker-compose -f docker-compose.prod.yml pull
+docker-compose -f docker-compose.prod.yml down
+docker-compose -f docker-compose.prod.yml up -d
+
+sleep 5
+
+# === Health Check ===
+echo "[INFO] 헬스체크 중..."
+if curl -f http://localhost:8080/health; then
+    echo "[SUCCESS] 헬스체크 통과. Blue/Green 전환 진행"
+
+    # === 심볼릭 링크 변경 (프론트엔드 경로 전환) ===
+    ln -sfn $TARGET_DIR /var/www/html
+    nginx -s reload
+    echo "[DONE] 트래픽 전환 완료 → $TARGET 환경 사용 중"
+
+    # === 이전 환경 종료 ===
+    docker-compose -f $([ $CURRENT == "blue" ] && echo "$BLUE_DIR/docker-compose.prod.yml" || echo "$GREEN_DIR/docker-compose.prod.yml") down
+else
+    echo "[ERROR] 헬스체크 실패. 롤백 진행 필요"
+    exit 1
+fi</code></pre>
+
+<h3>6.3. Jenkinsfile (Blue/Green)</h3>
+<pre><code>#!/bin/bash
+
+# === 설정 ===
+BLUE_DIR="/home/ubuntu/deploy-blue"
+GREEN_DIR="/home/ubuntu/deploy-green"
+NGINX_PATH="/etc/nginx/sites-enabled/default"
+CURRENT_LINK="/var/www/html" # Nginx root
+
+# === Blue or Green 선택 ===
+if [ "$(readlink $CURRENT_LINK)" == "$BLUE_DIR" ]; then
+    TARGET_DIR=$GREEN_DIR
+    TARGET="green"
+    CURRENT="blue"
+else
+    TARGET_DIR=$BLUE_DIR
+    TARGET="blue"
+    CURRENT="green"
+fi
+
+echo "[INFO] 배포 대상: $TARGET (${TARGET_DIR})"
+
+# === 컨테이너 실행 ===
+cd $TARGET_DIR
+docker-compose -f docker-compose.prod.yml pull
+docker-compose -f docker-compose.prod.yml down
+docker-compose -f docker-compose.prod.yml up -d
+
+sleep 5
+
+# === Health Check ===
+echo "[INFO] 헬스체크 중..."
+if curl -f http://localhost:8080/health; then
+    echo "[SUCCESS] 헬스체크 통과. Blue/Green 전환 진행"
+
+    # === 심볼릭 링크 변경 (프론트엔드 경로 전환) ===
+    ln -sfn $TARGET_DIR /var/www/html
+    nginx -s reload
+    echo "[DONE] 트래픽 전환 완료 → $TARGET 환경 사용 중"
+
+    # === 이전 환경 종료 ===
+    docker-compose -f $([ $CURRENT == "blue" ] && echo "$BLUE_DIR/docker-compose.prod.yml" || echo "$GREEN_DIR/docker-compose.prod.yml") down
+else
+    echo "[ERROR] 헬스체크 실패. 롤백 진행 필요"
+    exit 1
+fi</code></pre>
+
+<h3>6.4. rollback.sh</h3>
+<pre><code>#!/bin/bash
+
+BLUE_DIR="/home/ubuntu/deploy-blue"
+GREEN_DIR="/home/ubuntu/deploy-green"
+CURRENT_LINK="/var/www/html"
+
+if [ "$(readlink $CURRENT_LINK)" == "$BLUE_DIR" ]; then
+    echo "[INFO] 현재 Blue 운영 중. Green 으로 롤백"
+    ln -sfn $GREEN_DIR /var/www/html
+else
+    echo "[INFO] 현재 Green 운영 중. Blue 으로 롤백"
+    ln -sfn $BLUE_DIR /var/www/html
+fi
+
+nginx -s reload
+
+echo "[ROLLBACK] 트래픽 전환 완료"</code></pre>
+
+<h3>6.5. 주요 구성 요약</h3>
 <table>
   <tr><th>구성 요소</th><th>설명</th></tr>
+  <tr><td>Jenkinsfile</td><td>젠킨스 설정 파일</td></tr>
   <tr><td>docker-compose.prod.yml</td><td>3-Tier 컨테이너 환경 정의</td></tr>
   <tr><td>deploy.sh</td><td>Blue/Green 전환 및 배포 자동화</td></tr>
   <tr><td>rollback.sh</td><td>롤백 자동 스크립트</td></tr>
