@@ -85,7 +85,7 @@ def build_prompt(contents: str, keyword: str, similar_questions: List[str]) -> s
 
 # 2. 퀴즈 생성
 
-![image](https://github.com/user-attachments/assets/0bb37cac-9330-448e-b64b-628d5040ea0d)
+![image](https://github.com/user-attachments/assets/71f508f9-114f-4835-923f-1c5713c5b21b)
 
 ## 모델 학습(퀴즈 생성)
 
