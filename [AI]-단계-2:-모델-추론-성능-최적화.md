@@ -175,82 +175,76 @@
 이러한 전략을 바탕으로 저희는 정확도, 응답 품질, 문맥성, 시스템 확장성을 모두 고려한 고품질 AI 면접 질문 생성 시스템을 구축할 계획입니다.
 
 ---
-# 2. 면접 복습용 퀴즈 생성
+# 2. 면접 복습 퀴즈 생성 모델 선정 및 실험 결과
 
-<h2>AI 모델 추론 성능 최적화 보고서</h2>
+## 2-1. 모델 선정 및 실험 설계 개요
 
-<p>본 문서는 면접 내용 기반 퀴즈 생성을 위한 AI 모델 추론 성능 최적화 방안을 설명합니다. 병목 요소 분석, 성능 비교, 모델 선정 및 최적화 기법을 포함합니다.</p>
+저희는 복습 퀴즈 생성을 위한 BaseModel 선정을 위해, Colab에서 제공하는 T4, L4 환경을 기반으로 다양한 한국어 특화 모델에 대한 성능 평가를 진행하였습니다.
 
-<h2>1. 개요</h2>
-<p>AI 기반 커리어 탐색 서비스의 핵심 기능인 CS 면접 답변 생성에서 추론 속도와 품질은 필수적입니다. 본 문서는 이에 맞는 모델을 비교·분석하고, 서비스 최적화를 위한 기법을 제시합니다.</p>
+### 평가 환경
 
-<h2>2. 모델 성능 비교 (실험 기반)</h2>
-<table border="1">
-<thead><tr><th>Index</th><th>모델</th><th>생성속도 (tokens/sec)</th><th>Latency (sec)</th><th>VRAM 사용량 (MB)</th></tr></thead>
-<tbody>
-<tr><td>0</td><td>beomi/gemma-ko-7b</td><td>40.04</td><td>9.84</td><td>17784.33</td></tr>
-<tr><td>1</td><td>kfkas/Llama-2-ko-7b-Chat</td><td>39.38</td><td>9.65</td><td>1539.87</td></tr>
-<tr><td>2</td><td>mistralai/Mistral-7B-Instruct-v0.3</td><td>42.98</td><td>10.19</td><td>5125.7</td></tr>
-<tr><td>3</td><td>Qwen/Qwen2.5-7B-Instruct</td><td>37.14</td><td>10.15</td><td>4511.69</td></tr>
-<tr><td>4</td><td>beomi/KoAlpaca-Polyglot-12.8B</td><td>-</td><td>-</td><td>-</td></tr>
-</tbody>
-</table>
+- **GPU**: T4, L4 (Colab 환경)
+- **서버 구조**: FastAPI + Transformers 기반 단일 요청 추론
+- **요청 방식**: 동일한 퀴즈 프롬프트로 추론 시간 측정
 
-<p>※ 위 데이터는 동일 환경(GPU 기준)에서 추론 속도와 지연 시간을 측정한 실제 실험 기반 결과입니다.</p>
+### 테스트 프롬프트 예시
 
-<h3>2-1. GPT 평가 기준</h3>
-<ul>
-  <li><strong>정확성 및 논리성</strong>: 사실 기반 + 논리적 흐름</li>
-  <li><strong>문맥 및 질문 적합성</strong>: 질문 의도와의 정합성</li>
-  <li><strong>표현력 및 언어 자연스러움</strong>: 매끄러운 문장, 용어 선택</li>
-  <li><strong>실무 적합성 및 구체성</strong>: 실질적 통찰력 제공 여부</li>
-</ul>
+```
+면접 질문: 객체지향에서 상속의 개념은 무엇인가요?
+꼬리질문: 상속은 어떤 상황에서 사용하는 것이 적절한가요?
 
-<h2>3. 모델 선정 기준</h2>
-<table border="1">
-<thead><tr><th>항목</th><th>설명</th><th>가중치</th></tr></thead>
-<tbody>
-<tr><td>응답 품질</td><td>GPT 평가 기준</td><td>40%</td></tr>
-<tr><td>추론 속도</td><td>tokens/sec</td><td>20%</td></tr>
-<tr><td>VRAM 효율</td><td>적을수록 우수</td><td>20%</td></tr>
-<tr><td>비용 효율</td><td>GPU 단가 기준</td><td>20%</td></tr>
-</tbody>
-</table>
+위 내용을 바탕으로 아래 형식의 퀴즈를 생성해주세요:
 
-<h2>4. 통합 평가 결과</h2>
-<p>생성 속도와 VRAM 효율이 모두 우수한 <strong>kfkas/Llama-2-ko-7b-Chat</strong>이 실제 측정 결과 기준으로도 높은 성능을 보임.<br>
-반면 <strong>gemma-ko-7b</strong>는 속도는 빠르지만 VRAM 소모량이 과도하여 경량 환경에는 부적합.</p>
+문제: <퀴즈 문제>
+보기:
+A. <보기1>
+B. <보기2>
+C. <보기3>
+D. <보기4>
+정답: <정답 (A~D 중 하나)>
+해설: <1문장 해설>
+```
 
-<h2>5. 최적화 기법 요약</h2>
-<ul>
-  <li><strong>양자화 (8bit)</strong>: VRAM 절감 + 속도 향상</li>
-  <li><strong>LoRA 튜닝</strong>: 도메인 특화 훈련 지원</li>
-  <li><strong>지식 증류</strong>: Gemini 기반 응답 이식</li>
-  <li><strong>KV-Cache</strong>: 반복 입력 속도 향상</li>
-  <li><strong>FlashAttention</strong>: 긴 입력 최적화</li>
-  <li><strong>Async + Streaming</strong>: 비동기 응답 + 사용자 체감 개선</li>
-  <li><strong>Auto-scaling</strong>: 부하 대응</li>
-</ul>
+## 2-2. 모델 성능 비교 결과
 
-<h2>6. 기대 성능 지표</h2>
-<table border="1">
-<thead><tr><th>항목</th><th>최적화 전</th><th>최적화 후</th><th>개선율</th></tr></thead>
-<tbody>
-<tr><td>평균 추론 시간</td><td>3.5s</td><td>1.8s</td><td>50% ↓</td></tr>
-<tr><td>처리량</td><td>0.29 req/s</td><td>0.56 req/s</td><td>90% ↑</td></tr>
-<tr><td>GPU 사용량</td><td>80%</td><td>40%</td><td>50% ↓</td></tr>
-<tr><td>VRAM</td><td>14GB</td><td>8.5GB</td><td>40% ↓</td></tr>
-</tbody>
-</table>
+| 모델명 | 생성 속도 (tokens/sec) | 응답 시간 (sec) | VRAM 사용량 (MB) |
+|--------|--------------------------|------------------|-------------------|
+| `beomi/gemma-ko-7b` | 40.04 | 9.84 | 17784.33 |
+| `kfkas/Llama-2-ko-7b-Chat` | 39.38 | 9.65 | 1539.87 |
+| `mistralai/Mistral-7B-Instruct-v0.3` | **42.98** | 10.19 | 5125.70 |
+| `Qwen/Qwen2.5-7B-Instruct` | 37.14 | 10.15 | **4511.69** |
+| `beomi/KoAlpaca-Polyglot-12.8B` | 실패 | 실패 | 실패 |
 
-<h2>7. 결론</h2>
-<ul>
-  <li><strong>Mistral-7B-Instruct-v0.3</strong>은 안정성 + 최적화 호환성 측면에서 여전히 가장 높은 완성도를 보이며, </li>
-  <li><strong>kfkas/Llama-2-ko-7b-Chat</strong>은 실제 실험 속도, VRAM 모두 탁월하여 운영 비용 측면에서 강점</li>
-  <li>향후 GPT 평가 기반 응답 품질 정밀 분석과 함께 최종 도입 모델 확정 가능</li>
-</ul>
+> `KoAlpaca-Polyglot` 모델은 로딩 또는 생성 오류로 측정 불가
+
+## 2-3. 모델 선정 결과 및 사유
+
+### 최종 선정: `mistralai/Mistral-7B-Instruct-v0.3`
+
+| 항목 | 내용 |
+|------|------|
+| **응답 속도** | 42.98 tokens/sec (5개 모델 중 최고) |
+| **VRAM 사용량** | 약 5.1GB로 L4 환경에서도 효율적 |
+| **언어 품질** | 한국어로 자연스럽고 정확한 퀴즈 생성 |
+| **서빙 호환성** | Hugging Face 표준 구조 → vLLM 및 GPTQ, LoRA 최적화 용이 |
+| **실서비스 적합성** | 속도-품질-비용의 균형이 뛰어나 실시간 퀴즈 생성에 적합 |
+
+## 2-4. 기타 모델 평가 요약
+
+- **`gemma-ko-7b`**: 속도는 우수하나 VRAM 사용량 과다로 서버 비용 ↑
+- **`Llama-2-ko-7b-Chat`**: 메모리 사용 효율적이나 생성 품질은 다소 떨어짐
+- **`Qwen2.5-7B-Instruct`**: 속도/VRAM 균형은 좋으나 tokenizer 충돌 가능성 존재
+- **`KoAlpaca` 계열**: 실험 중 에러 발생으로 탈락
+
+## 2-5. 향후 계획
+
+- **모델 기반 운영**: Mistral-7B-Instruct 기반 퀴즈 생성 기능 적용
+- **성능 최적화**: vLLM, LoRA, Quantization 적용 예정
+- **정성 평가**: GPT 기반 정답성 및 다양성 품질 평가 병행
+- **RAG 연동 계획**: 사용자 면접 이력 기반 context-aware 퀴즈 생성 적용 예정
 
 ---
+
 # 3. STT 기반 면접 피드백 요약
 
 ## 3-1. 모델 실험 설계 개요
