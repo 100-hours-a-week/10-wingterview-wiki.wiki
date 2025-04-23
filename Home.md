@@ -6,7 +6,6 @@
   </p>
 </div>
 
-
 <!-- TABLE OF CONTENTS -->
 <details align="right">
   <summary>Table of Contents</summary>
@@ -19,7 +18,6 @@
     <div><a href="#api-명세서">API 명세서</a></div>
     <div><a href="#하위-위키-보기">하위 위키 보기</a></div>
 </details>
-
 
 # 📖 프로젝트 소개
 
@@ -58,13 +56,23 @@
 ## 👥 팀원 소개
 
 <table>
+<thead>
+  <tr>
+    <th align="center">AI (팀장)</th>
+    <th align="center">AI</th>
+    <th align="center">AI</th>
+    <th align="center">FRONTEND</th>
+    <th align="center">BACKEND</th>
+    <th align="center">CLOUD</th>
+    <th align="center">CLOUD</th>
+  </tr>
+</thead>
   <tr>
     <td align="center">
       <a href="https://github.com/sde00">
         <img src="https://avatars.githubusercontent.com/sde00" width="100px;" heightalt="" /><br />
         <sub>
           <b>eunice(송동은)</b><br />
-          <b>인공지능 (팀장)</b>
         </sub>
       </a>
     </td>
@@ -73,7 +81,6 @@
         <img src="https://avatars.githubusercontent.com/tykong08" width="100px;" alt="" /><br />
         <sub>
           <b>tommy(공태영)</b><br />
-          <b>인공지능</b>
         </sub>
       </a>
     </td>
@@ -82,7 +89,6 @@
         <img src="https://avatars.githubusercontent.com/chan-980730" width="100px;" alt="" /><br />
         <sub>
           <b>david(이성찬)</b><br />
-          <b>인공지능</b>
         </sub>
       </a>
     </td>
@@ -91,7 +97,6 @@
         <img src="https://avatars.githubusercontent.com/devjoylee" width="100px;" alt="" /><br />
         <sub>
           <b>joy(이주영)</b><br />
-          <b>프론트엔드</b>
         </sub>
       </a>
     </td>
@@ -100,7 +105,6 @@
         <img src="https://avatars.githubusercontent.com/imleokkkk" width="100px;" alt="" /><br />
         <sub>
           <b>leo(김광현)</b><br />
-          <b>백엔드</b>
         </sub>
       </a>
     </td>
@@ -109,7 +113,6 @@
         <img src="https://avatars.githubusercontent.com/year99" width="100px;" alt="" /><br />
         <sub>
           <b>ken(김성년)</b><br />
-          <b>클라우드</b>
         </sub>
       </a>
     </td>
@@ -118,7 +121,6 @@
         <img src="https://avatars.githubusercontent.com/kim-jihoo" width="100px;" alt="" /><br />
         <sub>
           <b>jihoo(김지후)</b><br />
-          <b>클라우드</b>
         </sub>
       </a>
     </td>
