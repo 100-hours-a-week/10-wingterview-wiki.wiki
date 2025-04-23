@@ -224,13 +224,13 @@ networks:
 <h3>6.2. deploy.sh</h3>
 <pre><code>#!/bin/bash
 
-# === 설정 ===
+// === 설정 ===
 BLUE_DIR="/home/ubuntu/deploy-blue"
 GREEN_DIR="/home/ubuntu/deploy-green"
 NGINX_PATH="/etc/nginx/sites-enabled/default"
 CURRENT_LINK="/var/www/html" # Nginx root
 
-# === Blue or Green 선택 ===
+// === Blue or Green 선택 ===
 if [ "$(readlink $CURRENT_LINK)" == "$BLUE_DIR" ]; then
     TARGET_DIR=$GREEN_DIR
     TARGET="green"
@@ -243,7 +243,7 @@ fi
 
 echo "[INFO] 배포 대상: $TARGET (${TARGET_DIR})"
 
-# === 컨테이너 실행 ===
+// === 컨테이너 실행 ===
 cd $TARGET_DIR
 docker-compose -f docker-compose.prod.yml pull
 docker-compose -f docker-compose.prod.yml down
@@ -251,17 +251,17 @@ docker-compose -f docker-compose.prod.yml up -d
 
 sleep 5
 
-# === Health Check ===
+// === Health Check ===
 echo "[INFO] 헬스체크 중..."
 if curl -f http://localhost:8080/health; then
     echo "[SUCCESS] 헬스체크 통과. Blue/Green 전환 진행"
 
-    # === 심볼릭 링크 변경 (프론트엔드 경로 전환) ===
+    // === 심볼릭 링크 변경 (프론트엔드 경로 전환) ===
     ln -sfn $TARGET_DIR /var/www/html
     nginx -s reload
     echo "[DONE] 트래픽 전환 완료 → $TARGET 환경 사용 중"
 
-    # === 이전 환경 종료 ===
+    // === 이전 환경 종료 ===
     docker-compose -f $([ $CURRENT == "blue" ] && echo "$BLUE_DIR/docker-compose.prod.yml" || echo "$GREEN_DIR/docker-compose.prod.yml") down
 else
     echo "[ERROR] 헬스체크 실패. 롤백 진행 필요"
@@ -271,13 +271,13 @@ fi</code></pre>
 <h3>6.3. Jenkinsfile (Blue/Green)</h3>
 <pre><code>#!/bin/bash
 
-# === 설정 ===
+// === 설정 ===
 BLUE_DIR="/home/ubuntu/deploy-blue"
 GREEN_DIR="/home/ubuntu/deploy-green"
 NGINX_PATH="/etc/nginx/sites-enabled/default"
 CURRENT_LINK="/var/www/html" # Nginx root
 
-# === Blue or Green 선택 ===
+// === Blue or Green 선택 ===
 if [ "$(readlink $CURRENT_LINK)" == "$BLUE_DIR" ]; then
     TARGET_DIR=$GREEN_DIR
     TARGET="green"
@@ -290,7 +290,7 @@ fi
 
 echo "[INFO] 배포 대상: $TARGET (${TARGET_DIR})"
 
-# === 컨테이너 실행 ===
+// === 컨테이너 실행 ===
 cd $TARGET_DIR
 docker-compose -f docker-compose.prod.yml pull
 docker-compose -f docker-compose.prod.yml down
@@ -298,17 +298,17 @@ docker-compose -f docker-compose.prod.yml up -d
 
 sleep 5
 
-# === Health Check ===
+// === Health Check ===
 echo "[INFO] 헬스체크 중..."
 if curl -f http://localhost:8080/health; then
     echo "[SUCCESS] 헬스체크 통과. Blue/Green 전환 진행"
 
-    # === 심볼릭 링크 변경 (프론트엔드 경로 전환) ===
+    // === 심볼릭 링크 변경 (프론트엔드 경로 전환) ===
     ln -sfn $TARGET_DIR /var/www/html
     nginx -s reload
     echo "[DONE] 트래픽 전환 완료 → $TARGET 환경 사용 중"
 
-    # === 이전 환경 종료 ===
+    // === 이전 환경 종료 ===
     docker-compose -f $([ $CURRENT == "blue" ] && echo "$BLUE_DIR/docker-compose.prod.yml" || echo "$GREEN_DIR/docker-compose.prod.yml") down
 else
     echo "[ERROR] 헬스체크 실패. 롤백 진행 필요"
