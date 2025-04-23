@@ -16,8 +16,8 @@
 
 - [🧠 AI](https://github.com/100-hours-a-week/10-team-matching-quiz-ai)
 - [🧑‍💻 BE](https://github.com/100-hours-a-week/10-team-matching-quiz-be)
-- [☁️ Cloud](https://github.com/100-hours-a-week/10-team-matching-quiz-cloud)
 - [👩‍💻 FE](https://github.com/100-hours-a-week/10-team-matching-quiz-fe)
+- [☁️ Cloud](https://github.com/100-hours-a-week/10-team-matching-quiz-cloud)
 
 ---
 
