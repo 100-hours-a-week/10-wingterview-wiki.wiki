@@ -239,7 +239,7 @@ D. <보기4>
 ## 2-5. 향후 계획
 
 - **모델 기반 운영**: Mistral-7B-Instruct 기반 퀴즈 생성 기능 적용
-- **성능 최적화**: vLLM, LoRA, Quantization 적용 예정
+- **성능 최적화**: vLLM, LoRA 적용 예정
 - **정성 평가**: GPT 기반 정답성 및 다양성 품질 평가 병행
 - **RAG 연동 계획**: 사용자 면접 이력 기반 context-aware 퀴즈 생성 적용 예정
 
