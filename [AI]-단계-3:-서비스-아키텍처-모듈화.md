@@ -85,8 +85,6 @@ def build_prompt(contents: str, keyword: str, similar_questions: List[str]) -> s
 
 # 2. 퀴즈 생성
 
-![image](https://github.com/user-attachments/assets/71f508f9-114f-4835-923f-1c5713c5b21b)
-
 ## 모델 학습(퀴즈 생성)
 
 ### 1. 면접 복습 퀴즈 생성 서비스
@@ -103,6 +101,8 @@ def build_prompt(contents: str, keyword: str, similar_questions: List[str]) -> s
 | 6 | 정답/해설 적절성 평가 수집 (FastAPI): 사용자 정답률 및 피드백 기반 평가 데이터 저장 |
 
 ## 모델 서빙(퀴즈 생성)
+
+![image](https://github.com/user-attachments/assets/71f508f9-114f-4835-923f-1c5713c5b21b)
 
 ```python
 def build_quiz_prompt(interview_content: str) -> str:
