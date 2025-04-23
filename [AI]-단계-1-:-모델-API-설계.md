@@ -150,22 +150,6 @@
 ![Editor _ Mermaid Chart-2025-04-22-084546](https://github.com/user-attachments/assets/51e1eadf-c0f3-4341-9bca-3372e7dc06b6)
 
 ---
-
-## 1-5. 면접 질문 생성기 모듈 및 구조
-
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/f046f41c-6a11-4dba-9f28-7d5abe1c8101" alt="module drawio" />
-</p>
-
-| 모듈 이름 (Class/Service) | 책임 (기능 범위)                            | 독립 이유 (설계상 분리 목적)                         |
-|---------------------------|--------------------------------------------|------------------------------------------------------|
-| RecentQuestionFetcher | user_id 기반으로 received_question테이블에서 최신 질문을 조회 | 질문 선택/ 자동 조회 유연성 확보 |
-| PromptBuilder | 최신 질문(contents) + keyword(사용자 입력, 캐쉬) 기반으로 프롬프트 템플릿 구성 | 새로고침 여부, 프롬프트 정책에 따른 유연한 템플릿 적용 가능 |
-| EmbeddingService(옵션)          | 질문을 벡터로 변환 (KULLM)               | 임베딩 모델 교체 시 영향 최소화                             |
-| VectorRetriever(옵션)           | Chroma DB에서 유사 질문 검색               | 검색 기반 다양성 강화. 향후 RAG 확장 시 대비        |
-| LLMInferenceAPI           | 완성된 프롬프트로 꼬리 질문 4개 생성            | LLM 종류 또는 서빙 방식 변경 시 모듈 재사용 가능      |
-<br>
----
 <br>
 
 # 2. 면접 복습 퀴즈 서비스 API 명세서
