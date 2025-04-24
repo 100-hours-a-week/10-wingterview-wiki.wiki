@@ -21,8 +21,8 @@ graph TD
     end
 
     subgraph "AI/ML Core"
-        ModelRouter --> ModuleA[모델 서빙 모듈 A (최적화 적용)];
-        ModelRouter --> ModuleB[모델 서빙 모듈 B (RAG/Chain)];
+        ModelRouter --> ModuleA[모델 서빙 모듈 A];
+        ModelRouter --> ModuleB[모델 서빙 모듈 B];
         ModuleB --> VectorDB[(Vector DB)];
         ModuleB --> KnowledgeBase[지식 베이스];
     end
@@ -37,7 +37,7 @@ graph TD
     %% Monitoring as a separate, top-level concern
     subgraph "Monitoring"
          direction LR %% Optional: Change direction for monitoring layout
-         MonitoringSystem[모니터링 시스템 (Prometheus/Grafana)];
+         MonitoringSystem[모니터링 시스템];
     end
 
     %% Connections to Monitoring System
