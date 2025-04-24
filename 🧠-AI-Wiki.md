@@ -15,7 +15,7 @@
 2. [단계 2: 모델 추론 성능 최적화](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/%5BAI%5D-2%EB%8B%A8%EA%B3%84:-%EB%AA%A8%EB%8D%B8-%EC%B6%94%EB%A1%A0-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94)
 3. [단계 3: 서비스 아키텍처 모듈화](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/%5BAI%5D-3%EB%8B%A8%EA%B3%84:-%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-%EB%AA%A8%EB%93%88%ED%99%94)
 4. [단계 4:  LangChain 기반 멀티스텝 AI 구현 검토]()
-5. [단계 5: RAG (Retrieval Augmented Generation) 적용 설계]()
+5. [단계 5: RAG (Retrieval Augmented Generation) 적용 설계](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/%5BAI%5D-5-%EB%8B%A8%EA%B3%84:-RAG-(Retrieval-Augmented-Generation)-%EC%A0%81%EC%9A%A9-%EC%84%A4%EA%B3%84)
 6. [단계 6: MCP (모델 컨텍스트 프로토콜) 활용 설계]()
 7. [단계 7: 서비스 인프라 확장성과 모니터링 설계]()
 8. [단계 8: 최종 통합 설계 및 회고]()
