@@ -9,7 +9,7 @@
 아래는 모든 설계 단계의 결과물을 통합하여 구성한 최종 서비스 아키텍처 다이어그램입니다.
 
 ```mermaid
-raph TD
+graph TD
     subgraph "User Facing"
         User[사용자] --> LB[API Gateway / Load Balancer];
     end
@@ -27,21 +27,25 @@ raph TD
         ModuleB --> KnowledgeBase[지식 베이스];
     end
 
-    subgraph "Data & Infrastructure"
+    subgraph "Data Layer"
         APIServer --> DB[(Application DB)];
         ModuleA --> DataPipeline[데이터 파이프라인/검증];
         ModuleB --> DataPipeline;
         DataPipeline --> DataSource[원본 데이터 소스];
-
-        subgraph "Monitoring"
-            MonitoringSystem[모니터링 시스템 (Prometheus/Grafana)];
-        end
-        LB -.-> MonitoringSystem;
-        APIServer -.-> MonitoringSystem;
-        ModelRouter -.-> MonitoringSystem;
-        ModuleA -.-> MonitoringSystem;
-        ModuleB -.-> MonitoringSystem;
     end
+
+    %% Monitoring as a separate, top-level concern
+    subgraph "Monitoring"
+         direction LR %% Optional: Change direction for monitoring layout
+         MonitoringSystem[모니터링 시스템 (Prometheus/Grafana)];
+    end
+
+    %% Connections to Monitoring System
+    LB -.-> MonitoringSystem;
+    APIServer -.-> MonitoringSystem;
+    ModelRouter -.-> MonitoringSystem;
+    ModuleA -.-> MonitoringSystem;
+    ModuleB -.-> MonitoringSystem;
 ```
 
 ### 주요 구성 요소 및 연동 설명
