@@ -202,18 +202,6 @@ services:
     depends_on:
       - db
 
-  db:
-    image: mysql:8
-    container_name: mysql-blue # green 시 mysql-green
-    restart: always
-    environment:
-      MYSQL_ROOT_PASSWORD: example
-    volumes:
-      - db-data-blue:/var/lib/mysql # green 시 db-data-green
-    ports:
-      - "3306:3306"
-    networks:
-      - app-network
 
 volumes:
   db-data-blue:
