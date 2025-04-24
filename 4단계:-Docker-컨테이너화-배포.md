@@ -20,20 +20,9 @@
 </ul>
 
 <h3>1.4. 시스템 아키텍처</h3>
-![image](https://github.com/user-attachments/assets/46ffb84b-4a59-4d92-8656-32db6600ab59)
-<pre>
-[User]
-   ↓ (HTTPS)
-[WEB Layer - Nginx (React 정적 파일)]
-   ↓ (Proxy)
-[WAS Layer - Spring Boot API]
-   ↓ (JDBC)
-[DB Layer - MySQL]
-</pre>
-<ul>
-  <li>컨테이너 간 Docker Compose bridge 네트워크 사용</li>
-  <li>Jenkins가 이미지 빌드 및 배포 스크립트 실행</li>
-</ul>
+
+<img width="1000" alt="Image" src="https://github.com/user-attachments/assets/4af719e1-a454-4c2a-917c-59939a61b053" />
+
 
 <h3>1.5. 3티어 각 계층 설명</h3>
 <ol>
