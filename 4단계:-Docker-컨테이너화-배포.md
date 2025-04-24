@@ -20,6 +20,7 @@
 </ul>
 
 <h3>1.4. 시스템 아키텍처</h3>
+![image](https://github.com/user-attachments/assets/46ffb84b-4a59-4d92-8656-32db6600ab59)
 <pre>
 [User]
    ↓ (HTTPS)
