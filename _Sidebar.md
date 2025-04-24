@@ -46,7 +46,10 @@
 <details open>
 <summary>🗓️ 3주차 Daily Scrum</summary>
 
-- [🗣️ 2025-04-21](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/13)
+- [🗣️ 2025-04-21]()
+- [🗣️ 2025-04-22]()
+- [🗣️ 2025-04-23]()
+- [🗣️ 2025-04-24]()
 </details>
 
 ## 📆 스프린트
