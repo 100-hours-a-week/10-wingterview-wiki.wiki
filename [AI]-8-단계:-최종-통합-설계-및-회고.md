@@ -9,7 +9,7 @@
 아래는 모든 설계 단계의 결과물을 통합하여 구성한 최종 서비스 아키텍처 다이어그램입니다.
 
 ```mermaid
-graph TD
+raph TD
     subgraph "User Facing"
         User[사용자] --> LB[API Gateway / Load Balancer];
     end
