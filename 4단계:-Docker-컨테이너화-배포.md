@@ -2,8 +2,8 @@
 
 <h3>1.1 단계 목표</h3>
 <ul>
-  <li>기존 All-in-One EC2 배포 구조를 Web, WAS, DB로 분리하여 <strong>3-Tier 아키텍처</strong>로 전환</li>
-  <li>각 계층을 <strong>Docker 컨테이너</strong>로 구성하고 Jenkins 기반 자동화 배포 체계 구축</li>
+  <li>기존 All-in-One EC2 배포 구조를 Web, WAS, DB로 분리하여 3-Tier 아키텍처로 전환</li>
+  <li>각 계층을 Docker 컨테이너로 구성하고 Jenkins 기반 자동화 배포 체계 구축</li>
 </ul>
 
 <h3>1.2 기존 배포 방식의 한계</h3>
@@ -30,14 +30,14 @@
 [DB Layer - MySQL]
 </pre>
 <ul>
-  <li>컨테이너 간 <strong>Docker Compose bridge 네트워크</strong> 사용</li>
+  <li>컨테이너 간 Docker Compose bridge 네트워크 사용</li>
   <li>Jenkins가 이미지 빌드 및 배포 스크립트 실행</li>
 </ul>
 
 <h3>1.5. 3티어 각 계층 설명</h3>
 <ol>
   <li>
-    <strong>Public Subnet: ALB</strong>
+    Public Subnet: ALB
     <ul>
       <li>외부에서 접근 가능한 유일한 진입점</li>
       <li>HTTPS 처리 및 인증서(ACM) 연동</li>
@@ -45,7 +45,7 @@
     </ul>
   </li>
   <li>
-    <strong>Private Subnet A: Web 계층</strong>
+    Private Subnet A: Web 계층
     <ul>
       <li>ALB로부터 요청을 수신</li>
       <li>React 등 FE 정적 파일 제공</li>
@@ -54,7 +54,7 @@
     </ul>
   </li>
   <li>
-    <strong>Private Subnet B: WAS 계층</strong>
+    Private Subnet B: WAS 계층
     <ul>
       <li>실제 API 로직 처리</li>
       <li>DB에 접근 가능</li>
@@ -62,7 +62,7 @@
     </ul>
   </li>
   <li>
-    <strong>Private Subnet C: DB 계층</strong>
+    Private Subnet C: DB 계층
     <ul>
       <li>외부 접근 완전 차단</li>
       <li>WAS에서만 접근 가능</li>
