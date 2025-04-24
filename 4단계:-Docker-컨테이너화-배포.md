@@ -35,8 +35,42 @@
 </ul>
 
 <h3>1.5. 3티어 각 계층 설명</h3>
+<ol>
+  <li>
+    <strong>Public Subnet: ALB</strong>
+    <ul>
+      <li>외부에서 접근 가능한 유일한 진입점</li>
+      <li>HTTPS 처리 및 인증서(ACM) 연동</li>
+      <li>Path 기반 라우팅: /api/* 등으로 WAS 계층에 요청 분기</li>
+    </ul>
+  </li>
+  <li>
+    <strong>Private Subnet A: Web 계층</strong>
+    <ul>
+      <li>ALB로부터 요청을 수신</li>
+      <li>React 등 FE 정적 파일 제공</li>
+      <li>WAS 서버로 리버스 프록시 (/api -> WAS)</li>
+      <li>포트 분리 또는 SPA 라우팅 처리 가능</li>
+    </ul>
+  </li>
+  <li>
+    <strong>Private Subnet B: WAS 계층</strong>
+    <ul>
+      <li>실제 API 로직 처리</li>
+      <li>DB에 접근 가능</li>
+      <li>외부 요청은 Web(Nginx) 또는 ALB에서만 수신</li>
+    </ul>
+  </li>
+  <li>
+    <strong>Private Subnet C: DB 계층</strong>
+    <ul>
+      <li>외부 접근 완전 차단</li>
+      <li>WAS에서만 접근 가능</li>
+      <li>RDS를 사용할 경우 자동 백업, 복구 및 모니터링 혜택</li>
+    </ul>
+  </li>
+</ol>
 <ul>
-  <li>Public Subnet: ALB</li>
   <li>Private Subnet A: Web 계층</li>
   <li>Private Subnet B: WAS 계층</li>
   <li>Private Subnet C: DB 계층</li>
