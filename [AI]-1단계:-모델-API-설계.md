@@ -152,16 +152,16 @@
 ---
 <br>
 
-# 2. 면접 복습 퀴즈 서비스 API 명세서
+# 2. 면접 복습 퀴즈 생성
 
-## 엔드포인트
+## 2-1. 엔드포인트
 
 | 기능                   | Method | Endpoint                        | 설명                                       |
 |------------------------|--------|----------------------------------|--------------------------------------------|
 | 퀴즈 생성              | POST   | `/quiz/generate`                 | 현재 시점까지의 모든 면접 내용을 기반으로 퀴즈 10문항 생성 |
 
 
-## 퀴즈 생성
+## 2-2. 퀴즈 생성
 
 ### 요청 (Request)
 - **Method**: `POST`
@@ -227,9 +227,9 @@
 }
 ```
 
-# 시스템 내 역할 및 연동 구조
+## 2-3 시스템 내 역할 및 연동 구조
 
-## 🧩 시스템 내 모듈 역할 및 설계 이유
+### 시스템 내 모듈 역할 및 설계 이유
 
 | 모듈 이름 (Class/Service) | 책임 (기능 범위) | 독립 이유 (설계상 분리 목적) |
 |---------------------------|------------------|-------------------------------|
@@ -262,13 +262,15 @@
 
 | 기능 | Method | Endpoint | 설명 |
 |------|--------|----------|------|
-| STT 처리 요청 (BE) | POST | /stt/submit | GCS URI 기반 음성 데이터 처리 요청, callback_url 포함 |
+| STT 처리 요청 (BE) | POST | /stt/submit | AWS S3 URI 기반 음성 데이터 처리 요청, callback_url 포함 |
 | Webhook 응답 (AI)| POST | /stt/feedback | 처리 완료 시 BE로 피드백 결과 전송 (BE 제공 URL 사용) |
+
 - BE에서 전달한 callback_url로 Webhook 응답을 POST로 전송
 
-> 💡 참고: callback_url은 필수 필드이며, AI 서버는 이 URL을 기준으로 Webhook을 전송합니다. 전송 실패 시, WebhookNotifier가 재시도를 수행하며, 기본 정책은 아래와 같습니다:
-- 최대 3회 재시도
-- 5초 → 15초 → 30초 (exponential backoff)
+> 💡 참고: callback_url은 필수 필드이며, AI 서버는 이 URL을 기준으로 Webhook을 전송합니다.  <br> 
+>  &emsp; 전송 실패 시, WebhookNotifier가 재시도를 수행합니다.
+> - 최대 3회 재시도
+> - 5초 → 15초 → 30초 (exponential backoff)
 
 
 
@@ -277,7 +279,7 @@
 상황 | 응답 코드 | 메시지
 -- | -- | --
 요청 필드 누락 | 400 | Invalid request payload
-GCS 접근 오류 | 500 | Failed to access GCS audio file
+GCS 접근 오류 | 500 | Failed to access AWS bucket audio file
 STT 실패 | 500 | STT engine error
 피드백 생성 실패 | 500 | LLM generation error
 Webhook 응답 실패 | 502 | Callback server error
@@ -324,7 +326,7 @@ Webhook 응답 실패 | 502 | Callback server error
 ```json
 {
   "task_id": "task-xyz-001",
-  "audio_gcs_uri": "gs://your-bucket/interviews/user_abc123_iv5678_round1.wav",
+  "audio_uri": "gs://your-bucket/interviews/user_abc123_iv5678_round1.wav",
   "feedback": {
     "transcription": "안녕하세요. 저는 ~ ... (300자)",
   },
@@ -351,6 +353,10 @@ Webhook 응답 실패 | 502 | Callback server error
 ```
 
 ## 3-4 시스템 내 역할 및 연동구조
+### API 요청 구조도
+
+
+### 모듈화 방안
 모듈 이름 (Class/Service) | 책임 (기능 범위) | 독립 이유 (설계상 분리 목적)
 -- | -- | --
 TaskManager | task_id 발급 및 상태 관리 | 비동기 요청 추적 및 로깅을 위한 독립 필요
@@ -360,7 +366,7 @@ FeedbackGenerator | 텍스트 기반 피드백 생성 (LLM 기반) | LLM Prompt 
 WebhookNotifier | 결과 전달 및 재시도 처리 | 장애 복구 및 BE와의 decoupling 용이
 
 ### 향후 WebhookNotifier 구현 방안
-- BE와 추가적인 논의 필요 
+- BE와 추가적인 논의 필요 (개발 중 갱신 예정)
 
 전략 | 설명
 -- | --
