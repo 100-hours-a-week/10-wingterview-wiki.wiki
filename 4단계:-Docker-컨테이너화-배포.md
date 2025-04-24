@@ -99,12 +99,6 @@
   <tr><td>운영 효율화</td><td>자원 제어 및 모니터링 용이</td></tr>
 </table>
 
-<h3>2.4 고려사항 및 리스크</h3>
-<ul>
-  <li>Health check 및 wait-for-it로 의존성 해결</li>
-  <li>DB 영속성 확보 필요</li>
-</ul>
-
 <hr/>
 
 <h2>3. 기술 구성 명세 (Technical Specifications)</h2>
@@ -149,15 +143,6 @@ COPY --from=builder /app/build /usr/share/nginx/html
   <li>포트: nginx 80 → WAS 8080 → DB 3306</li>
 </ul>
 
-<h3>3.5 리소스 제한 예시</h3>
-<pre>
-deploy:
-  resources:
-    limits:
-      memory: 512M
-      cpus: "0.5"
-</pre>
-
 <hr/>
 
 <h2>4. 이미지 및 배포 전략 (Image & Deployment Strategy)</h2>
@@ -177,13 +162,6 @@ deploy:
    - SSH로 EC2 접속 → deploy.sh 실행
 </pre>
 
-<h3>4.3 개발 vs 운영 환경 비교</h3>
-<table>
-  <tr><th>항목</th><th>개발</th><th>운영</th></tr>
-  <tr><td>실행</td><td>docker-compose</td><td>Jenkins + deploy.sh</td></tr>
-  <tr><td>DB</td><td>컨테이너 내부</td><td>RDS 전환 예정</td></tr>
-  <tr><td>로그</td><td>STDOUT</td><td>외부 마운트</td></tr>
-</table>
 
 <hr/>
 
@@ -201,7 +179,7 @@ deploy:
 <h3>5.2 정량 비교</h3>
 <ul>
   <li>배포 시간: 15분 → 3~5분</li>
-  <li>장애 대응: 전체 다운 → 계층별 격리</li>
+  <li>장애 대응: 전체 다운 → 계층별 격리(PROD/DEV 환경 나눠서 점검)</li>
 </ul>
 
 <hr/>
