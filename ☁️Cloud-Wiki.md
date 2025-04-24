@@ -3,7 +3,7 @@
 <h2>🧭 목차 (Table of Contents)</h2>
 <ol>
   <li>
-    <a href="https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/%5B%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%5D-1%EB%8B%A8%EA%B3%84:-Big-Bang-%EB%B0%A9%EC%8B%9D-%EC%88%98%EC%9E%91%EC%97%85-%EB%B0%B0%ED%8F%AC-%EC%84%A4%EA%B3%84">
+    <a href="https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/%5BCL%5D-1%EB%8B%A8%EA%B3%84:-Big-Bang-%EB%B0%A9%EC%8B%9D-%EC%88%98%EC%9E%91%EC%97%85-%EB%B0%B0%ED%8F%AC-%EC%84%A4%EA%B3%84">
       1단계: Big Bang 방식 수작업 배포 설계
     </a>
   </li>
