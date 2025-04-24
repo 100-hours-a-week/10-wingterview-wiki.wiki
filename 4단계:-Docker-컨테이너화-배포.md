@@ -267,13 +267,14 @@ echo "[INFO] 헬스체크 중..."
 if curl -f http://localhost:8080/health; then
     echo "[SUCCESS] 헬스체크 통과. Blue/Green 전환 진행"
 
-    // === 심볼릭 링크 변경 (프론트엔드 경로 전환) ===
-    ln -sfn $TARGET_DIR /var/www/html
-    nginx -s reload
-    echo "[DONE] 트래픽 전환 완료 → $TARGET 환경 사용 중"
+// === 심볼릭 링크 변경 (프론트엔드 경로 전환) ===
+ln -sfn $TARGET_DIR /var/www/html
+nginx -s reload
+echo "[DONE] 트래픽 전환 완료 → $TARGET 환경 사용 중"
 
-    // === 이전 환경 종료 ===
-    docker-compose -f $([ $CURRENT == "blue" ] && echo "$BLUE_DIR/docker-compose.prod.yml" || echo "$GREEN_DIR/docker-compose.prod.yml") down
+// === 이전 환경 종료 ===
+docker-compose -f $([ $CURRENT == "blue" ] && echo "$BLUE_DIR/docker-compose.prod.yml" || echo "$GREEN_DIR/docker-compose.prod.yml") down
+
 else
     echo "[ERROR] 헬스체크 실패. 롤백 진행 필요"
     exit 1
@@ -314,13 +315,14 @@ echo "[INFO] 헬스체크 중..."
 if curl -f http://localhost:8080/health; then
     echo "[SUCCESS] 헬스체크 통과. Blue/Green 전환 진행"
 
-    // === 심볼릭 링크 변경 (프론트엔드 경로 전환) ===
-    ln -sfn $TARGET_DIR /var/www/html
-    nginx -s reload
-    echo "[DONE] 트래픽 전환 완료 → $TARGET 환경 사용 중"
+// === 심볼릭 링크 변경 (프론트엔드 경로 전환) ===
+ln -sfn $TARGET_DIR /var/www/html
+nginx -s reload
+echo "[DONE] 트래픽 전환 완료 → $TARGET 환경 사용 중"
 
-    // === 이전 환경 종료 ===
-    docker-compose -f $([ $CURRENT == "blue" ] && echo "$BLUE_DIR/docker-compose.prod.yml" || echo "$GREEN_DIR/docker-compose.prod.yml") down
+// === 이전 환경 종료 ===
+docker-compose -f $([ $CURRENT == "blue" ] && echo "$BLUE_DIR/docker-compose.prod.yml" || echo "$GREEN_DIR/docker-compose.prod.yml") down
+
 else
     echo "[ERROR] 헬스체크 실패. 롤백 진행 필요"
     exit 1
