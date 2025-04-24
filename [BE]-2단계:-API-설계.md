@@ -168,4 +168,4 @@
 
 429 Too Many Requests: 버튼 더블 클릭으로 인한 중복 요청 상황 처리
 
-500: 예외적인 서버 오류
+500 Internal Server Error: 예외적인 서버 오류
