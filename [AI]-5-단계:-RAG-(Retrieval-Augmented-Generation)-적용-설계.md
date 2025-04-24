@@ -110,20 +110,20 @@ graph LR
 ### 3.2. 외부 지식 소스
 
 1. AI 기반 맞춤형 면접 질문 제공
-- GitHub 면접 질문 모음 (awesome-interview-questions)
- - 데이터 형태: Markdown → 텍스트 
- - 이유: 대표질문 + 꼬리질문 구조를 많이 포함
- - 활용: MD → chunking → vectorize → 저장
+    * GitHub 면접 질문 모음 (awesome-interview-questions)
+         * 데이터 형태: Markdown → 텍스트 
+    * 이유: 대표질문 + 꼬리질문 구조를 많이 포함
+    * 활용: MD → chunking → vectorize → 저장
 
 2. 기술 뉴스 및 블로그
- - 데이터 형태: HTML → 텍스트
- - 이유: 최신 IT 직무 관련 질문 
- - 활용: 웹 크롤러로 수집, 정기적으로 덤프 → vector DB에 추가 → Chroma에 최신화
+    * 데이터 형태: HTML → 텍스트
+    * 이유: 최신 IT 직무 관련 질문 
+    * 활용: 웹 크롤러로 수집, 정기적으로 덤프 → vector DB에 추가 → Chroma에 최신화
 
 3. 면접 질문 데이터셋 
- - 데이터 형태: csv
- - 이유: 실제 실무자 컨펌을 받은 질문 이력 기반 → 질문 흐름 예측에 탁월
- - 활용: csv -> 덤프 → vector DB에 추가
+    * 데이터 형태: csv
+    * 이유: 실제 실무자 컨펌을 받은 질문 이력 기반 → 질문 흐름 예측에 탁월
+    * 활용: csv -> 덤프 → vector DB에 추가
 
 2. AI 기반 복습 퀴즈 제공
 
