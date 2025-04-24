@@ -16,7 +16,6 @@
     <div><a href="#개발-일정">개발 일정</a></div>
     <div><a href="#아키텍처-구조">아키텍처 구조</a></div>
     <div><a href="#api-명세서">API 명세서</a></div>
-    <div><a href="#하위-위키-보기">하위 위키 보기</a></div>
 </details>
 
 # 📖 프로젝트 소개
