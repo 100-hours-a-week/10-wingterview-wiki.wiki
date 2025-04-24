@@ -19,7 +19,7 @@
   <li>서비스별 독립 스케일링 가능</li>
 </ul>
 
-<h3>1.4 시스템 아키텍처</h3>
+<h3>1.4. 시스템 아키텍처</h3>
 <pre>
 [User]
    ↓ (HTTPS)
@@ -33,6 +33,15 @@
   <li>컨테이너 간 <strong>Docker Compose bridge 네트워크</strong> 사용</li>
   <li>Jenkins가 이미지 빌드 및 배포 스크립트 실행</li>
 </ul>
+
+<h3>1.5. 3티어 각 계층 설명</h3>
+<ul>
+  <li>Public Subnet: ALB</li>
+  <li>Private Subnet A: Web 계층</li>
+  <li>Private Subnet B: WAS 계층</li>
+  <li>Private Subnet C: DB 계층</li>
+</ul>
+
 
 <hr/>
 
