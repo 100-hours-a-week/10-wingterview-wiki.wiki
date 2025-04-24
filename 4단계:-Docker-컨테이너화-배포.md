@@ -70,12 +70,6 @@
     </ul>
   </li>
 </ol>
-<ul>
-  <li>Private Subnet A: Web 계층</li>
-  <li>Private Subnet B: WAS 계층</li>
-  <li>Private Subnet C: DB 계층</li>
-</ul>
-
 
 <hr/>
 
