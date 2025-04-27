@@ -138,6 +138,99 @@ graph LR
 
 ### 3.3. 검색 (Retrieval) 구현
 
+#### 임베딩 모델 비교 
+
+**평가 대상 모델 목록:**
+- intfloat/multilingual-e5-small
+- sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+- BAAI/bge-m3
+- sentence-transformers/all-MiniLM-L6-v2
+- WhereIsAI/UAE-Large-V1
+- intfloat/e5-small-v2
+- sentence-transformers/distiluse-base-multilingual-cased-v2
+
+**평가 데이터:**
+- IT 관련 문장으로 구성된 쌍을 사용
+- 문장 쌍 개수:
+  - Similar (유사) 쌍: 15개
+  - Dissimilar (비유사) 쌍: 15개
+- 총 문장 수: **60개** (30쌍 × 2문장)
+
+**속도 측정 방법**
+
+모든 문장에 대해 임베딩 수행 후, 다음 항목을 측정합니다:
+
+- **Throughput (초당 처리 문장 수)**  
+$$\text{Throughput} = \frac{\text{총 문장 수}}{\text{총 소요 시간 (초)}}$$
+
+- **Latency (문장당 평균 소요 시간, ms)**  
+$$\text{Latency} = \frac{\text{총 소요 시간 (초)}}{\text{총 문장 수}} \times 1000$$
+
+**유사도 판별 정확도**
+
+각 문장 쌍의 cosine similarity를 계산하고,  
+임계값 0.6을 기준으로 유사/비유사를 분류합니다.
+
+- **Similar Accuracy**: 유사 쌍을 올바르게 예측한 비율
+- **Dissimilar Accuracy**: 비유사 쌍을 올바르게 예측한 비율
+- **Overall Accuracy**: 전체 정확도
+
+$$\text{Overall Accuracy} = \frac{\text{Similar Accuracy} \times 15 + \text{Dissimilar Accuracy} \times 15}{30}$$
+
+**실험 결과**
+
+| Model | Sentence Count | Throughput<br>(sent/sec) | Latency<br>(ms/sent) | Similar<br>Accuracy | Dissimilar<br>Accuracy | Overall<br>Accuracy |
+|:---|:---|:---|:---|:---|:---|:---|
+| intfloat/multilingual-e5-small | 60 | **883.76** | **1.13** | 1.0 | 1.0 | 1.0 |
+| sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 | 60 | **1173.55** | **0.85** | 1.0 | 1.0 | 1.0 |
+| BAAI/bge-m3 | 60 | **231.65** | **4.32** | 1.0 | 1.0 | 1.0 |
+| sentence-transformers/all-MiniLM-L6-v2 | 60 | **1977.16** | **0.51** | 0.0 | 1.0 | 0.5 |
+| WhereIsAI/UAE-Large-V1 | 60 | **138.69** | **7.21** | 0.133 | 1.0 | 0.567 |
+| intfloat/e5-small-v2 | 60 | **1266.46** | **0.79** | 1.0 | 1.0 | 1.0 |
+| sentence-transformers/distiluse-base-multilingual-cased-v2 | 60 | **1041.87** | **0.96** | 1.0 | 1.0 | 1.0 |
+
+**실험 결과**
+
+- **가장 빠른 모델**:  
+  `sentence-transformers/all-MiniLM-L6-v2`  
+  - **Throughput**: 1977.16 sentences/sec
+  - **Latency**: 0.51 ms
+
+- **다음으로 빠른 모델**:  
+  `intfloat/e5-small-v2` ➔ 1266.46 sentences/sec
+
+- **가장 느린 모델**:  
+  `WhereIsAI/UAE-Large-V1` ➔ 138.69 sentences/sec
+
+- **완벽한 정확도(Overall Accuracy 1.0)를 기록한 모델**:
+  - intfloat/multilingual-e5-small
+  - sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+  - BAAI/bge-m3
+  - intfloat/e5-small-v2
+  - sentence-transformers/distiluse-base-multilingual-cased-v2
+
+- **정확도 이슈가 발생한 모델**:
+  - `sentence-transformers/all-MiniLM-L6-v2`: Similar Accuracy 0.0
+  - `WhereIsAI/UAE-Large-V1`: Similar Accuracy 0.133
+
+**결론**
+
+- **속도와 정확도 모두 우수한 모델**:
+  - `intfloat/e5-small-v2`
+  - `distiluse-base-multilingual-cased-v2`
+  - `paraphrase-multilingual-MiniLM-L12-v2`
+  
+- **속도는 빠르나 정확도가 낮은 모델**:
+  - `all-MiniLM-L6-v2` ➔ 속도 최강이지만, Similar 문장 분류 실패
+
+- **대형 모델이지만 예상보다 성능이 낮은 경우**:
+  - `WhereIsAI/UAE-Large-V1` ➔ 속도도 느리고 Similar Accuracy 낮음
+
+따라서, **intfloat/e5-small-v2** 모델을 임베딩 모델로 선정
+
+---
+
+
 1. AI 기반 맞춤형 면접 질문 제공
 
 * 문서 처리
@@ -155,7 +248,7 @@ graph LR
 
 * 임베딩(Embedding)
     * 사용 모델
-        * 기본 모델: `intfloat/e5-multilingual-large`
+        * 기본 모델: `intfloat/e5-small-v2`
         * 사용 이유 : 다중언어 임베딩 방식이라 영어와 한국어 데이터를 모두 임베딩 가능 
 
 * 임베딩 생성 시점
