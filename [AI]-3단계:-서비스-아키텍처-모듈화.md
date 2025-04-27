@@ -152,6 +152,5 @@ def build_quiz_prompt(interview_content: str) -> str:
 
 ## 모델 학습(STT기반 피드백 생성)
 
-
-## 모델 서빙(STT기반 피드백 생성)
+![stt_llm_str](https://github.com/user-attachments/assets/de50ebb8-acec-4256-bfb6-ab3d29917b1e)
 
