@@ -148,9 +148,110 @@ def build_quiz_prompt(interview_content: str) -> str:
 > ☑️ 이 서비스는 사용자 면접 내용을 기반으로, 학습에 필요한 복습 퀴즈를 자동으로 생성하고,  
 > 선택지/정답/해설을 포함한 구조화된 결과를 통해 실시간 피드백을 제공하는 AI 기반 서비스입니다.
 
-# 3. STT 피드백 요약
+# 3. STT 기반 면접 피드백 생성
 
-## 모델 학습(STT기반 피드백 생성)
+## 3-1. 모델 학습
+
+
+
+## 3-2. 모델 서빙
 
 ![stt_llm_str](https://github.com/user-attachments/assets/de50ebb8-acec-4256-bfb6-ab3d29917b1e)
+
+| 단계 | 처리 내용 |
+| :--- | :--- |
+| 1 | 음성 데이터 수신: 백엔드(BE) 서버가 사용자 면접 음성 데이터를 AWS S3에 저장 |
+| 2 | FastAPI 기반 AI 서버가 S3에 저장된 음성 파일 경로를 받아 STT 모델에 전달 |
+| 3 | STT 모델이 음성 파일을 전체 텍스트(txt)로 변환하여 반환 |
+| 4 | 변환된 텍스트를 LLM 모델에 입력하여 면접 피드백 텍스트 생성 |
+| 5 | 생성된 AI 피드백을 API Gateway를 통해 백엔드(BE) 서버로 전송 |
+| 6 | 최종적으로 백엔드가 MySQL에 피드백 결과를 저장 |
+
+## 3-3. 주요 모듈 구조 
+
+| 모듈 이름              | 책임                                                                 | 독립 이유                                                             |
+|------------------------|----------------------------------------------------------------------|----------------------------------------------------------------------|
+| **STTService**            | 면접 음성 데이터를 텍스트로 변환하는 STT 추론 처리                                   | STT 엔진(Whisper → 다른 모델) 교체 시 독립 대응 가능 |
+| **TextBufferService**    | STT 결과 텍스트를 일시 저장 및 가공 (필터링/클렌징 등)                               | STT 오류 보정, 전처리 규칙 변경에 대한 독립 적용 가능                     |
+| **FeedbackLLMService**   | 변환된 텍스트를 기반으로 LLM을 호출하여 면접 피드백 생성                              | LLM (Gemma, Llama, 등) 튜닝 가능                     |
+
+| 단계 | 처리 내용 |
+| :--- | :--- |
+| 1 | FastAPI 서버가 AWS S3에 저장된 음성 파일 요청 및 수신 |
+| 2 | 수신한 음성 파일을 STT 모델(Whisper 등)에 입력하여 전체 텍스트 추출 |
+| 3 | TextBufferService에서 텍스트 전처리 및 클렌징 (ex. 불필요한 공백 제거) |
+| 4 | 처리된 텍스트를 FeedbackLLMService로 전달하여 피드백 생성 |
+| 5 | 생성된 AI 피드백 텍스트를 API Gateway를 통해 BE 서버로 전송 |
+| 6 | BE 서버가 MySQL에 피드백 결과 저장 |
+
+**STTService**
+```python
+class STTService:
+    def transcribe(self, audio_uri: str) -> str:
+        # S3에서 오디오 파일을 받아 STT 모델로 텍스트 변환
+        audio = download_from_s3(audio_uri)
+        transcript = whisper_model.transcribe(audio)
+        return transcript
+```
+
+**TextBufferService**
+
+``` python
+class TextBufferService:
+    def clean_text(self, text: str) -> str:
+        # 기본적인 클렌징: 불필요한 공백 제거, 특수문자 처리 등
+        cleaned = text.replace('\n', ' ').strip()
+        return cleaned
+```
+**FeedbackLLMService**
+
+``` python
+class FeedbackLLMService:
+    def generate_feedback(self, text: str) -> str:
+        prompt = f"다음 텍스트를 바탕으로 면접 피드백을 작성하세요:\n\n{text}"
+        response = llm_model.generate(prompt)
+        return response
+```
+
+## 3-4. 면접 피드백 프롬프팅 전략
+
+### 프롬프트 구조 예시
+
+```python
+def build_feedback_prompt(transcribed_text: str) -> str:
+    prompt = (
+        "당신은 전문 AI 면접 코치입니다."
+        "사용자가 제공한 면접 응답 내용을 읽고, 다음 기준에 따라 구체적인 피드백을 작성해 주세요:"
+        "[면접 응답 텍스트]"
+        f"{transcribed_text}"
+        "[피드백 작성 기준]"
+        "- **논리성**: 답변이 논리적으로 흐르는지 평가하고 개선 방향 제시"
+        "- **구체성**: 추상적인 답변이 아닌 구체적 사례나 근거를 제시했는지 분석"
+        "- **표현력**: 문장 구성, 어휘 선택, 발화의 명료성을 평가"
+        "- **전달력**: 답변의 자신감, 설득력, 호소력을 평가"
+        "- **개선점**: 위 항목별로 가장 개선이 필요한 부분에 대해 구체적인 조언 추가"
+        "[요청 사항]"
+        "- 각 항목마다 세부 코멘트를 2~3줄 이내로 작성해 주세요."
+        "- 마지막에 '종합 피드백'을 5줄 이내로 요약해 주세요."
+        "- 결과는 JSON 포맷으로 출력해 주세요."
+    )
+    return prompt
+```
+### 주요 설계 포인트
+
+| 항목            | 설명 |
+|:----------------|:--------------------------------|
+| 역할 부여        | "전문 AI 면접 코치" 역할 명시 |
+| 입력 데이터        | 전체 면접 텍스트(STT 변환 결과) |
+| 평가 기준 명시    | 논리성, 구체성, 표현력, 전달력 항목별 피드백 요청 |
+| 출력 포맷 통일   | JSON 형식으로 결과 수집 (후처리 자동화 목적) |
+| 길이 제한        | 각 항목 2~3줄, 종합 요약 5줄 이내로 제한 |
+
+<br>
+1. 사용자가 응답한 음성 데이터를 백엔드가 S3에 저장 <br>
+2. FastAPI 기반 AI 서버가 S3에서 음성 파일 다운로드 <br>
+3. STT 모델로 전체 텍스트 변환 <br>
+4. 텍스트를 전처리한 후, 면접 피드백 생성을 위한 Prompt 생성 <br>
+5. LLM 모델이 피드백을 생성하여 JSON 포맷으로 반환 <br>
+6. 결과를 백엔드 서버로 전달 후 DB에 저장 <br>
 
