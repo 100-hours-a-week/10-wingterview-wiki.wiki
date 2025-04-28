@@ -184,12 +184,12 @@ def build_quiz_prompt(interview_content: str) -> str:
 
 | 단계 | 처리 내용 |
 | :--- | :--- |
-| 1 | FastAPI 서버가 AWS S3에 저장된 음성 파일 요청 및 수신 |
-| 2 | 수신한 음성 파일을 STT 모델(Whisper 등)에 입력하여 전체 텍스트 추출 |
-| 3 | TextBufferService에서 텍스트 전처리 및 클렌징 (ex. 불필요한 공백 제거) |
-| 4 | 처리된 텍스트를 FeedbackLLMService로 전달하여 피드백 생성 |
-| 5 | 생성된 AI 피드백 텍스트를 API Gateway를 통해 BE 서버로 전송 |
-| 6 | BE 서버가 MySQL에 피드백 결과 저장 |
+| 3-0 | FastAPI 서버가 AWS S3에 저장된 음성 파일 요청 및 수신 |
+| 3-1 | 수신한 음성 파일을 STT 모델(Whisper 등)에 입력하여 전체 텍스트 추출 |
+| 3-2 | TextBufferService에서 텍스트 전처리 및 클렌징 (ex. 불필요한 공백 제거) |
+| 3-3 | 처리된 텍스트를 FeedbackLLMService로 전달하여 피드백 생성 |
+| 3-4 | 생성된 AI 피드백 텍스트를 API Gateway를 통해 BE 서버로 전송 |
+| 3-5 | BE 서버가 MySQL에 피드백 결과 저장 |
 
 **STTService**
 ```python
