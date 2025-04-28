@@ -375,6 +375,22 @@ $$\text{Overall Accuracy} = \frac{\text{Similar Accuracy} \times 15 + \text{Diss
     -> 관련 문서 청크 3개 반환
     ```
 
+* 전체 구성 흐름 요약
+  ```mermaid
+  flowchart TD
+      D1[GitHub MD 파일] --> Chunking
+      D2[뉴스 및 블로그 HTML] --> Chunking
+      D3[퀴즈 예시 데이터셋 csv] --> Chunking
+      Chunking -->|64-token overlap| Embedding
+      Embedding -->|passage: text| Chroma[ChromaDB]
+      User I.C[User Interview Contents : Korean] -->|query: text| Embedding2[임베딩 → 쿼리 벡터]
+      Embedding2 --> Chroma
+      Chroma --> TopK[Top-K 검색 결과 반환]
+      TopK --> PromptBuilder
+      PromptBuilder --> LLM
+      LLM --> KoreanAnswer[한국어 복습 퀴즈 응답]
+  ```
+
 ### 3.4. 모델 통합 (프롬프트 엔지니어링)
 
 1. AI 기반 맞춤형 면접 질문 제공
