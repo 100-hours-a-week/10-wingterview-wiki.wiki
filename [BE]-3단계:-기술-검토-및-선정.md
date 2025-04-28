@@ -1,5 +1,6 @@
 # 기술 검토 및 선정
 
+
 <h1>1. Java 및 Spring Boot 버전 선택</h1>
 <h2>1.1 Java 버전</h2>
 <p>본 프로젝트는 장기 지원(LTS: Long-Term Support) 버전 중에서 Java 버전을 선택합니다.</p>
@@ -21,6 +22,233 @@ Record 기능 | 초기 지원 | 개선 (Deconstruction Pattern 지원)
 Garbage Collection (GC) | G1GC, ZGC 지원 | G1GC 개선, ZGC 최적화
 API 변화 | 거의 없음 (안정성 지향) | 일부 API 확장 및 실험적 기능 도입
 서버 측 관점 | 전통적인 MVC(Spring Boot 2.x)에 적합 | 최신 MVC(Spring Boot 3.x) + Virtual Thread 최적화 가능
+
+<h2>1.2 Virtual Thread를 사용해야 하는 이유</h2>
+<p>본 프로젝트는 <strong>매칭 대기열 관리</strong>, <strong>면접 채팅</strong>, <strong>퀴즈 결과 저장</strong> 등</p>
+<p><strong>I/O 중심 작업이 주를 이루는 구조</strong>를 가지고 있습니다.</p>
+<p>전통적인 Platform Thread 기반 서버에서는 다음과 같은 한계가 존재합니다:</p>
+<ul>
+<li>요청 수 증가 시 OS 스레드 수가 증가하여 <strong>메모리 및 컨텍스트 스위칭 비용</strong> 증가</li>
+<li>Blocking I/O(DB 호출, MQ 접근 등) 중 스레드 낭비 발생</li>
+<li><strong>Throughput(처리량) 한계</strong>로 인해 고성능 서버를 구성하려면 복잡한 비동기 프로그래밍(WebFlux 등) 필요</li>
+</ul>
+<p>이에 비해 <strong>Virtual Thread</strong>는 다음과 같은 강점을 가집니다:</p>
+
+항목 | Platform Thread | Virtual Thread
+-- | -- | --
+생성 비용 | 높음 (OS 스레드) | 매우 낮음 (JVM 관리)
+블로킹 처리 | 스레드 전체 대기 | 블로킹 시 Unmount, Carrier Thread 반환
+처리량 | 스레드 수 제한 | 수십만 동시 요청 경량 처리 가능
+코드 복잡도 | 복잡한 비동기 패턴 필요 | 기존 MVC 스타일 그대로 유지 가능
+
+
+<hr>
+<h2>1.3 Virtual Thread 사용 시 주의사항 및 대응 전략</h2>
+
+위험 요소 | 예상 문제 | 대응 전략
+-- | -- | --
+DB 커넥션 풀 병목 | Connection Pool 고갈 | 커넥션 풀 크기 조정, Semaphore로 동시성 제한
+ThreadLocal 과다 사용 | 메모리 누수 위험 | 최소 사용, 종료 시 수동 clear
+Synchronized 블로킹 | Carrier Thread Pinning 발생 | ReentrantLock 사용, Lock-Free 자료구조 고려
+모니터링 복잡성 | Thread Dump 가독성 저하 | Virtual Thread 친화적 툴 사용(JFR 등), 필터링 스크립트 사용
+메모리 관리 | Stack 메모리 최적화 필요 | Heap 사용량 모니터링, 누수 감지 도구 활용
+
+
+<p>다만, 본 프로젝트는 서버 자원 효율성과 시스템 안정성을 모두 고려하여,</p>
+<p><strong>I/O 대기가 발생하는 작업(DB 접근, 매칭 완료 통지 등)에 한해 Virtual Thread를 적용하고,</strong></p>
+<p><strong>그 외 CPU 연산 중심 작업 및 시스템 Critical Section은 Platform Thread를 유지하는 하이브리드 스레드 전략을 채택합니다.</strong></p>
+<p>이를 통해 Virtual Thread의 경량성과 Platform Thread의 안정성을 모두 확보하고, 서비스 품질을 극대화합니다.</p>
+<hr>
+
+<h2>1.4 Spring Boot 버전</h2>
+<p>Java 21과의 호환성과 최신 기능 활용을 고려하여 <strong>Spring Boot 3.4.4</strong> 버전을 선택합니다.</p>
+<h3>Spring Boot 2.x vs 3.x 비교</h3>
+
+항목 | Spring Boot 3 | Spring Boot 2
+-- | -- | --
+출시일 | 2023년 11월 | 2018년 3월
+OSS 지원 기간 | 2025년 12월 (3.4.x 기준) | 종료 (2023년 6월)
+지원 Java 버전 | Java 17 이상 | Java 8 ~ 11
+기반 Spring 프레임워크 | Spring 6 | Spring 5
+EE 스펙 변경 | jakarta.* 적용 | javax.* 유지
+보안 프레임워크 | Spring Security 6 (OAuth2.1) | Spring Security 5 (OAuth2.0)
+Native Image 지원 | GraalVM 지원 | 지원되지 않음
+Virtual Thread 최적화 | 지원 (Tomcat/Undertow 대응) | 미지원
+
+
+<hr>
+
+<h2> 1.5 GC(Garbage Collection) 전략 </h2>
+
+본 프로젝트의 서버 구조는 다음과 같은 특성을 가집니다:
+
+- Spring Boot 기반의 매칭/채팅/퀴즈 처리 서버
+- Virtual Thread 대량 운용
+- CPU 집약보다는 I/O 중심
+- 장시간 지속 운영형 서비스
+
+이에 따라 적합한 GC를 선정합니다.
+
+---
+
+<h2>1.6 GC 종류 및 비교</h2>
+
+GC 종류 | 특징 | 장점 | 단점 | 추천 상황
+-- | -- | -- | -- | --
+Serial GC | 단일 스레드 GC | 메모리 적을 때 빠름 | STW 길어짐 | 소규모 배치 작업
+Parallel GC | 멀티 스레드 GC | Throughput 높음 | STW 길어질 수 있음 | 대규모 계산 서버
+G1GC | 영역별 관리, 예측 가능 | 짧은 STW, 안정적 | 튜닝 복잡 | 대규모 웹 서버 (SpringBoot 기본)
+ZGC | 저지연 GC | Pause 1~2ms 수준 | CPU 소모, 메모리 사용량 많음 | 초대규모 트래픽 서비스
+Shenandoah GC | 저지연 GC (Red Hat) | 낮은 Pause | HotSpot 전체 안정성은 ZGC 대비 낮음 | Red Hat 계열 서버
+
+
+<hr>
+<h2>1.7 우리 프로젝트에 적합한 GC 전략</h2>
+
+전략 | 이유
+-- | --
+초기 G1GC 사용 | Spring Boot 기본 설정, 짧은 STW, 안정적
+ZGC 고려 | 트래픽 폭증 시 극저지연 필요할 경우 고려
+Parallel/Serial/ShenandoahGC | 부적합 (Throughput 최적화 또는 레거시 환경에 적합)
+
+
+ 본 프로젝트는 초기에는 G1GC를 기본으로 사용하여 안정성과 성능을 모두 확보합니다.
+ 
+ 
+ 추후 서비스 확장 및 트래픽 증가로 인해 GC Pause time이 성능에 영향을 주는 경우,
+ 
+ **ZGC로 전환**을 고려합니다.
+ 
+
+---
+
+<h1>전체 최종 요약</h1>
+
+항목 | 선택 | 이유
+-- | -- | --
+Java 버전 | Java 21 | Virtual Thread 지원, 최신 LTS
+Spring Boot 버전 | 3.4.4 | Java 21 호환, 최신 기능, 안정성
+Virtual Thread 사용 | 사용 | 서버 자원 효율 + MVC 스타일 유지
+GC 전략 | 초기 G1GC, 이후 필요시 ZGC 고려 | 짧은 Pause time + 향후 확장성 대비
+
+
+<h1>2. 메시지 브로커 및 실시간 통신 방식 선정</h1>
+<h2>2.1 메시지 브로커 도입 필요성</h2>
+<p>본 프로젝트는 <strong>매칭 대기열 관리</strong>, <strong>매칭 결과 통지</strong>, <strong>면접 채팅</strong> 등 여러 기능을 제공하며,</p>
+<p>이러한 구조에서는 단순 요청-응답 기반 통신만으로 다음과 같은 한계가 발생할 수 있습니다:</p>
+<ul>
+<li>서버에 대한 반복적인 polling 요청으로 인한 부하 증가</li>
+<li>매칭 완료 시점에 대한 사용자 반응 지연</li>
+<li>확장성 있는 비동기 처리 아키텍처 부재</li>
+</ul>
+<p>이에 따라 <strong>메시지 브로커</strong>를 도입하여 다음과 같은 목표를 달성하고자 합니다.</p>
+<h3>메시지 브로커 도입 기대 효과</h3>
+<ol>
+<li><strong>실시간성 확보</strong>
+<ul>
+<li>매칭 완료 이벤트를 즉시 전달하여 사용자 경험(UX) 향상.</li>
+<li>서버 polling 부하 감소 및 응답 지연 최소화.</li>
+</ul>
+</li>
+<li><strong>비동기 처리 구조 강화</strong>
+<ul>
+<li>매칭, 면접 생성, 질문 생성 등 I/O 작업을 비동기 분리하여 서버 처리 효율 향상.</li>
+</ul>
+</li>
+<li><strong>시스템 유연성 및 확장성 확보</strong>
+<ul>
+<li>이벤트 기반(Event-driven Architecture) 흐름을 구축하여 서비스 기능 추가 및 확장에 용이.</li>
+</ul>
+</li>
+<li><strong>트래픽 분산 및 장애 대응성 향상</strong>
+<ul>
+<li>순간적인 트래픽 폭주 시에도 브로커를 통한 메시지 버퍼링으로 시스템 안정성 확보.</li>
+<li>서버 장애 발생 시에도 메시지 유실 없이 복구 가능.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2>2.2 메시지 브로커 선택: RabbitMQ vs Kafka</h2>
+<h3>RabbitMQ</h3>
+
+항목 | 내용
+-- | --
+기본 개념 | 전통적인 메시지 큐 시스템 (AMQP 프로토콜 기반)
+주요 특성 | 실시간성 강점, 메시지 유실 방지(ACK)
+지연 시간(Latency) | 매우 낮음 (ms 단위)
+설치/운영 난이도 | 상대적으로 단순
+적합한 용도 | 매칭 완료 알림, 주문 처리 등 빠른 전달이 중요한 경우
+
+<h3>Kafka</h3>
+
+항목 | 내용
+-- | --
+기본 개념 | 대규모 스트리밍 데이터 플랫폼
+주요 특성 | 초고처리량(Throughput), 데이터 내구성(Durability)
+지연 시간(Latency) | 낮지만 RabbitMQ보다 약간 큼
+설치/운영 난이도 | 높은 편 (분산 클러스터 + Zookeeper 운영 필요)
+적합한 용도 | 대규모 로그 수집, 대용량 이벤트 스트리밍 분석 등
+
+
+<h3>메시지 브로커 선택 결론</h3>
+
+항목 | 선택 | 사유
+-- | -- | --
+실시간 매칭 완료 통지 | RabbitMQ | 빠른 실시간 알림 및 이벤트 전달에 최적화
+운영 복잡도 최소화 | RabbitMQ | Kafka 대비 인프라 구성 간단
+초대규모 스트리밍 여부 | RabbitMQ | 초대규모 트래픽 요구사항 없음
+
+
+<p>따라서 본 프로젝트에서는 <strong>RabbitMQ</strong>를 메시지 브로커로 채택합니다.</p>
+<hr>
+
+<h2>2.3 실시간 통신 방식 선택: WebSocket vs Server-Sent Events (SSE)</h2>
+<h3>WebSocket</h3>
+
+항목 | 내용
+-- | --
+통신 방식 | 양방향 (Full Duplex)
+특징 | 클라이언트와 서버가 상호 실시간 통신 가능
+적합한 용도 | 채팅, 게임 서버 등 양방향 데이터 교환이 필요한 경우
+단점 | HTTP 기반 인프라 설정 복잡, 클라이언트 관리 부담 존재
+
+
+<hr>
+<h3>Server-Sent Events (SSE)</h3>
+
+항목 | 내용
+-- | --
+통신 방식 | 단방향 (Server → Client Push)
+특징 | 서버에서 클라이언트로 지속적으로 실시간 데이터 전송
+적합한 용도 | 실시간 알림, 상태 업데이트, 로그 스트리밍 등
+장점 | HTTP 기반이므로 인프라 복잡도 낮고 연결 안정성 우수
+
+
+<hr>
+### 실시간 통신 방식 선택 근거
+
+본 프로젝트에서는 다음과 같은 특성을 고려하였습니다:
+
+- **매칭 완료 알림**을 실시간으로 전달하는 것이 핵심이며,
+- **채팅 기능**은 제한적인 부가기능으로, 12시 이후 자동 종료되고 지속적인 대화가 필요하지 않음,
+- 클라이언트→서버 실시간 통신은 필수사항이 아님.
+
+따라서 WebSocket과 같은 무거운 양방향 통신 구조 대신,
+
+**SSE 기반의 단방향 Push 통신**을 도입하는 것이 더욱 합리적입니다.
+
+---
+
+결론적으로, 본 프로젝트에서는 **Server-Sent Events (SSE)** 를 이용하여 실시간 매칭 완료 알림을 제공합니다.
+
+---
+
+<h2>2.4 최종 선택 요약</h2>
+
+항목 | 선택 | 이유
+-- | -- | --
+메시지 브로커 | RabbitMQ | 실시간 이벤트 처리 최적화, 인프라 복잡도 최소화
+실시간 통신 방식 | Server-Sent Events (SSE) | 매칭 완료 알림 중심, 서버→클라이언트 단방향 통신 적합
 
 
 <p>본 프로젝트는 실시간 매칭 완료 알림 및 효율적인 비동기 처리를 위해</p>
@@ -380,4 +608,55 @@ GET /actuator/metrics
 </code></pre>
 </li>
 </ul>
-<!-- notionvc: a1af2c42-cda3-4367-a0c8-8c95222ee2be -->
+<h1>의존성 리스트</h1>
+<pre><code class="language-docker">// Spring Boot Starters for core functionalities
+implementation 'org.springframework.boot:spring-boot-starter-web'               // Spring MVC + Tomcat (SSE 포함)
+implementation 'org.springframework.boot:spring-boot-starter-websocket'         // WebSocket + STOMP 지원 (채팅 실시간 통신)
+implementation 'org.springframework.boot:spring-boot-starter-security'          // Spring Security (기본 보안)
+implementation 'org.springframework.boot:spring-boot-starter-oauth2-client'     // OAuth2 클라이언트 (소셜 로그인 등)
+implementation 'org.springframework.boot:spring-boot-starter-oauth2-resource-server' // (필요 시) OAuth2 리소스 서버(JWT 인증)
+implementation 'org.springframework.boot:spring-boot-starter-data-jpa'          // JPA + Hibernate (RDS 연동)
+implementation 'org.springframework.boot:spring-boot-starter-amqp'             // Spring AMQP (RabbitMQ 연동)
+
+// Database driver (RDS용 - 예: MySQL 사용 시)
+implementation 'mysql:mysql-connector-java:8.3.0'    // MySQL Connector/J (최신 버전 예시)
+// QueryDSL
+implementation 'com.querydsl:querydsl-jpa:5.0.0:jakarta'
+annotationProcessor 'com.querydsl:querydsl-apt:5.0.0:jakarta'
+annotationProcessor 'jakarta.annotation:jakarta.annotation-api'     // (추가 필요 시)
+annotationProcessor 'jakarta.persistence:jakarta.persistence-api'    // (추가 필요 시)
+
+// Caching and in-memory data
+implementation 'org.springframework.boot:spring-boot-starter-data-redis'        // Redis 연동 (캐시/세션/실시간 처리)
+
+// AWS SDK for S3 (and other AWS services if needed)
+implementation 'software.amazon.awssdk:s3:2.31.16'   // AWS SDK v2 for Amazon S3 (최신 버전)
+
+// Resilience4j for fault tolerance
+implementation 'io.github.resilience4j:resilience4j-spring-boot3:2.3.0'         // Resilience4j (레이트리미터, 서킷브레이커 등)
+
+// Database migration tool
+implementation 'org.flywaydb:flyway-core:10.20.0'    // Flyway (DB 마이그레이션 관리)
+
+// Monitoring and observability
+implementation 'org.springframework.boot:spring-boot-starter-actuator'          // Spring Boot Actuator (모니터링/메트릭)
+implementation 'io.micrometer:micrometer-registry-prometheus'                  // (선택) Prometheus 연동용 Micrometer Registry
+
+// API documentation
+implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.7.0'        // SpringDoc OpenAPI + Swagger UI (API 문서)
+
+// 개발 편의성
+implementation 'org.projectlombok:lombok:1.18.30'
+annotationProcessor 'org.projectlombok:lombok:1.18.30'
+
+// 통합 테스트
+testImplementation 'org.testcontainers:junit-jupiter:1.19.3'
+testImplementation 'org.testcontainers:mysql:1.19.3'
+
+// 서버 입력 검증
+implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+// 개발환경 리로드 (선택)
+developmentOnly 'org.springframework.boot:spring-boot-devtools'
+</code></pre>
+<!-- notionvc: 70b00f54-83f8-4edd-a3e8-3bd8133a7d54 -->
