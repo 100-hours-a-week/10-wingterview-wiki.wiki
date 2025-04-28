@@ -128,13 +128,15 @@ FE 프레임워크 | `React`(v19) + `Typescript`(v.5) + `Vite`(v6) | - 동적 �
 폼 관리 | `React Hook Form` (v.7.50.0) | - 불필요한 리렌더링 최소화로 성능 최적화 <br/>  - 폼 유효성 검증 & 상태 관리 편리함
 Data Fetching | `Tanstack Query` (v.5.36.0) | - 서버 상태 관리 및 자동 캐싱 기능 <br/>  - 데이터 상태(로딩, 에러, 성공) 관리 간소화 
 
-| 기술 영역 | 선택한 기술 | 선택 이유 및 장점 |
-|:--------|:----------|:----------------|
-| AI 서버 및 서빙 | `FastAPI` + `vLLM` | - 경량, 고성능 API 서버(FastAPI)로 API 요청 관리<br>- vLLM 기반 초고속 LLM 추론 서빙 (PagedAttention 활용)<br>- 대규모 동시 요청 처리에 최적화 |
-| 체인 구성 및 관리 | `LangChain` | - 프롬프트, 메모리, 체인 구성 등 모듈화된 구성 지원<br>- 복잡한 LLM 워크플로우 관리 최적화 |
-| 벡터 데이터베이스 | `ChromaDB` | - 빠른 벡터 검색 및 간편한 통합 지원<br>- 서버리스 및 온프레미스 환경 모두 대응 가능 |
-| LLM 평가 및 모니터링 | `LangSmith` + `Langfuse` | - LangChain 체인/Agent 성능 모니터링 (LangSmith)<br>- 실시간 응답 품질 및 트레이스 기반 상세 모니터링 (Langfuse)<br>- 사용자 행동/실패율/지연시간 통합 추적 가능 |
-| 사전학습 모델 소스 | `Hugging Face` | - 다양한 오픈소스 LLM 및 체크포인트 접근 가능<br>- Transformers, Diffusers 등 라이브러리 생태계 풍부 |
+### AI
+
+기술 영역 | 선택한 기술 | 선택 이유 및 장점 
+-- | -- | --
+AI 서버 및 서빙 | `FastAPI` + `vLLM` | - 경량, 고성능 API 서버(FastAPI)로 API 요청 관리<br>- vLLM 기반 초고속 LLM 추론 서빙 (PagedAttention 활용)<br>- 대규모 동시 요청 처리에 최적화 
+체인 구성 및 관리 | `LangChain` | - 프롬프트, 메모리, 체인 구성 등 모듈화된 구성 지원<br>- 복잡한 LLM 워크플로우 관리 최적화 
+벡터 데이터베이스 | `ChromaDB` | - 빠른 벡터 검색 및 간편한 통합 지원<br>- 서버리스 및 온프레미스 환경 모두 대응 가능 
+LLM 평가 및 모니터링 | `LangSmith` + `Langfuse` | - LangChain 체인/Agent 성능 모니터링 (LangSmith)<br>- 실시간 응답 품질 및 트레이스 기반 상세 모니터링 (Langfuse)<br>- 사용자 행동/실패율/지연시간 통합 추적 가능 
+사전학습 모델 소스 | `Hugging Face` | - 다양한 오픈소스 LLM 및 체크포인트 접근 가능<br>- Transformers, Diffusers 등 라이브러리 생태계 풍부 
 
 
 | 분류     | 기술 |
