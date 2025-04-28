@@ -6,7 +6,7 @@
 <br />
 
 ## 설계 
-- [1단계 : 기술 스택 설계](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/%5BFE%5D-1%EB%8B%A8%EA%B3%84-:-%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D-%EC%84%A4%EA%B3%84)
+- [1단계 : 기술 스택 설계](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/%5BFE%5D-1%EB%8B%A8%EA%B3%84:-%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D-%EC%84%A4%EA%B3%84)
 - [2단계 : 유저 플로우 차트](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/%5BFE%5D-2%EB%8B%A8%EA%B3%84:-%EC%9C%A0%EC%A0%80-%ED%94%8C%EB%A1%9C%EC%9A%B0-%EC%B0%A8%ED%8A%B8)
 
 ## 목차
