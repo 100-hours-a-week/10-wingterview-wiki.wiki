@@ -147,7 +147,37 @@
 --- 
 ## 1-4. API 요청 구조도
 
-![Editor _ Mermaid Chart-2025-04-22-084546](https://github.com/user-attachments/assets/51e1eadf-c0f3-4341-9bca-3372e7dc06b6)
+```mermaid
+sequenceDiagram
+    participant 사용자 as 사용자 (브라우저)
+    participant 프론트 as 프론트엔드
+    participant 백엔드 as 백엔드 서버
+    participant AI서버 as AI 서버 (FastAPI)
+    participant LLM as vLLM 엔진 (LLM 모델)
+    사용자->>프론트: 선택 질문 클릭 + 키워드 입력
+    프론트->>백엔드: HTTP 요청 (interview_id + selected_question + keyword)
+    백엔드->>백엔드: OAuthKey로 면접자 user 정보 조회
+    백엔드->>백엔드: user 테이블에서 is_ai_interviewee 확인
+    백엔드->>백엔드: 기존 question_options 조회 (is_passed = true)
+    백엔드->>백엔드: 이전 질문 목록 추출
+    백엔드->>백엔드: selected_question, keyword 저장
+    alt AI 면접자인 경우
+        백엔드->>AI서버: interview_id + selected_question + keyword 전송
+        AI서버->>AI서버: 프롬프트 구성
+        AI서버->>LLM: 프롬프트 기반 LLM 호출
+    else 일반 면접자인 경우
+        백엔드->>AI서버: 이전 질문 목록 + interview_id + selected_question + keyword 전송
+        AI서버->>AI서버: 프롬프트 구성
+        AI서버->>LLM: 프롬프트 기반 LLM 호출
+    end
+    LLM-->>AI서버: 꼬리질문 생성 응답 (1개 또는 4개)
+    AI서버-->>백엔드: 생성된 질문 응답 (1개 또는 4개)
+    백엔드->>백엔드: question_options 저장 (is_passed=false)
+    백엔드->>백엔드: 이전 질문 세트 is_passed=true 처리
+    백엔드-->>프론트: 질문 1개 또는 4개 응답
+    프론트-->>사용자: UI에 질문 1개 또는 4개 표시
+
+```
 
 ---
 <br>
