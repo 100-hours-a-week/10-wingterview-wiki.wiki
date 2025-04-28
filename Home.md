@@ -57,7 +57,7 @@
 <table>
 <thead>
   <tr>
-    <th align="center">AI (팀장)</th>
+    <th align="center">🩷팀장🩷 AI</th>
     <th align="center">AI</th>
     <th align="center">AI</th>
     <th align="center">FRONTEND</th>
@@ -67,60 +67,48 @@
   </tr>
 </thead>
   <tr>
+    <th align="center"><a href="https://github.com/sde00">eunice.song</a></th>
+    <th align="center"><a href="https://github.com/tykong08">tommy.kong</a></th>
+    <th align="center"><a href="https://github.com/chan-980730">david.lee</a></th>
+    <th align="center"><a href="https://github.com/devjoylee">joy.lee</a></th>
+    <th align="center"><a href="https://github.com/imleokkkk">leo.kim</a></th>
+    <th align="center"><a href="https://github.com/year99">ken.kim</a></th>
+    <th align="center"><a href="https://github.com/kim-jihoo">jihoo.kim</a></th>
+  </tr>
+  <tr>
     <td align="center">
       <a href="https://github.com/sde00">
-        <img src="https://avatars.githubusercontent.com/sde00" width="100px;" heightalt="" /><br />
-        <sub>
-          <b>eunice(송동은)</b><br />
-        </sub>
+        <img src="https://avatars.githubusercontent.com/sde00" width="100px;" heightalt="" />
       </a>
     </td>
     <td align="center">
       <a href="https://github.com/tykong08">
-        <img src="https://avatars.githubusercontent.com/tykong08" width="100px;" alt="" /><br />
-        <sub>
-          <b>tommy(공태영)</b><br />
-        </sub>
+        <img src="https://avatars.githubusercontent.com/tykong08" width="100px;" alt="" />
       </a>
     </td>
     <td align="center">
       <a href="https://github.com/chan-980730">
-        <img src="https://avatars.githubusercontent.com/chan-980730" width="100px;" alt="" /><br />
-        <sub>
-          <b>david(이성찬)</b><br />
-        </sub>
+        <img src="https://avatars.githubusercontent.com/chan-980730" width="100px;" alt="" />
       </a>
     </td>
     <td align="center">
       <a href="https://github.com/devjoylee">
-        <img src="https://avatars.githubusercontent.com/devjoylee" width="100px;" alt="" /><br />
-        <sub>
-          <b>joy(이주영)</b><br />
-        </sub>
+        <img src="https://avatars.githubusercontent.com/devjoylee" width="100px;" alt="" />
       </a>
     </td>
     <td align="center">
       <a href="https://github.com/imleokkkk">
-        <img src="https://avatars.githubusercontent.com/imleokkkk" width="100px;" alt="" /><br />
-        <sub>
-          <b>leo(김광현)</b><br />
-        </sub>
+        <img src="https://avatars.githubusercontent.com/imleokkkk" width="100px;" alt="" />
       </a>
     </td>
     <td align="center">
       <a href="https://github.com/year99">
-        <img src="https://avatars.githubusercontent.com/year99" width="100px;" alt="" /><br />
-        <sub>
-          <b>ken(김성년)</b><br />
-        </sub>
+        <img src="https://avatars.githubusercontent.com/year99" width="100px;" alt="" />
       </a>
     </td>
     <td align="center">
       <a href="https://github.com/kim-jihoo">
-        <img src="https://avatars.githubusercontent.com/kim-jihoo" width="100px;" alt="" /><br />
-        <sub>
-          <b>jihoo(김지후)</b><br />
-        </sub>
+        <img src="https://avatars.githubusercontent.com/kim-jihoo" width="100px;" alt="" />
       </a>
     </td>
   </tr>
