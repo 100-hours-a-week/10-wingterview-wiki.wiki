@@ -132,7 +132,7 @@ Data Fetching | `Tanstack Query` (v.5.36.0) | - 서버 상태 관리 및 자동 
 | 분류     | 기술 |
 | -------- | ---- |
 | Backend  |      |
-| AI       |   FastAPI, LangChain, ChromaDB, LangSmith  |
+| AI       |   FastAPI, LangChain, ChromaDB, LangSmith <br> 모델 :   |
 | DevOps   |   AWS(EC2, Route53, S3, MySQL), GCP, Git, Github  |
 
 <br>
