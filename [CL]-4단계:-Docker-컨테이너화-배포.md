@@ -20,7 +20,7 @@
 </ul>
 
 <h3>1.4. 시스템 아키텍처</h3>
-<img width="1333" alt="Image" src="https://github.com/user-attachments/assets/9ff018a6-4ed9-48f7-b2fb-8b550fa2fd87" />
+<img width="1333" alt="Image" src="https://github.com/user-attachments/assets/d318c331-f8f4-4dee-b281-e69700312950" />
 
 <h3>1.5. 3티어 각 계층 설명</h3>
 <ol>
