@@ -21,7 +21,6 @@
 
 <h3>1.4. 시스템 아키텍처</h3>
 
-<img width="1000" alt="Image" src="https://github.com/user-attachments/assets/4af719e1-a454-4c2a-917c-59939a61b053" />
 
 
 <h3>1.5. 3티어 각 계층 설명</h3>
