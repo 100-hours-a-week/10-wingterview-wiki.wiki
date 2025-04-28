@@ -7,29 +7,31 @@
 ## 1. 확장성을 고려한 배포 아키텍처
 
 ```mermaid
-graph LR
+flowchart LR
     User -->|HTTP 요청| API_Gateway(API Gateway / Load Balancer);
-    API_Gateway --> LLM_Service1(LLM Model Server Instance 1);
-    API_Gateway --> LLM_Service2(LLM Model Server Instance 2);
-    API_Gateway --> LLM_ServiceN(LLM Model Server Instance N);
+
+    API_Gateway --> LLM_Question(LLM Model Server - 질문 생성);
+    API_Gateway --> LLM_Quiz(LLM Model Server - 퀴즈 생성);
+    API_Gateway --> LLM_Feedback(LLM Model Server - 면접 피드백);
 
     subgraph "Auto Scaling Group (ASG) / Deployment Group"
-        LLM_Service1;
-        LLM_Service2;
-        LLM_ServiceN;
+        LLM_Question;
+        LLM_Quiz;
+        LLM_Feedback;
     end
 
     ASG_Controller(Auto Scaling Controller) -- 모니터링 --> Infra_Metrics(CPU/Memory/Request Queue/Latency);
-    ASG_Controller -- 인스턴스 확장/축소 --> LLM_Service1;
-    ASG_Controller -- 인스턴스 확장/축소 --> LLM_Service2;
-    ASG_Controller -- 인스턴스 확장/축소 --> LLM_ServiceN;
+    ASG_Controller -- 스케일링 --> LLM_Question;
+    ASG_Controller -- 스케일링 --> LLM_Quiz;
+    ASG_Controller -- 스케일링 --> LLM_Feedback;
 
-    LLM_Service1 -->|애플리케이션 로그/모델 메트릭| Monitoring_System(Prometheus + Grafana);
-    LLM_Service2 -->|애플리케이션 로그/모델 메트릭| Monitoring_System;
-    LLM_ServiceN -->|애플리케이션 로그/모델 메트릭| Monitoring_System;
+    LLM_Question -->|모델 메트릭 및 로그| Monitoring_System(Prometheus + Grafana);
+    LLM_Quiz -->|모델 메트릭 및 로그| Monitoring_System;
+    LLM_Feedback -->|모델 메트릭 및 로그| Monitoring_System;
 
-    LLM_Service1 -->|LLM 요청/응답 모니터링| Langfuse(Langfuse for 면접 질문 생성/퀴즈 생성);
-    LLM_Service2 -->|LLM 요청/응답 모니터링| Langsmith(Langsmith for 면접 피드백);
+    LLM_Question -->|LLM 요청/응답 모니터링| Langfuse(Langfuse for 질문 생성);
+    LLM_Quiz -->|LLM 요청/응답 모니터링| Langfuse_Quiz(Langfuse for 퀴즈 생성);
+    LLM_Feedback -->|LLM 요청/응답 모니터링| Langsmith(Langsmith for 면접 피드백);
 
     Monitoring_System --> Dashboard(Grafana Dashboard 및 알림 시스템);
 ```
