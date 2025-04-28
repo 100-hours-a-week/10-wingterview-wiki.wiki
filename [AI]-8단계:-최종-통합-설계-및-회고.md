@@ -15,38 +15,49 @@ graph TD
     end
 
     subgraph "Service Layer"
-        LB --> APIServer[핵심 서비스 API];
-        APIServer --> Auth[인증/인가 서비스];
-        APIServer --> ModelRouter[모델 라우팅/오케스트레이션];
+        LB --> APIServer[핵심 서비스 API 서버 (FastAPI)];
+        APIServer --> AuthService[OAuth 인증 및 사용자 관리];
+        APIServer --> InterviewService[1:1 면접 매칭 및 진행];
+        APIServer --> QuizService[복습 퀴즈 제공 및 통계];
+        APIServer --> ChatService[1:1 채팅 관리];
+        APIServer --> FeedbackService[AI 기반 피드백 저장];
     end
 
-    subgraph "AI/ML Core"
-        ModelRouter --> ModuleA[모델 서빙 모듈 A];
-        ModelRouter --> ModuleB[모델 서빙 모듈 B];
-        ModuleB --> VectorDB[(Vector DB)];
-        ModuleB --> KnowledgeBase[지식 베이스];
+    subgraph "AI Core"
+        APIServer --> ModelRouter[AI 요청 라우터];
+        ModelRouter --> QuestionGenLLM[면접 질문/꼬리 질문 생성 LLM];
+        ModelRouter --> QuizGenLLM[퀴즈 생성 LLM];
+        ModelRouter --> STTFeedbackLLM[STT 음성 피드백 요약 LLM];
+        ModelRouter --> VectorDB[(벡터DB: ChromaDB)];
+        ModelRouter --> LangfuseMonitor[Langfuse 모니터링];
     end
 
     subgraph "Data Layer"
-        APIServer --> DB[(Application DB)];
-        ModuleA --> DataPipeline[데이터 파이프라인/검증];
-        ModuleB --> DataPipeline;
-        DataPipeline --> DataSource[원본 데이터 소스];
+        APIServer --> RDS[(MySQL RDS - Application DB)];
+        APIServer --> ObjectStorage[(S3 - 이미지/음성 파일)];
     end
 
-    %% Monitoring as a separate, top-level concern
+    subgraph "Deployment & Infra"
+        Jenkins[Jenkins CI/CD 서버] --> DockerRegistry[(Docker 이미지 레지스트리)];
+        DockerRegistry --> ECS[(ECS / EC2 컨테이너 배포)];
+        ECS --> APIServer;
+        ECS --> QuestionGenLLM;
+        ECS --> QuizGenLLM;
+        ECS --> STTFeedbackLLM;
+    end
+
     subgraph "Monitoring"
-         direction LR %% Optional: Change direction for monitoring layout
-         MonitoringSystem[모니터링 시스템];
+        Prometheus[Prometheus 모니터링] --> Grafana[Grafana 대시보드];
+        ECS -.-> Prometheus;
+        APIServer -.-> LangfuseMonitor;
+        ModelRouter -.-> LangfuseMonitor;
     end
 
-    %% Connections to Monitoring System
-    LB -.-> MonitoringSystem;
-    APIServer -.-> MonitoringSystem;
-    ModelRouter -.-> MonitoringSystem;
-    ModuleA -.-> MonitoringSystem;
-    ModuleB -.-> MonitoringSystem;
-```
+    subgraph "Security & Secrets"
+        SecretsManager[AWS Secrets Manager];
+        Jenkins --> SecretsManager;
+        APIServer --> SecretsManager;
+    end```
 
 ### 주요 구성 요소 및 연동 설명
 
