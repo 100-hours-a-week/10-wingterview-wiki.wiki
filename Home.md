@@ -135,7 +135,7 @@
 | Frontend |      |
 | Backend  |      |
 | AI       |      |
-| DevOps   |      |
+| DevOps   |   AWS(EC2, Route53, S3, MySQL), GCP, Git, Github  |
 
 <br>
 
