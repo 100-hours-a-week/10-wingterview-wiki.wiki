@@ -132,11 +132,12 @@ Data Fetching | `Tanstack Query` (v.5.36.0) | - 서버 상태 관리 및 자동 
 
 기술 영역 | 선택한 기술 | 선택 이유 및 장점 
 -- | -- | --
-AI 서버 및 서빙 | `FastAPI` + `vLLM` | - 경량, 고성능 API 서버(FastAPI)로 API 요청 관리<br>- vLLM 기반 초고속 LLM 추론 서빙 (PagedAttention 활용)<br>- 대규모 동시 요청 처리에 최적화 
-체인 구성 및 관리 | `LangChain` | - 프롬프트, 메모리, 체인 구성 등 모듈화된 구성 지원<br>- 복잡한 LLM 워크플로우 관리 최적화 
-벡터 데이터베이스 | `ChromaDB` | - 빠른 벡터 검색 및 간편한 통합 지원<br>- 서버리스 및 온프레미스 환경 모두 대응 가능 
-LLM 평가 및 모니터링 | `LangSmith` + `Langfuse` | - LangChain 체인/Agent 성능 모니터링 (LangSmith)<br>- 실시간 응답 품질 및 트레이스 기반 상세 모니터링 (Langfuse)<br>- 사용자 행동/실패율/지연시간 통합 추적 가능 
-사전학습 모델 소스 | `Hugging Face` | - 다양한 오픈소스 LLM 및 체크포인트 접근 가능<br>- Transformers, Diffusers 등 라이브러리 생태계 풍부 
+개발 언어 | `Python`(3.11.12) | - 주요 컴포넌트 기반 언어<br>-빠른 서버 개발 및 AI 모델 서빙 최적화 지원
+AI 서버 및 서빙 | `FastAPI`(0.115.9) + `vLLM`(0.8.4) | - 경량, 고성능 API 서버(FastAPI)로 API 요청 관리<br>- vLLM 기반 초고속 LLM 추론 서빙 (PagedAttention 활용)<br>- 대규모 동시 요청 처리에 최적화 
+체인 구성 및 관리 | `LangChain`(0.3.24) | - 프롬프트, 메모리, 체인 구성 등 모듈화된 구성 지원<br>- 복잡한 LLM 워크플로우 관리 최적화 
+벡터 데이터베이스 | `ChromaDB`(1.0.7) | - 빠른 벡터 검색 및 간편한 통합 지원<br>- 서버리스 및 온프레미스 환경 모두 대응 가능 
+LLM 평가 및 모니터링 | `LangSmith`(0.3.33) + `Langfuse`(2.60.3) | - LangChain 체인/Agent 성능 모니터링 (LangSmith)<br>- 실시간 응답 품질 및 트레이스 기반 상세 모니터링 (Langfuse)<br>- 사용자 행동/실패율/지연시간 통합 추적 가능 
+사전학습 모델 소스 | `Hugging Face Transformers`(4.51.3) | - 최신 llm 모델 지원<br>-vllm과 연동 호환성
 
 
 | 분류     | 기술 |
