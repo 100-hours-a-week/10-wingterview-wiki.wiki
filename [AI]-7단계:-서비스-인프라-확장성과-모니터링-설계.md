@@ -14,7 +14,7 @@ flowchart LR
     API_Gateway --> LLM_Quiz(LLM Model Server - 퀴즈 생성);
     API_Gateway --> LLM_Feedback(LLM Model Server - 면접 피드백);
 
-    subgraph "Auto Scaling Group (ASG) / Deployment Group"
+    subgraph "Auto Scaling Group (ASG)"
         LLM_Question;
         LLM_Quiz;
         LLM_Feedback;
