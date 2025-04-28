@@ -352,28 +352,74 @@ $$\text{Overall Accuracy} = \frac{\text{Similar Accuracy} \times 15 + \text{Diss
 
 2. AI 기반 복습 퀴즈 제공
 
-* **문서 처리:** [원본 문서를 검색 가능한 단위로 처리하는 방식을 설명합니다.]
-    * **청킹(Chunking) 전략:** [예: 고정 크기 청킹 (512 토큰), 문단 단위 청킹, 재귀적(Recursive) 청킹]
-    * **중첩(Overlap):** [예: 청크 간 64 토큰 중첩]
-* **임베딩(Embedding):** [문서 청크와 사용자 질의를 벡터로 변환하는 방식을 설명합니다.]
-    * **사용 모델:** [예: `sentence-transformers/paraphrase-multilingual-mpnet-base-v2`, OpenAI `text-embedding-ada-002`, 사내 파인튜닝 임베딩 모델]
-    * **임베딩 생성 시점:** [예: 데이터 인덱싱 시점에 문서 임베딩 생성, 사용자 요청 시점에 질의 임베딩 생성]
-* **인덱싱(Indexing):** [생성된 벡터 임베딩을 저장하고 검색 가능하게 만드는 방법을 설명합니다.]
-    * **사용 도구/라이브러리:** [예: FAISS, Annoy, ScaNN, Pinecone, Milvus, OpenSearch/Elasticsearch k-NN]
-    * **인덱스 종류:** [예: Flat L2, HNSW, IVF]
-    * **업데이트 주기:** [예: 매일 새벽 배치 처리, 실시간 업데이트 (지원 시)]
-* **검색 방식:** [사용자 질의가 주어졌을 때 관련 문서를 찾는 방법을 설명합니다.]
-    * **유사도 측정:** [예: 코사인 유사도 (Cosine Similarity), 내적 (Dot Product)]
-    * **검색 쿼리 생성:** [예: 사용자 질문 직접 임베딩, HyDE (Hypothetical Document Embeddings) 기법 적용, 키워드 추출 후 추가 검색]
-    * **검색 결과 필터링/랭킹:** [예: 유사도 점수 기반 상위 K개 추출, MMR (Maximal Marginal Relevance) 적용]
-* **검색 쿼리 예시:**
-    ```
-    사용자 질문: "A 제품의 최신 펌웨어 버전은 무엇인가요?"
-    -> 임베딩 모델 통과
-    -> 생성된 쿼리 벡터: [0.12, -0.34, ..., 0.56]
-    -> 벡터 DB에서 유사 벡터 검색 (Top-K=3)
-    -> 관련 문서 청크 3개 반환
-    ```
+* 문서 처리
+
+* 청킹(Chunking) 전략
+    * 기본: 문단 단위 청킹 (Markdown, HTML 구조 유지)
+    * 보완: 재귀적 청킹 (Recursive Chunking)
+        * 텍스트 길이 초과 시 문장 단위 재분할
+    * 청크 간 중첩: 64 토큰 오버랩 적용
+
+* 청킹 대상
+    * GitHub 면접 질문 아카이브 (Markdown)
+    * 기술 뉴스 및 블로그 (HTML)
+    * 퀴즈 예시 csv
+
+* 임베딩(Embedding)
+    * 사용 모델
+        * 기본 모델: `intfloat/e5-small-v2`
+        * 사용 이유 : 다중언어 임베딩 방식이라 영어와 한국어 데이터를 모두 임베딩 가능 
+
+* 임베딩 생성 시점
+    * 문서 임베딩: 데이터 등록 또는 갱신 시 생성
+    * 퀴즈 임베딩: 사용자 면접 내용을 조회하여 큐 방식 생성
+
+* 임베딩 입력 형식
+    * 문서: `passage: {text}`
+    * 질문: `query: {question}`
+
+* 인덱싱(Indexing)
+
+* 사용 도구
+    * 벡터 데이터베이스: ChromaDB
+
+* 인덱스 종류
+    * 기본 인덱스: HNSW (Hierarchical Navigable Small World) -> 수정 필요
+
+* 메타데이터 필드
+    * `type`, `job`, `source`, `language`, `created_at` 등
+
+* 업데이트 주기
+    * 뉴스/블로그: 3개월 단위으로 수동 없데이트
+
+* 검색(Search)
+    * 유사도 측정
+        * Cosine Similarity
+
+    * 검색 쿼리 생성
+        * 기본: 사용자 질문을 직접 임베딩
+        * 확장: HyDE (Hypothetical Document Embeddings) 기법 적용 가능 -> 추후 적용
+
+    * 검색 결과 필터링 및 랭킹
+        * 메타데이터 기반 필터링 지원 (예: `job="AI"`, `source="blog"`)
+        * 기본: 유사도 점수 상위 Top*K 추출
+        * 확장: MMR (Maximal Marginal Relevance) 적용 가능
+
+    * 검색 쿼리 예시
+  ```yaml
+  사용자 질문: "클라우드 아키텍처 설계 시 고려해야 할 점은 무엇인가요?"
+
+  → e5-multilingual로 임베딩
+  → 생성된 쿼리 벡터: [0.12, -0.34, ..., 0.56]
+  → Chroma에서 벡터 유사도 Top-K=3 검색
+  → 메타데이터 필터: source ∈ {"wiki", "github"}, language = "ko"
+  → 반환 문서 청크:
+    1. 클라우드 설계는 가용성, 확장성, 비용이 핵심이다...
+    2. AWS에서는 각 리전을 나누어 분산시킨다...
+    3. 면접에서 자주 묻는 질문: 클라우드 컴퓨팅이란?
+  → PromptBuilder로 연결 후 LLM 입력
+  → 한국어 꼬리질문 생성
+  ```
 
 * 전체 구성 흐름 요약
   ```mermaid
