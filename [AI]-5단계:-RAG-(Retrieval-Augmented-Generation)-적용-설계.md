@@ -383,7 +383,7 @@ $$\text{Overall Accuracy} = \frac{\text{Similar Accuracy} \times 15 + \text{Diss
       D3[퀴즈 예시 데이터셋 csv] --> Chunking
       Chunking -->|64-token overlap| Embedding
       Embedding -->|passage: text| Chroma[ChromaDB]
-      User I.C[User Interview Contents : Korean] -->|query: text| Embedding2[임베딩 → 쿼리 벡터]
+      UserI.C[User Interview Contents : Korean] -->|query: text| Embedding2[임베딩 → 쿼리 벡터]
       Embedding2 --> Chroma
       Chroma --> TopK[Top-K 검색 결과 반환]
       TopK --> PromptBuilder
