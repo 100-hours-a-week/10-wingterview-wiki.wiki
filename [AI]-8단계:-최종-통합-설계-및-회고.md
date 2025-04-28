@@ -9,55 +9,49 @@
 아래는 모든 설계 단계의 결과물을 통합하여 구성한 최종 서비스 아키텍처 다이어그램입니다.
 
 ```mermaid
-graph TD
-    subgraph "User Facing"
-        User[사용자] --> LB[API Gateway / Load Balancer];
+flowchart TB
+    UserRequest[사용자 요청]
+
+    subgraph "API Server - AI Routing"
+        ModelRouter[ModelRouter: AI 요청 라우터]
+        ModelRouter --> QuestionGenService[면접 문제 생성 API]
+        ModelRouter --> QuizGenService[복습 퀴즈 생성 API]
+        ModelRouter --> STTFeedbackService[음성 피드백 생성 API]
     end
 
-    subgraph "Service Layer"
-        LB --> APIServer[핵심 서비스 API 서버 (FastAPI)];
-        APIServer --> AuthService[OAuth 인증 및 사용자 관리];
-        APIServer --> InterviewService[1:1 면접 매칭 및 진행];
-        APIServer --> QuizService[복습 퀴즈 제공 및 통계];
-        APIServer --> ChatService[1:1 채팅 관리];
-        APIServer --> FeedbackService[AI 기반 피드백 저장];
+    subgraph "Vector Search (RAG)"
+        ChromaDB[ChromaDB: 면접 질문 유사도 검색]
     end
 
-    subgraph "AI Core"
-        APIServer --> ModelRouter[AI 요청 라우터];
-        ModelRouter --> QuestionGenLLM[면접 질문/꼬리 질문 생성 LLM];
-        ModelRouter --> QuizGenLLM[퀴즈 생성 LLM];
-        ModelRouter --> STTFeedbackLLM[STT 음성 피드백 요약 LLM];
-        ModelRouter --> VectorDB[(벡터DB: ChromaDB)];
-        ModelRouter --> LangfuseMonitor[Langfuse 모니터링];
+    subgraph "LLM Instances"
+        QuestionGenService --> QuestionGenLLM[질문 생성 LLM : vLLM]
+        QuizGenService --> QuizGenLLM[복습 퀴즈 생성 LLM : vLLM]
+        STTFeedbackService --> STTFeedbackLLM[STT 피드백 생성 LLM : vLLM]
     end
 
-    subgraph "Data Layer"
-        APIServer --> RDS[(MySQL RDS - Application DB)];
-        APIServer --> ObjectStorage[(S3 - 이미지/음성 파일)];
-    end
-
-    subgraph "Deployment & Infra"
-        Jenkins[Jenkins CI/CD 서버] --> DockerRegistry[(Docker 이미지 레지스트리)];
-        DockerRegistry --> ECS[(ECS / EC2 컨테이너 배포)];
-        ECS --> APIServer;
-        ECS --> QuestionGenLLM;
-        ECS --> QuizGenLLM;
-        ECS --> STTFeedbackLLM;
+    subgraph "S3 Storage"
+        STTFeedbackService --> S3Bucket[S3 버킷: 음성 파일 저장 및 조회]
     end
 
     subgraph "Monitoring"
-        Prometheus[Prometheus 모니터링] --> Grafana[Grafana 대시보드];
-        ECS -.-> Prometheus;
-        APIServer -.-> LangfuseMonitor;
-        ModelRouter -.-> LangfuseMonitor;
+        QuestionGenLLM -.-> Langfuse[Langfuse: 질문 생성 추적]
+        QuizGenLLM -.-> Langfuse[Langfuse: 퀴즈 생성 추적]
+        STTFeedbackLLM -.-> Langsmith[Langsmith: 음성 피드백 추적]
     end
 
-    subgraph "Security & Secrets"
-        SecretsManager[AWS Secrets Manager];
-        Jenkins --> SecretsManager;
-        APIServer --> SecretsManager;
-    end```
+    subgraph "Deployment (Infra)"
+        Jenkins[Jenkins CI/CD 서버] --> DockerRegistry[Docker 이미지 레지스트리]
+        DockerRegistry --> ECSCluster[ECS / EC2 클러스터]
+        ECSCluster --> QuestionGenLLM
+        ECSCluster --> QuizGenLLM
+        ECSCluster --> STTFeedbackLLM
+    end
+
+    %% 흐름 연결
+    UserRequest --> ModelRouter
+    QuestionGenService --> ChromaDB
+    QuizGenService --> ChromaDB
+```
 
 ### 주요 구성 요소 및 연동 설명
 
