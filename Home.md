@@ -130,9 +130,19 @@
 
 ## 🛠 기술 스택
 
+### 프론트엔드 
+
+기술 영역 | 선택한 기술 | 선택 이유 및 장점
+-- | -- | --
+FE 프레임워크 | `React` (v19) + `Typescript` (v.5.7) + `Vite` (v6) | - 동적 상호작용이 많은 CSR 위주 서비스에 최적화 <br/> - React 동시성 기능 + Vite의 빠른 빌드 속도 = 사용자 경험 향상
+상태 관리 | `Zustand` (v5.0.3) | - Context API 대비 불필요한 리렌더링 감소로 성능 향상 <br/>  - Redux보다 낮은 학습 곡선 + 간결한 API
+스타일링 | `CSS Modules` + `SCSS` | - 스타일링 커스텀의 자유도가 높음. 스타일 컴포넌트화 <br/>  - Sass의 변수, 믹스인, 중첩 규칙 등 활용 가능
+폼 관리 | `React Hook Form` (v.7.50.0) | - 불필요한 리렌더링 최소화로 성능 최적화 <br/>  - 폼 유효성 검증 & 상태 관리 편리함
+Data Fetching | `Tanstack Query` (v.5.36.0) | - 서버 상태 관리 및 자동 캐싱 기능 <br/>  - 데이터 상태(로딩, 에러, 성공) 관리 간소화
+
+
 | 분류     | 기술 |
 | -------- | ---- |
-| Frontend |      |
 | Backend  |      |
 | AI       |      |
 | DevOps   |   AWS(EC2, Route53, S3, MySQL), GCP, Git, Github  |
