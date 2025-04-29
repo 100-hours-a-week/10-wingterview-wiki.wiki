@@ -14,8 +14,8 @@
 
 > ## 1. 아키텍처
 <img width="1013" alt="Image" src="https://github.com/user-attachments/assets/8939590b-7dd4-4443-be06-dfc7c487eb3c" />
----
 
+---
 > ## 2. Docker 도입 배경
 
 >> ### 2.1. 기존 방식
@@ -365,7 +365,7 @@ build_push_all.sh
 > ## 7. 모니터링 설정 (Prometheus + Grafana 모니터링 연동)
 
 >> ### 7.0. 모니터링 흐름
-<img width="500" alt="Image" src="https://github.com/user-attachments/assets/15ecfb9b-cae1-4e1d-baa3-a1f18b4c122f" />
+<img width="500" alt="Image" src="https://github.com/user-attachments/assets/fc4e8266-e892-4872-9064-b2e7c672c113" />
 
 
 >> ### 7.1. Prometheus 설치 및 설정
@@ -460,7 +460,7 @@ networks:
 
 >>> #### 7.3.1. Loki + Promtail 아키텍처
 
-<img width="500" alt="Image" src="https://github.com/user-attachments/assets/15ecfb9b-cae1-4e1d-baa3-a1f18b4c122f" />
+<img width="500" alt="Image" src="https://github.com/user-attachments/assets/fc4e8266-e892-4872-9064-b2e7c672c113" />
 
 >>> #### 7.3.2. Loki + Promtail Docker Compose 예시
 ```yaml
