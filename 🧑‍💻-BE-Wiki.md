@@ -163,7 +163,7 @@ src
     │               │   ├── SecurityConfig.java
     │               │   ├── CorsConfig.java
     │               │   ├── RedisConfig.java
-    │               │   └── WebClientConfig.java
+    │               │   └── RestClientConfig.java
     │               ├── global                      // 전역 예외, 응답 처리
     │               │   ├── exception
     │               │   │   ├── GlobalExceptionHandler.java
