@@ -61,7 +61,7 @@ Synchronized 블로킹 | Carrier Thread Pinning 발생 | ReentrantLock 사용, L
 <hr>
 
 <h2>1.4 Spring Boot 버전</h2>
-<p>Java 21과의 호환성과 최신 기능 활용을 고려하여 <strong>Spring Boot 3.4.4</strong> 버전을 선택합니다.</p>
+<p>Java 21과의 호환성과 최신 기능 활용을 고려하여 <strong>Spring Boot 3.4.5</strong> 버전을 선택합니다.</p>
 <h3>Spring Boot 2.x vs 3.x 비교</h3>
 
 항목 | Spring Boot 3 | Spring Boot 2
