@@ -13,7 +13,7 @@
  
 
 > ## 1. 아키텍처
-<img width="1013" alt="Image" src="https://github.com/user-attachments/assets/8939590b-7dd4-4443-be06-dfc7c487eb3c" />
+<img width="1007" alt="Image" src="https://github.com/user-attachments/assets/064384f6-022c-402b-8cc3-d253b77b609f" />
 
 ---
 > ## 2. Docker 도입 배경
@@ -496,9 +496,7 @@ networks:
 >> ### 7.4.Prometheus AlertManager 연동
 
 >>> #### 7.4.1. AlertManager 아키텍처
-```
-[Prometheus] → [AlertManager] → [Slack, Email, 기타 알림 시스템]
-```
+<img width="438" alt="Image" src="https://github.com/user-attachments/assets/d9bcd501-7c74-4599-a4a9-f870ff724615" />
 
 Prometheus가 알림을 감지 → AlertManager로 전달 → 외부로 알림 발송
 
