@@ -127,7 +127,7 @@ Parallel/Serial/ShenandoahGC | 부적합 (Throughput 최적화 또는 레거시 
 항목 | 선택 | 이유
 -- | -- | --
 Java 버전 | Java 21 | Virtual Thread 지원, 최신 LTS
-Spring Boot 버전 | 3.4.4 | Java 21 호환, 최신 기능, 안정성
+Spring Boot 버전 | 3.4.5 | Java 21 호환, 최신 기능, 안정성
 Virtual Thread 사용 | 사용 | 서버 자원 효율 + MVC 스타일 유지
 GC 전략 | 초기 G1GC, 이후 필요시 ZGC 고려 | 짧은 Pause time + 향후 확장성 대비
 
