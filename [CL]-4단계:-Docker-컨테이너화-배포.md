@@ -90,15 +90,64 @@ pipeline {
             }
         }
 
-        stage('Deploy to EC2') {
+        stage('Deploy to AWS EC2 (WEB Server)') {
             steps {
-                sshagent (['ec2-ssh-key']) {
-                    sh 'ssh ec2-user@your-ec2 "cd /home/ec2-user && docker-compose pull && docker-compose up -d"'
+                sshagent (['aws-web-ssh-key']) {
+                    sh '''
+                        ssh ec2-user@your-aws-web-ec2-public-ip "
+                        cd /home/ec2-user/web &&
+                        docker-compose pull frontend &&
+                        docker-compose up -d frontend
+                        "
+                    '''
+                }
+            }
+        }
+
+        stage('Deploy to AWS EC2 (WAS Server)') {
+            steps {
+                sshagent (['aws-was-ssh-key']) {
+                    sh '''
+                        ssh ec2-user@your-aws-was-ec2-public-ip "
+                        cd /home/ec2-user/was &&
+                        docker-compose pull backend &&
+                        docker-compose up -d backend
+                        "
+                    '''
+                }
+            }
+        }
+
+        stage('Deploy to GCP Instance (FastAPI)') {
+            steps {
+                sshagent (['gcp-fastapi-ssh-key']) {
+                    sh '''
+                        ssh gcp-user@your-gcp-fastapi-instance-ip "
+                        cd /home/gcp-user/fastapi &&
+                        docker-compose pull fastapi &&
+                        docker-compose up -d fastapi
+                        "
+                    '''
+                }
+            }
+        }
+
+        stage('Deploy to GCP Instance (Chroma DB)') {
+            steps {
+                sshagent (['gcp-chroma-ssh-key']) {
+                    sh '''
+                        ssh gcp-user@your-gcp-chroma-instance-ip "
+                        cd /home/gcp-user/chroma &&
+                        docker-compose pull chroma &&
+                        docker-compose up -d chroma
+                        "
+                    '''
                 }
             }
         }
     }
 }
+
 ```
 
 ## 4. Dockerfile
