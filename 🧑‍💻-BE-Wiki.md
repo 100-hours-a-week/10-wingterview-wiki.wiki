@@ -227,3 +227,13 @@ src
         ├── application.yml
         └── static / templates (선택)
 ```
+
+📁 common 디렉토리 설명
+=======================
+
+| 디렉토리 | 뜻 | 역할 및 들어갈 파일 예시 |
+| --- | --- | --- |
+| **emitter** | SSE(Server-Sent Events) 통신용 Emitter 저장소 | `EmitterRepository.java`: 연결된 클라이언트의 SSE emitter를 관리 (구독/해제)<br>`EmitterService.java`: Emitter 생성, 삭제 로직 처리 |
+| **util** | 공통 유틸리티 (헬퍼 클래스) | `TimeUtil.java`: 시간 변환, 포맷<br>`UUIDUtil.java`: UUID 생성<br>`FileUtil.java`: 파일 업로드/다운로드 관련 헬퍼 |
+| **constants** | 상수(Constant) 모음 | `AuthConstants.java`: "Bearer ", "Authorization" 같은 인증 관련 상수<br>`RedisConstants.java`: Redis key prefix들 (ex: `matching:queue:`)<br>`S3Constants.java`: S3 버킷 이름, 폴더 경로 |
+| **enums** | 공통 Enum 정의 | `UserRole.java`: GUEST, USER, ADMIN<br>`MatchingStatus.java`: WAITING, MATCHED, CANCELLED<br>`QuizType.java`: CODING, CHOICE, SHORT_ANSWER 등 |
