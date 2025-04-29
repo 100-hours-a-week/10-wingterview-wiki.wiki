@@ -12,7 +12,7 @@
  
 
 > ## 1. 아키텍처
-
+<img width="1013" alt="Image" src="https://github.com/user-attachments/assets/8939590b-7dd4-4443-be06-dfc7c487eb3c" />
 ---
 > ## 2. Docker 도입 배경
 
@@ -363,7 +363,7 @@ build_push_all.sh
 > ## 7. 모니터링 설정 (Prometheus + Grafana 모니터링 연동)
 
 >> ### 7.0. 모니터링 흐름
-![image](https://github.com/user-attachments/assets/212a9bef-1ad5-4af2-bc7a-45429b3cb372)
+<img width="500" alt="Image" src="https://github.com/user-attachments/assets/15ecfb9b-cae1-4e1d-baa3-a1f18b4c122f" />
 
 
 >> ### 7.1. Prometheus 설치 및 설정
