@@ -15,6 +15,7 @@
 > ## 1. 아키텍처
 <img width="1013" alt="Image" src="https://github.com/user-attachments/assets/8939590b-7dd4-4443-be06-dfc7c487eb3c" />
 ---
+
 > ## 2. Docker 도입 배경
 
 >> ### 2.1. 기존 방식
