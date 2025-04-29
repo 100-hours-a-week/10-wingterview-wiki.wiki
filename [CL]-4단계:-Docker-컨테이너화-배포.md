@@ -366,13 +366,6 @@ build_push_all.sh
 ![image](https://github.com/user-attachments/assets/212a9bef-1ad5-4af2-bc7a-45429b3cb372)
 
 
-```
-[EC2/GCP 서버들] ─▶ [Prometheus 서버] ─▶ [Grafana 대시보드]
-         ▲                         │
-         └── (로그 수집) ───── [Loki + Promtail] (선택)
-```
-
-
 >> ### 7.1. Prometheus 설치 및 설정
 
 >>> #### 7.1.1. Prometheus Docker Compose 파일
