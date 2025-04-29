@@ -187,25 +187,31 @@ src
     │               │   ├── controller
     │               │   ├── dto
     │               │   ├── entity
+    │               │   ├── repository
     │               │   └── service
     │               ├── chat                    // 채팅 관련
     │               │   ├── controller
     │               │   ├── dto
     │               │   ├── entity
+    │               │   ├── repository
     │               │   └── service
     │               ├── user                   // 유저 관련
     │               │   ├── controller
     │               │   ├── dto
     │               │   ├── entity
+    │               │   ├── repository
     │               │   └── service
     │               ├── interview                   // 면접 관련 기능
     │               │   ├── controller
     │               │   ├── dto
     │               │   ├── entity
+    │               │   ├── repository
     │               │   └── service
     │               ├── quiz                        // 퀴즈 생성/제출
     │               │   ├── controller
     │               │   ├── dto
+    │               │   ├── entity
+    │               │   ├── repository
     │               │   └── service
     │               ├── s3                          // S3 Presigned URL 업로드
     │               │   ├── controller
