@@ -13,7 +13,7 @@
  
 
 > ## 1. 아키텍처
-<img width="1007" alt="Image" src="https://github.com/user-attachments/assets/064384f6-022c-402b-8cc3-d253b77b609f" />
+<img width="1118" alt="Image" src="https://github.com/user-attachments/assets/7c26bd4a-6651-48c0-aecb-3f507adab142" />
 
 ---
 > ## 2. Docker 도입 배경
