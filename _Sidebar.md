@@ -74,6 +74,7 @@
 
 - [Sprint Planning 2](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/14)
 - [Sprint Backlog 2](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/15)
+- [Sprint Review 2](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/72)
 
 </details>
 
@@ -88,7 +89,6 @@
 ### 📝 피드백, 리뷰, 회고
 
 - [📊 주차별 피드백](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/FeedBack)
-- [🧪 스프린트별 리뷰](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/Review)
 - [🪞 스프린트별 회고](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/wiki/Retrospective)
 
 ---
