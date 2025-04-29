@@ -109,7 +109,7 @@
 - **선정 이유**
    - 독창성, 문장 품질, 관련성, 다양성 등 모든 품질 지표에서 균형 잡힌 성능을 보였음
    - 향후 영어 기반 벡터 DB를 사용할 경우를 대비해, 다국어 지원(Multilingual 지원) 능력이 검증된 모델이 필요했으며, gemma3:4b가 이에 부합함
-   - Google에서 이미 int4로 양자화를 진행한 후 성능검증을 하였기 때문에(https://developers.googleblog.com/en/gemma-3-quantized-aware-trained-state-of-the-art-ai-to-consumer-gpus/) 추후 양자화 및 최적화 작업에 있어서 성능 개선이 기대됨 
+   - Google에서 이미 int4로 양자화를 진행한 후 성능검증을 하였기 때문에(https://developers.googleblog.com/en/gemma-3-quantized-aware-trained-state-of-the-art-ai-to-consumer-gpus/) 추후 양자화 및 최적화 작업에 있어서 성능 개선이 기대됨
 
 ## 1-2. 모델 최적화 및 서빙 전략
 
