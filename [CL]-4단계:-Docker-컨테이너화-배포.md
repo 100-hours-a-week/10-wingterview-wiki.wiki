@@ -454,13 +454,11 @@ networks:
 - Data Source: Prometheus 연결
 
 
->> ### 7.3. Loki + Promtail 구성 문서
+>> ### 7.3. Loki + Promtail 구성 
 
 >>> #### 7.3.1. Loki + Promtail 아키텍처
 
-```
-[서버 (EC2, GCP)] ─▶ [Promtail] ─▶ [Loki] ─▶ [Grafana]
-```
+<img width="500" alt="Image" src="https://github.com/user-attachments/assets/15ecfb9b-cae1-4e1d-baa3-a1f18b4c122f" />
 
 >>> #### 7.3.2. Loki + Promtail Docker Compose 예시
 ```yaml
