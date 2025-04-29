@@ -28,20 +28,8 @@
 - 무중단 배포 구조 적용 가능
 ---
 > ## 3. CI/CD 흐름도
+<img width="1291" alt="Image" src="https://github.com/user-attachments/assets/8170c618-6262-48e4-ab0e-646757947520" />
 
-```mermaid
-graph TD;
-    Dev[Developer]
-    Github[GitHub]
-    Jenkins[Jenkins CI]
-    DockerHub[DockerHub]
-    EC2[EC2 배포 서버]
-
-    Dev -->|1. Commit| Github
-    Github -->|2. Trigger| Jenkins
-    Jenkins -->|3. Docker Build & Push| DockerHub
-    DockerHub -->|4. Pull & Run| EC2
-```
 
 >> ### 3.1. Jenkins 설정 파일
 ```groovy
