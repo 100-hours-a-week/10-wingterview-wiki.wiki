@@ -149,3 +149,65 @@ deploy |
 | JaCoCo |  |  |
 | Java Test Fixtures |  |  |
 | SonarQube |  |  |
+
+## 파일 디렉토리 구조
+ ```
+src
+└── main
+    ├── java
+    │   └── com
+    │       └── easyterview
+    │           └── wingterview
+    │               ├── WingterviewApplication.java // Spring Boot main 클래스
+    │               ├── config                      // 보안, CORS, Redis, WebClient 설정
+    │               │   ├── SecurityConfig.java
+    │               │   ├── CorsConfig.java
+    │               │   ├── RedisConfig.java
+    │               │   └── WebClientConfig.java
+    │               ├── global                      // 전역 예외, 응답 처리
+    │               │   ├── exception
+    │               │   │   ├── GlobalExceptionHandler.java
+    │               │   │   ├── ErrorCode.java
+    │               │   │   └── CustomException.java
+    │               │   └── response
+    │               │       └── ApiResponse.java
+    │               ├── auth                        // 인증/인가 (OAuth2 + JWT)
+    │               │   ├── controller
+    │               │   │   └── AuthController.java
+    │               │   ├── dto
+    │               │   ├── entity
+    │               │   ├── jwt
+    │               │   │   ├── JwtProvider.java
+    │               │   │   └── JwtFilter.java
+    │               │   ├── oauth
+    │               │   │   ├── KakaoOAuthService.java
+    │               │   │   └── OAuthAttributes.java
+    │               │   └── service
+    │               ├── matching                    // 매칭 로직 (Redis 기반)
+    │               │   ├── controller
+    │               │   ├── dto
+    │               │   ├── entity
+    │               │   └── service
+    │               ├── interview                   // 면접 관련 기능
+    │               │   ├── controller
+    │               │   ├── dto
+    │               │   ├── entity
+    │               │   └── service
+    │               ├── quiz                        // 퀴즈 생성/제출
+    │               │   ├── controller
+    │               │   ├── dto
+    │               │   └── service
+    │               ├── s3                          // S3 Presigned URL 업로드
+    │               │   ├── controller
+    │               │   └── service
+    │               ├── notification                // SSE 알림
+    │               │   └── controller
+    │               └── common                      // 유틸, 공통 Enum, 상수
+    │                   ├── emitter
+    │                   ├── util
+    │                   ├── constants
+    │                   └── enums
+    └── resources
+        ├── application.yml
+        └── static / templates (선택)
+```
