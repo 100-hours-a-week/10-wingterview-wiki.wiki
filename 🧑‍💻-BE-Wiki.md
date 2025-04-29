@@ -188,6 +188,16 @@ src
     │               │   ├── dto
     │               │   ├── entity
     │               │   └── service
+    │               ├── chat                    // 채팅 관련
+    │               │   ├── controller
+    │               │   ├── dto
+    │               │   ├── entity
+    │               │   └── service
+    │               ├── user                   // 유저 관련
+    │               │   ├── controller
+    │               │   ├── dto
+    │               │   ├── entity
+    │               │   └── service
     │               ├── interview                   // 면접 관련 기능
     │               │   ├── controller
     │               │   ├── dto
