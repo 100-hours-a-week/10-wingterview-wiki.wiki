@@ -103,11 +103,11 @@
   </thead>
   <tbody>
     <tr>
-      <td><code>feature/*</code></td>
-      <td>기능 단위 개발</td>
-      <td> CI 없음 (정적 분석 및 테스트 생략)</td>
-      <td><code>dev</code></td>
-      <td>기능 개발 완료 후 PR 생성, 코드 리뷰 승인 시 병합</td>
+      <td><code>main</code></td>
+      <td>릴리즈/운영 브랜치</td>
+      <td> 전체 재검증 실행 + 태그 생성 가능</td>
+      <td>(없음)</td>
+      <td>병합 후 배포 수행, 안정화 완료 후 hotfix 병합 가능</td>
     </tr>
     <tr>
       <td><code>dev</code></td>
@@ -117,11 +117,11 @@
       <td>QA 완료 및 팀 승인 또는 일정 기반 배포 시점에 병합</td>
     </tr>
     <tr>
-      <td><code>main</code></td>
-      <td>릴리즈/운영 브랜치</td>
-      <td> 전체 재검증 실행 + 태그 생성 가능</td>
-      <td>(없음)</td>
-      <td>병합 후 배포 수행, 안정화 완료 후 hotfix 병합 가능</td>
+      <td><code>feature/*</code></td>
+      <td>기능 단위 개발</td>
+      <td> CI 없음 (정적 분석 및 테스트 생략)</td>
+      <td><code>dev</code></td>
+      <td>기능 개발 완료 후 PR 생성, 코드 리뷰 승인 시 병합</td>
     </tr>
     <tr>
       <td><code>hotfix/*</code></td>
