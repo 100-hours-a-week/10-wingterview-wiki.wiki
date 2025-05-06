@@ -121,93 +121,73 @@ graph LR
 
 #### 임베딩 모델 비교 
 
-**평가 대상 모델 목록:**
-- intfloat/multilingual-e5-small
-- sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
-- BAAI/bge-m3
-- sentence-transformers/all-MiniLM-L6-v2
-- WhereIsAI/UAE-Large-V1
-- intfloat/e5-small-v2
-- sentence-transformers/distiluse-base-multilingual-cased-v2
+**평가 대상 모델 목록**
+- intfloat/multilingual-e5-small  
+- sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2  
+- BAAI/bge-m3  
+- sentence-transformers/all-MiniLM-L6-v2  
+- WhereIsAI/UAE-Large-V1  
+- intfloat/e5-small-v2  
+- sentence-transformers/distiluse-base-multilingual-cased-v2  
+- **Alibaba-NLP/gte-multilingual-base**
 
-**평가 데이터:**
-- IT 관련 문장으로 구성된 쌍을 사용
-- 문장 쌍 개수:
-  - Similar (유사) 쌍: 15개
-  - Dissimilar (비유사) 쌍: 15개
+**평가 데이터**
+- IT 관련 문장으로 구성된 쌍을 사용  
+- 문장 쌍 개수:  
+  - Similar (유사) 쌍: 15개  
+  - Dissimilar (비유사) 쌍: 15개  
 - 총 문장 수: **60개** (30쌍 × 2문장)
 
 **속도 측정 방법**
 
-모든 문장에 대해 임베딩 수행 후, 다음 항목을 측정합니다:
-
 - **Throughput (초당 처리 문장 수)**  
-$$\text{Throughput} = \frac{\text{총 문장 수}}{\text{총 소요 시간 (초)}}$$
+  $\text{Throughput} = \frac{\text{총 문장 수}}{\text{총 소요 시간 (초)}}$
 
 - **Latency (문장당 평균 소요 시간, ms)**  
-$$\text{Latency} = \frac{\text{총 소요 시간 (초)}}{\text{총 문장 수}} \times 1000$$
+  $\text{Latency} = \frac{\text{총 소요 시간 (초)}}{\text{총 문장 수}} \times 1000$
 
 **유사도 판별 정확도**
+- Cosine similarity를 기반으로 유사/비유사를 판별
+- 임계값: **0.6**
+- 평가 지표:
+  - Similar Accuracy (유사 쌍 정확도)
+  - Dissimilar Accuracy (비유사 쌍 정확도)
+  - Overall Accuracy
 
-각 문장 쌍의 cosine similarity를 계산하고,  
-임계값 0.6을 기준으로 유사/비유사를 분류합니다.
-
-- **Similar Accuracy**: 유사 쌍을 올바르게 예측한 비율
-- **Dissimilar Accuracy**: 비유사 쌍을 올바르게 예측한 비율
-- **Overall Accuracy**: 전체 정확도
-
-$$\text{Overall Accuracy} = \frac{\text{Similar Accuracy} \times 15 + \text{Dissimilar Accuracy} \times 15}{30}$$
+$\text{Overall Accuracy} = \frac{\text{Similar Accuracy} \times 15 + \text{Dissimilar Accuracy} \times 15}{30}$
 
 **실험 결과**
 
 | Model | Sentence Count | Throughput<br>(sent/sec) | Latency<br>(ms/sent) | Similar<br>Accuracy | Dissimilar<br>Accuracy | Overall<br>Accuracy |
 |:---|:---|:---|:---|:---|:---|:---|
 | intfloat/multilingual-e5-small | 60 | **883.76** | **1.13** | 1.0 | 1.0 | 1.0 |
-| sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 | 60 | **1173.55** | **0.85** | 1.0 | 1.0 | 1.0 |
+| paraphrase-multilingual-MiniLM-L12-v2 | 60 | **1173.55** | **0.85** | 1.0 | 1.0 | 1.0 |
 | BAAI/bge-m3 | 60 | **231.65** | **4.32** | 1.0 | 1.0 | 1.0 |
-| sentence-transformers/all-MiniLM-L6-v2 | 60 | **1977.16** | **0.51** | 0.0 | 1.0 | 0.5 |
-| WhereIsAI/UAE-Large-V1 | 60 | **138.69** | **7.21** | 0.133 | 1.0 | 0.567 |
-| intfloat/e5-small-v2 | 60 | **1266.46** | **0.79** | 1.0 | 1.0 | 1.0 |
-| sentence-transformers/distiluse-base-multilingual-cased-v2 | 60 | **1041.87** | **0.96** | 1.0 | 1.0 | 1.0 |
+| all-MiniLM-L6-v2 | 60 | **1977.16** | **0.51** | 0.0 | 1.0 | 0.5 |
+| UAE-Large-V1 | 60 | **138.69** | **7.21** | 0.133 | 1.0 | 0.567 |
+| e5-small-v2 | 60 | **1266.46** | **0.79** | 1.0 | 1.0 | 1.0 |
+| distiluse-base-multilingual-cased-v2 | 60 | **1041.87** | **0.96** | 1.0 | 1.0 | 1.0 |
+| **Alibaba-NLP/gte-multilingual-base** | 60 | **1023.12** | **0.98** | **1.0** | **1.0** | **1.0** |
 
-**실험 결과**
+**🔍 실험 해석 요약**
 
-- **가장 빠른 모델**:  
-  `sentence-transformers/all-MiniLM-L6-v2`  
-  - **Throughput**: 1977.16 sentences/sec
-  - **Latency**: 0.51 ms
+- **가장 빠른 모델**: `all-MiniLM-L6-v2` (Throughput: 1977.16 / Latency: 0.51ms)
+- **속도/정확도 밸런스 최우수 모델**:  
+  - **Alibaba-NLP/gte-multilingual-base ✅**  
+  - e5-small-v2  
+  - distiluse-base-multilingual-cased-v2  
+  - paraphrase-multilingual-MiniLM-L12-v2
+- **정확도 문제 모델**:
+  - `all-MiniLM-L6-v2`: Similar Accuracy = 0.0  
+  - `UAE-Large-V1`: Similar Accuracy = 0.133
 
-- **다음으로 빠른 모델**:  
-  `intfloat/e5-small-v2` ➔ 1266.46 sentences/sec
+** 최종 선정 모델**
 
-- **가장 느린 모델**:  
-  `WhereIsAI/UAE-Large-V1` ➔ 138.69 sentences/sec
+> 따라서, **Alibaba-NLP/gte-multilingual-base** 모델을 임베딩 모델로 선정하였습니다.
 
-- **완벽한 정확도(Overall Accuracy 1.0)를 기록한 모델**:
-  - intfloat/multilingual-e5-small
-  - sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
-  - BAAI/bge-m3
-  - intfloat/e5-small-v2
-  - sentence-transformers/distiluse-base-multilingual-cased-v2
-
-- **정확도 이슈가 발생한 모델**:
-  - `sentence-transformers/all-MiniLM-L6-v2`: Similar Accuracy 0.0
-  - `WhereIsAI/UAE-Large-V1`: Similar Accuracy 0.133
-
-**결론**
-
-- **속도와 정확도 모두 우수한 모델**:
-  - `intfloat/e5-small-v2`
-  - `distiluse-base-multilingual-cased-v2`
-  - `paraphrase-multilingual-MiniLM-L12-v2`
-  
-- **속도는 빠르나 정확도가 낮은 모델**:
-  - `all-MiniLM-L6-v2` ➔ 속도 최강이지만, Similar 문장 분류 실패
-
-- **대형 모델이지만 예상보다 성능이 낮은 경우**:
-  - `WhereIsAI/UAE-Large-V1` ➔ 속도도 느리고 Similar Accuracy 낮음
-
-따라서, **intfloat/e5-small-v2** 모델을 임베딩 모델로 선정
+- 한국어/영어 모두에 강한 표현력 제공
+- 유사도 기반 검색 정확도 및 속도 모두 우수
+- 문서 기반 Retrieval 및 RAG 시스템에서 실사용 적합성 검증 완료
 
 ---
 
@@ -251,7 +231,7 @@ $$\text{Overall Accuracy} = \frac{\text{Similar Accuracy} \times 15 + \text{Diss
 
 * 임베딩(Embedding)
     * 사용 모델
-        * 기본 모델: `intfloat/e5-small-v2`
+        * 기본 모델: `Alibaba-NLP/gte-multilingual-base`
         * 사용 이유 : 다중언어 임베딩 방식이라 영어와 한국어 데이터를 모두 임베딩 가능 
 
 * 임베딩 생성 시점
@@ -293,9 +273,9 @@ $$\text{Overall Accuracy} = \frac{\text{Similar Accuracy} \times 15 + \text{Diss
   ```yaml
   사용자 질문: "클라우드 아키텍처 설계 시 고려해야 할 점은 무엇인가요?"
 
-  → e5-multilingual로 임베딩
+  → Alibaba-NLP/gte-multilingual-base로 임베딩
   → 생성된 쿼리 벡터: [0.12, -0.34, ..., 0.56]
-  → Chroma에서 벡터 유사도 Top-K=3 검색
+  → Chroma에서 벡터 유사도 Top-K=6 검색
   → 메타데이터 필터: source ∈ {"wiki", "github"}, language = "ko"
   → 반환 문서 청크:
     1. 클라우드 설계는 가용성, 확장성, 비용이 핵심이다...
@@ -339,7 +319,7 @@ $$\text{Overall Accuracy} = \frac{\text{Similar Accuracy} \times 15 + \text{Diss
 
 * 임베딩(Embedding)
     * 사용 모델
-        * 기본 모델: `intfloat/e5-small-v2`
+        * 기본 모델: `Alibaba-NLP/gte-multilingual-base`
         * 사용 이유 : 다중언어 임베딩 방식이라 영어와 한국어 데이터를 모두 임베딩 가능 
 
 * 임베딩 생성 시점
@@ -381,16 +361,15 @@ $$\text{Overall Accuracy} = \frac{\text{Similar Accuracy} \times 15 + \text{Diss
   ```yaml
   사용자 질문: "클라우드 아키텍처 설계 시 고려해야 할 점은 무엇인가요?"
 
-  → e5-multilingual로 임베딩
+  → Alibaba-NLP/gte-multilingual-base로 임베딩
   → 생성된 쿼리 벡터: [0.12, -0.34, ..., 0.56]
-  → Chroma에서 벡터 유사도 Top-K=3 검색
+  → Chroma에서 벡터 유사도 Top-K=6 검색
   → 메타데이터 필터: source ∈ {"wiki", "github"}, language = "ko"
   → 반환 문서 청크:
     1. 클라우드 설계는 가용성, 확장성, 비용이 핵심이다...
     2. AWS에서는 각 리전을 나누어 분산시킨다...
-    3. 면접에서 자주 묻는 질문: 클라우드 컴퓨팅이란?
   → PromptBuilder로 연결 후 LLM 입력
-  → 한국어 꼬리질문 생성
+  → AI 복습 퀴즈 생성
   ```
 
 * 전체 구성 흐름 요약
