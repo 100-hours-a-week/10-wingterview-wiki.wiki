@@ -182,12 +182,12 @@ $\text{Overall Accuracy} = \frac{\text{Similar Accuracy} \times 15 + \text{Dissi
   - `UAE-Large-V1`: Similar Accuracy = 0.133
 
 ** 최종 선정 모델**
-
-> 따라서, **Alibaba-NLP/gte-multilingual-base** 모델을 임베딩 모델로 선정하였습니다.
-
+- 정확성은 높지만 한국어 <-> 영어 사이의 연결을 잘 하기 못하는 모델이 많았음
 - 한국어/영어 모두에 강한 표현력 제공
 - 유사도 기반 검색 정확도 및 속도 모두 우수
 - 문서 기반 Retrieval 및 RAG 시스템에서 실사용 적합성 검증 완료
+
+> 따라서, **Alibaba-NLP/gte-multilingual-base** 모델을 임베딩 모델로 선정하였습니다.
 
 ---
 
