@@ -12,8 +12,9 @@
   <li><a href="#improvement">향후 개선 방향</a></li>
 </ol>
 
+
 <h2 id="architecture">1. 시스템 아키텍처 구성도</h2>
-<img width="890" alt="Image" src="https://github.com/user-attachments/assets/fc46e41b-eaf0-4050-a6e3-9bf7c63853af"/>
+<img width="890" alt="Image" src="https://github.com/user-attachments/assets/3553a5e4-100f-4cff-ba44-4dab8d395ef7"/>
 
 
 <h2 id="bigbang">2. 빅뱅 배포 계획 수립 및 분석</h2>
