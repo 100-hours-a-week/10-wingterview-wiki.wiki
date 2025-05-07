@@ -13,7 +13,7 @@
 </ol>
 
 <h2 id="architecture">1. 시스템 아키텍처 구성도</h2>
-<img width="890" alt="Image" src="https://github.com/user-attachments/assets/45585c98-d6f8-45a2-8a1d-003e39dea237" />
+<img width="890" alt="Image" src="https://github.com/user-attachments/assets/fc46e41b-eaf0-4050-a6e3-9bf7c63853af"/>
 
 
 <h2 id="bigbang">2. 빅뱅 배포 계획 수립 및 분석</h2>
