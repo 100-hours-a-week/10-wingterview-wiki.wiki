@@ -14,7 +14,7 @@
 
 
 <h2 id="architecture">1. 시스템 아키텍처 구성도</h2>
-<img width="900" alt="Image" src="https://github.com/user-attachments/assets/bb21e9c5-97df-493d-a72d-efc3c9a6f0f0" />
+<img width="900" alt="Image" src="https://github.com/user-attachments/assets/58d440e7-31ff-4c92-90d0-f4a7dbbd3af8" />
 
 <h2 id="bigbang">2. 빅뱅 배포 계획 수립 및 분석</h2>
 
