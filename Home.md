@@ -140,10 +140,6 @@ LLM 평가 및 모니터링 | `LangSmith`(0.3.33) + `Langfuse`(2.60.3) | - LangC
 사전학습 모델 소스 | `Hugging Face Transformers`(4.51.3) | - 최신 llm 모델 지원<br>-vllm과 연동 호환성
 
 
-| 분류     | 기술 |
-| -------- | ---- |
-| Backend  |      |
-| DevOps   |   AWS(EC2, Route53, S3, MySQL), GCP, Git, Github  |
 
 <br>
 
