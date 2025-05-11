@@ -11,8 +11,7 @@
 ## 1-1. 엔드포인트
 | 기능                             | Method | Endpoint                               | 설명                                                 |
 |----------------------------------|--------|----------------------------------------|------------------------------------------------------|
-| 꼬리 질문 생성                    | POST   | `/interview/followup-questions`        | interview_id에 해당하는 면접에서 선택한 질문(selected_question과 해당하는 키워드(keyword)를 기반으로 꼬리 질문 4개를 생성하여, 새로운 질문 세트로 question_options 테이블에 저장합니다.(해당 면접자의 user_id를 기준으로 user 테이블을 조회해AI 면접자인 경우에는 질문 1개만 생성하고, 일반 사용자일 경우 4개 질문을 생성)      |
-| 꼬리 질문 새로고침                | POST   | ` /interview/followup-questions/refresh`| interview_id에 해당하는 면접에서 선택한 질문(selected_question과 해당하는 키워드(keyword)를 기반으로,면접 내에서 이전에 사용된 질문 세트와 중복되지 않는 새로운 꼬리 질문 4개를 생성하여 question_options 테이블에 저장합니다.(해당 면접자의 user_id를 기준으로 user 테이블을 조회해AI 면접자인 경우에는 질문 1개만 생성하고, 일반 사용자일 경우 4개 질문을 생성) |
+| 꼬리 질문 생성                    | POST   | `/interview/followup-questions`        | interview_id에 해당하는 면접에서 선택한 질문(selected_question과 해당하는 키워드(keyword)를 기반으로 꼬리 질문 4개를 생성하여, 새로운 질문 세트로 question_options 테이블에 저장합니다.  |
 
 ## 1-2. 꼬리 질문 생성
 
@@ -23,7 +22,7 @@
 ### Body 예시
 ```json
 {
-  "interview_id": 7,
+  "interview_id": "7",
   "selected_question": "멀티스레딩이란 무엇인가요?", 
   "keyword" : "동기화에 대해 더 자세히 질문해주세요."
 }
@@ -32,29 +31,22 @@
 ### Query Parameters
 | 필드명       | 타입   | 필수 여부 | 설명                     |
 |--------------|--------|-----------|--------------------------|
-| interview_id      | Integer | ✅        | 면접 고유 ID            |
+| interview_id      | String | ✅        | 면접 고유 ID            |
 | selected_question      | String | ✅        | 선택한 질문
-| keyword      | String | ✅        | 클라이언트가 입력한 keyword(빈 문자열 또는 null 허용)            |
+| keyword      | String | ✅        | 클라이언트가 입력한 keyword(빈 문자열 또는 Null 허용)            |
+| passed_questions | List(Str) | 클라이언트가 넘긴 질문들(빈 리스트 또는 Null 허용) |
 
 ### 응답 (Response)
 - ✅ 200 OK(일반 면접대상자 일때)
 ```json
 {
   "message": "followup_questions_generated",
+  "interview_id" : "7",
   "followup_questions": [
     "멀티스레딩 환경에서 발생할 수 있는 데드락(Deadlock)을 방지하기 위한 전략은 무엇인가요?",
     "멀티스레드 프로그래밍에서 메모리 일관성(Memory Consistency Model)은 어떻게 보장되나요?",
     "자바나 C++11에서 volatile 키워드가 멀티스레딩에 미치는 영향에 대해 설명해주세요.",
     "멀티스레딩과 멀티프로세싱을 선택할 때 고려해야 하는 캐시 계층 구조의 차이는 무엇인가요?"
-  ]
-}
-```
-- ✅ 200 OK(AI 면접 대상자때)
-```json
-{
-  "message": "ai_interviewer_followup_question_generated",
-  "followup_questions": [
-    "LLM이 선택한 대표 꼬리 질문 1개"
   ]
 }
 ```
@@ -76,107 +68,36 @@
   "followup_questions": null
 }
 ```
-
----
-
-## 1-3. 꼬리 질문 새로고침
-
-### 요청 (Request)
-- **Method**: `POST`
-- **Content-Type**: `application/json`
-
-### Body 예시
-```json
-{
-  "interview_id": 7,
-  "selected_question": "멀티스레딩이란 무엇인가요?", 
-  "keyword" : "동기화에 대해 더 자세히 질문해주세요."
-}
-```
-
-### Query Parameters
-| 필드명       | 타입   | 필수 여부 | 설명                     |
-|--------------|--------|-----------|--------------------------|
-| interview_id      | Integer | ✅        | 면접 고유 ID            |
-| selected_question      | String | ✅        | 선택한 질문
-| keyword      | String | ✅        | 클라이언트가 입력한 keyword(빈 문자열 또는 null 허용)            |
-
-### 응답 (Response)
-- ✅ 200 OK(일반 면접대상자 일때)
-```json
-{
-  "message": "followup_questions_refreshed",
-  "followup_questions": [
-    "멀티스레딩에서 동기화를 과도하게 사용할 경우 어떤 부작용이 발생할 수 있나요?",
-    "Critical Section을 안전하게 다루기 위해 고려해야 할 요소는 무엇인가요?",
-    "멀티스레딩 환경에서의 세마포어(semaphore)와 뮤텍스(mutex)의 차이점은 무엇인가요?",
-    "동기화가 멀티코어 시스템에서의 캐시 일관성 유지에 어떤 영향을 주나요?"
-  ]
-}
-```
-
-```
-- ✅ 200 OK(AI 면접 대상자때)
-```json
-{
-  "message": "ai_interviewer_followup_question_generated",
-  "followup_questions": [
-    "LLM이 선택한 대표 꼬리 질문 1개"
-  ]
-}
-```
-
-- ❌ 400 Bad Request
-```json
-{
-  "message": "invalid_request",
-  "error": "Missing required field: user_id",
-  "followup_questions": null
-}
-```
-
-- ❌ 500 Internal Server Error
-```json
-{
-  "message": "internal_server_error",
-  "error": "An unexpected error occurred while generating questions. Please try again later.",
-  "followup_questions": null
-}
-```
-
 --- 
 ## 1-4. API 요청 구조도
 
 ```mermaid
 sequenceDiagram
-    participant 사용자 as 사용자 (브라우저)
-    participant 프론트 as 프론트엔드
-    participant 백엔드 as 백엔드 서버
-    participant AI서버 as AI 서버 (FastAPI)
-    participant LLM as vLLM 엔진 (LLM 모델)
-    사용자->>프론트: 선택 질문 클릭 + 키워드 입력
-    프론트->>백엔드: HTTP 요청 (interview_id + selected_question + keyword)
-    백엔드->>백엔드: OAuthKey로 면접자 user 정보 조회
-    백엔드->>백엔드: user 테이블에서 is_ai_interviewee 확인
-    백엔드->>백엔드: 기존 question_options 조회 (is_passed = true)
-    백엔드->>백엔드: 이전 질문 목록 추출
-    백엔드->>백엔드: selected_question, keyword 저장
-    alt AI 면접자인 경우
-        백엔드->>AI서버: interview_id + selected_question + keyword 전송
-        AI서버->>AI서버: 프롬프트 구성
-        AI서버->>LLM: 프롬프트 기반 LLM 호출
-    else 일반 면접자인 경우
-        백엔드->>AI서버: 이전 질문 목록 + interview_id + selected_question + keyword 전송
-        AI서버->>AI서버: 프롬프트 구성
-        AI서버->>LLM: 프롬프트 기반 LLM 호출
-    end
-    LLM-->>AI서버: 꼬리질문 생성 응답 (1개 또는 4개)
-    AI서버-->>백엔드: 생성된 질문 응답 (1개 또는 4개)
-    백엔드->>백엔드: question_options 저장 (is_passed=false)
-    백엔드->>백엔드: 이전 질문 세트 is_passed=true 처리
-    백엔드-->>프론트: 질문 1개 또는 4개 응답
-    프론트-->>사용자: UI에 질문 1개 또는 4개 표시
+    participant User as 사용자 (브라우저)
+    participant Frontend as 프론트엔드
+    participant Backend as 백엔드 서버
+    participant AIServer as AI 서버 (FastAPI)
+    participant LLMEngine as vLLM 엔진 (LLM 모델)
 
+    User->>Frontend: 선택 질문 클릭 + 키워드 입력
+    Frontend->>Backend: HTTP 요청 (interview_id, selected_question, keyword)
+    
+    Backend->>Backend: OAuthKey로 면접자 user 정보 조회
+    Backend->>Backend: user 테이블에서 is_ai_interviewee 확인
+    Backend->>Backend: 기존 question_options (is_passed=true) 조회 → 이전 질문 목록 추출
+    Backend->>Backend: selected_question, keyword 저장
+
+    Backend->>AIServer: 인터뷰 context + interview_id + selected_question + keyword 전달
+    AIServer->>AIServer: 프롬프트 구성
+    AIServer->>LLMEngine: LLM 호출
+
+    LLMEngine-->>AIServer: 꼬리 질문 생성 (4개)
+    AIServer-->>Backend: 생성된 질문 반환 (4개)
+
+    Backend->>Backend: 생성 질문 저장 (is_passed=false)
+    Backend->>Backend: 이전 질문 세트 is_passed=true로 변경
+    Backend-->>Frontend: 질문 세트 (1개 또는 4개) 전달
+    Frontend-->>User: 질문 UI 표시
 ```
 
 ---
