@@ -52,11 +52,24 @@
 - [🗣️ 2025-04-24](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/64)
 </details>
 
-<details open>
+<details>
 <summary>🗓️ 4주차 Daily Scrum</summary>
 
 - [🗣️ 2025-04-28](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/73)
 - [🗣️ 2025-04-29]()
+</details>
+
+<details>
+<summary>🗓️ 5주차 Daily Scrum</summary>
+
+- [🗣️ 2025-04-28](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/73)
+- [🗣️ 2025-04-29]()
+</details>
+
+<details open>
+<summary>🗓️ 6주차 Daily Scrum</summary>
+
+- [🗣️ 2025-05-12]()
 </details>
 
 ## 📆 스프린트
@@ -78,11 +91,19 @@
 
 </details>
 
-<details open>
-<summary>현재:🟢 Sprint 3 (2025-04-28~2025-05-11)</summary>
+<details>
+<summary> Sprint 3 (2025-04-28~2025-05-11)</summary>
 
 - [Sprint Planning 3](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/67)
 - [Sprint Backlog 3](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/70)
+
+</details>
+
+<details open>
+<summary>현재:🟢 Sprint 4 (2025-05-12~2025-05-23)</summary>
+
+- [Sprint Planning 4](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/89)
+- [Sprint Backlog 4](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/issues/90)
 
 </details>
 
