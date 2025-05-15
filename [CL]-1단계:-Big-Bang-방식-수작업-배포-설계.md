@@ -1,17 +1,18 @@
 
 # 1단계: Bigbang 방식 수작업 배포
 
-## 목차
+> ## 0. 목차
 1. [아키텍처](#아키텍처)
 2. [Bigbang 방식 수작업 배포 도입 배경](#2-bigbang-방식-수작업-배포-도입-배경)
 3. [Rollback](#3-수작업-배포-프로세스-설계)
 4. [Dockerfile](#4-rollback)
 5. [수작업 배포 한계 및 개선 방향](#5-수작업-배포-한계-및-개선-방향)
-
  
+</br>
 
 > ## 1. 아키텍처
-<img width="1118" alt="Image" src="https://github.com/user-attachments/assets/7c26bd4a-6651-48c0-aecb-3f507adab142" />
+<img width="1118" alt="Image" src="![image.png](attachment:8abf8085-f6b4-4c86-b17a-3dfd50931bae:image.png)" />
+
 
 >> ### 1.1. 기술 스택
 
@@ -33,6 +34,8 @@
 | **AI 연산 인스턴스**       | AWS EC2 g4dn.xlarge<br>약 1.2~1.4 USD/시간<br>월 50시간 사용 시 약 9~10만 원 | GCP GPU 인스턴스<br>GCP 무료 크레딧 40만 원 사용 |         |
 | **총 AI 관련 인프라 비용**   | **월 약 9~10만 원**                                      | **월 0원 (무료 크레딧 내 전액 커버)**                             |
 
+</br>
+
 ---
 > ## 2. Bigbang 방식 수작업 배포 도입 배경
 
@@ -52,6 +55,8 @@
 | 단순한 배포 절차    | FE/BE/DB를 하나의 서버에서 통합 빌드/배포
 | 적은 리소스 운영  | EC2 + GCP instance로 전체 구성 가능
 | 초기 비용 절감 | 초기 비용 절감 가능 
+
+</br>
 
 ---
 > ## 3. 수작업 배포 프로세스 설계 
@@ -162,6 +167,8 @@ cd ~/10-team-matching-quiz-ai
 nohup uvicorn app.main:app --host=0.0.0.0 --port=8000 > server.log 2>&1 &
 ```
 
+</br>
+
 > ## 4. Rollback
 
 >> ### 4.1. Rollback 개요
@@ -196,6 +203,8 @@ sleep 5
 curl -f http://localhost:8080 || echo "백엔드 헬스체크 실패"
 echo "ROLLBACK 완료 (버전: $VERSION)"
 ```
+
+</br>
 
 > ## 5. 수작업 배포 한계 및 개선 방향
 
