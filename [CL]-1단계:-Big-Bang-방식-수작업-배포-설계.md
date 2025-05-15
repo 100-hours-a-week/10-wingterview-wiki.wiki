@@ -11,7 +11,7 @@
 </br>
 
 > ## 1. 아키텍처
-<img width="1118" alt="Image" src="![image.png](attachment:8abf8085-f6b4-4c86-b17a-3dfd50931bae:image.png)" />
+<img width="1118" alt="Image" src="https://github.com/user-attachments/assets/dab152bb-6197-4cec-ab05-369ef6a1024f" />
 
 
 >> ### 1.1. 기술 스택
