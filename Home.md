@@ -1,6 +1,6 @@
 <div align="center">
   <img src="https://github.com/user-attachments/assets/fcbe381a-189e-4d70-ac82-722e12acfd9c" alt="Logo" width="100" >
-  <h1>WingTerView</h1>
+  <h1>Wingterview</h1>
   <p>
     <a href="#">서비스 바로가기</a>
   </p>
@@ -54,7 +54,7 @@
 
 ---
 
-## 🚀 MVP 발전 과정
+## 🚀 릴리즈 노트
 
 ### ✅ 1차 MVP 요약 (2025.05 기준)
 
