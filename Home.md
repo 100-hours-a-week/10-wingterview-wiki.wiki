@@ -2,7 +2,8 @@
   <img src="https://github.com/user-attachments/assets/fcbe381a-189e-4d70-ac82-722e12acfd9c" alt="Logo" width="100" >
   <h1>Wingterview</h1>
   <p>
-    <a href="#">서비스 바로가기</a>
+    <a href="https://wingterview10.com">서비스 바로가기</a>
+    <a> Wingterview는 평일 13:00 ~ 19:00까지 운영합니다!</a>
   </p>
 </div>
 
